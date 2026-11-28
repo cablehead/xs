@@ -101,9 +101,11 @@ def layout [title: string current: string body: string] {
 </html>'
 }
 
-# The home page: the splash page's header, then a tile for each section.
+# The home page: the contents. Someone opening the docs wants either to start
+# or to find one thing, so it says where to start, then lists every page by
+# section with its one-line description. The pitch is the splash page's job.
 const BLURBS = {
-  "Getting Started": "Install xs and append your first frame."
+  "Getting Started": "Start here: install xs, then append and read your first frames."
   "Tutorials": "Build something with xs, a step at a time."
   "How-to Guides": "Recipes for a particular job."
   "Explanation": "Why xs works the way it does."
@@ -112,25 +114,22 @@ const BLURBS = {
 
 def home [] {
   let all = pages
-  let tiles = $SECTIONS | each {|s|
-    let first = $all | where section == $s.label | get 0?
-    if $first == null { return "" }
-    $'<li><a href="($BASE)/($first.slug)/"><h2>($s.label)</h2><p>($BLURBS | get $s.label)</p></a></li>'
+  let sections = $SECTIONS | each {|s|
+    let ps = $all | where section == $s.label
+    if ($ps | is-empty) { return "" }
+    let items = $ps | each {|p|
+      let d = (read-page $p.file).meta.description? | default ""
+      $'<li><a href="($BASE)/($p.slug)/">($p.title | escape-html)</a> <span>($d | escape-html)</span></li>'
+    } | str join
+    $'<section><h2>($s.label)</h2><p>($BLURBS | get $s.label)</p><ul>($items)</ul></section>'
   } | str join
   $'(head "xs docs")
 <body class="home">
 (topbar)
 <main>
-<section class="hero">
-<h1><span class="wordmark">cross.<span>stream</span></span></h1>
-<p><code>xs</code> is an event stream store for personal, local-first use</p>
-<nav>
-<a href="($BASE)/getting-started/installation/">Get started</a>
-<a href="https://github.com/cablehead/xs">View on GitHub</a>
-<a href="https://discord.com/invite/YNbScHBHrh">Join the Discord</a>
-</nav>
-</section>
-<ul class="tiles">($tiles)</ul>
+<h1>xs docs</h1>
+<p class="lede"><code>xs</code> is an event stream store for personal, local-first use. New to it? Read <a href="($BASE)/getting-started/installation/">Installation</a>, then <a href="($BASE)/getting-started/first-stream/">Your First Stream</a>.</p>
+<div class="contents">($sections)</div>
 </main>
 </body>
 </html>'

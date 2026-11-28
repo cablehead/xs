@@ -219,30 +219,15 @@ body > header > a:not(.wordmark):hover { color: var(--accent); }
 main { padding: var(--space-5) var(--gutter) var(--space-7); max-width: calc(var(--measure) + 2 * var(--space-6)); }
 main > h1 { margin-bottom: var(--space-4); }
 
-/* ---- the home page: the splash page's header ------------------------------ */
+/* ---- the home page: the contents, every page by section ----------------- */
 
-.hero { text-align: center; padding: 14vh var(--gutter) var(--space-7); }
-.hero h1 { font-size: var(--text-hero); margin: 0; }
-.hero > p { margin: var(--space-5) auto 0; font-size: var(--text-tag); font-style: italic; }
-.hero > p code { color: var(--fg); }
-.hero nav { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-6); }
-.hero nav > a {
-  padding: var(--space-2) var(--space-4);
-  border: var(--line) solid var(--line-c);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--fg);
-  text-decoration: none;
-  transition: border-color var(--fade);
-}
-.hero nav > a:first-child { border-color: var(--accent); color: var(--accent); }
-.hero nav > a:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-3); list-style: none; padding: 0; max-width: 64rem; margin: 0 auto; }
-.tiles > li + li { margin-top: 0; }
-.tiles a { display: block; height: 100%; padding: var(--space-4); background: var(--surface); border: var(--line) solid var(--line-c); border-radius: var(--radius); color: var(--fg); text-decoration: none; transition: border-color var(--fade); }
-.tiles a:hover { border-color: var(--accent); }
-.tiles h2 { margin: 0 0 var(--space-2); border: 0; padding: 0; font-size: var(--text-md); }
-.tiles p { margin: 0; font-size: var(--text-sm); color: var(--fg-quiet); }
+.lede { font-size: var(--text-lg); max-width: var(--measure); }
+.contents { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: var(--space-5) var(--space-6); margin-top: var(--space-6); }
+.contents h2 { margin-top: 0; }
+.contents section > p { color: var(--fg-quiet); }
+.contents ul { list-style: none; padding: 0; }
+.contents li + li { margin-top: var(--space-2); }
+.contents li > span { display: block; font-size: var(--text-sm); color: var(--fg-quiet); }
 
 /* ---- blocks the renderer draws -------------------------------------------- */
 
@@ -290,9 +275,9 @@ pre.mermaid { background: none; border: 0; padding: 0; text-align: center; color
 pre.source { background: var(--surface); }
 .rendered { border: var(--line) dashed var(--line-c); border-radius: var(--radius); padding: var(--space-4); }
 
-/* the home page has no sidebar */
+/* the home page has no sidebar: the contents are its body */
 body.home { display: block; }
-body.home main { max-width: none; padding: 0 var(--gutter) var(--space-7); }
+body.home main { max-width: 72rem; margin: 0 auto; }
 
 /* ---- narrow: one column, the page first, the sidebar after it ------------- */
 
