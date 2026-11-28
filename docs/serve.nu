@@ -65,13 +65,12 @@ def topbar [] {
   let empty = "''"
   let get = "@get('" + $BASE + "/search')"
   $'<header data-signals:q="($empty)">
-<a class="wordmark" href="($BASE)/">cross.<span>stream</span></a>
-<small>xs docs</small>
+<a class="wordmark" href="/">cross.<span>stream</span></a>
+<small><a href="($BASE)/">xs docs</a></small>
 <search>
 <input type="search" placeholder="Search the docs" aria-label="Search the docs" data-bind:q data-on:input__debounce.200ms="($get)">
 <div id="results"></div>
 </search>
-<a href="/">cross.stream</a>
 <a href="https://github.com/cablehead/xs">GitHub</a>
 <a href="https://discord.com/invite/YNbScHBHrh">Discord</a>
 </header>'
