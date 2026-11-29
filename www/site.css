@@ -14,32 +14,12 @@
    --font-monospace-slab-serif (Courier New) inside the terminals. */
 
 :root {
-  /* Colours come from stellar.css's named ramps, generated from the seeds in
-     stellar.config.json: a seed is step 0, higher steps are lighter, and
-     each step has an -on colour for text on it and a -dim one for quieter
-     text, as http-nu's site does. */
-  --bg: var(--named-night-0);
-  --surface: var(--named-night-1);
-  --surface-2: var(--named-night-2);   /* a terminal's title bar */
-  --term-bg: var(--named-terminal-0);
-  --line-c: var(--named-night-4);
-  --fg: var(--named-night-0-on);
-  --fg-quiet: var(--named-night-0-dim);
-  --accent: var(--named-blue-0);
-  --accent-strong: var(--named-blue-2);
-  --glow: var(--named-glow-0);
-
   --brand-blue: var(--named-blue-0);
   --brand-amber: var(--named-amber-0);
   --brand-violet: var(--named-violet-0);
   --brand-green: var(--named-green-0);
   --brand-red: var(--named-red-0);
   --brand-teal: var(--named-teal-0);
-
-  /* a picture of a Mac window's buttons, not a colour with a job */
-  --dot-red: #ff5f56;
-  --dot-amber: #ffbd2e;
-  --dot-green: #27ca3f;
 
   --text-sm: 0.875rem;
   --text-md: 1rem;
@@ -50,46 +30,15 @@
   --leading-code: 2;   /* a terminal's lines, each its own command */
   --bar: 2.75rem;      /* a terminal's title bar */
 
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2rem;
-  --space-6: 3rem;
-  --space-7: 5rem;
-
   --page: 64rem;
-  --line: 1px;
-  --radius: 8px;
   --dot: 0.75rem;
-  --fade: 0.2s;
-  --flow: 3s;
 }
 
-/* Light mode, for a reader whose system is set to light: Sunlit brick, a
-   city in daylight, the same as the docs' (n2 #11353, #11469). Each brand
-   colour is a darker shade of its night one, to read on the cream: each
-   clears 5:1 against the ground. */
+/* Light mode: the colours are in base.css; here, in daylight the name
+   catches the sun rather than glowing */
 @media (prefers-color-scheme: light) {
-  :root {
-    --bg: #fbf6ee;
-    --surface: #fffdf8;
-    --surface-2: #f0e3d2;
-    --term-bg: #fffcf6;
-    --line-c: #e2d3bf;
-    --fg: #2b241e;
-    --fg-quiet: #6e6257;
-    --accent: #9c3d1e;
-    --accent-strong: #7c2e14;
-    --glow: #e07a4a;
-    --brand-blue: #2f5fa8;
-    --brand-amber: #8a5a00;
-    --brand-violet: #6b46a8;
-    --brand-green: #2f6b3b;
-    --brand-red: #a8322a;
-    --brand-teal: #1f6b6b;
-  }
-  /* in daylight the name catches the sun rather than glowing */
+  /* each brand colour a darker shade of its night one, to read on the cream */
+  :root { --brand-blue: #2f5fa8; --brand-amber: #8a5a00; --brand-violet: #6b46a8; --brand-green: #2f6b3b; --brand-red: #a8322a; --brand-teal: #1f6b6b; }
   h1 > span, footer a > span { text-shadow: 0 0 1px color-mix(in srgb, var(--glow) 60%, transparent); }
 }
 
@@ -149,7 +98,6 @@ h1 > span, footer a > span {
   text-shadow: 0 0 10px color-mix(in srgb, var(--glow) 60%, transparent), 0 0 24px color-mix(in srgb, var(--glow) 40%, transparent);
   animation: flow var(--flow) ease-in-out infinite;
 }
-@keyframes flow { 50% { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { h1 > span, footer a > span { animation: none; } }
 header > p { margin: var(--space-6) auto 0; font-size: var(--text-tag); font-style: italic; color: var(--fg); }
 

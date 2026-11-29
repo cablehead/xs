@@ -1,27 +1,13 @@
 /* docs.css: the xs docs, in the look of www.cross.stream. Built the same
    way as that page's site.css: every value is a token, raw tags are styled
    once and make most of the page, and a class names a block, never a look.
-   Fonts and colour ramps come from stellar.css, the splash page's own copy. */
+   Fonts and colour ramps come from the splash page's stellar.css, and the
+   colours, spaces and light mode both share from its base.css. */
 
 /* ---- tokens -------------------------------------------------------------- */
 
 :root {
-  --bg: var(--named-night-0);
-  --surface: var(--named-night-1);
-  --surface-2: var(--named-night-2);   /* a terminal's title bar */
-  --term-bg: var(--named-terminal-0);
-  --line-c: var(--named-night-4);
-  --fg: var(--named-night-0-on);
-  --fg-quiet: var(--named-night-0-dim);
-  --accent: var(--named-blue-0);
-  --accent-strong: var(--named-blue-2);
-  --glow: var(--named-glow-0);
   --brand-amber: var(--named-amber-0);
-
-  /* a picture of a Mac window's buttons, not a colour with a job */
-  --dot-red: #ff5f56;
-  --dot-amber: #ffbd2e;
-  --dot-green: #27ca3f;
 
   --text-sm: 0.875rem;
   --text-md: 1rem;
@@ -33,43 +19,15 @@
   --leading-code: 1.7;
   --bar: 2.25rem;      /* a terminal's title bar */
 
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2rem;
-  --space-6: 3rem;
-  --space-7: 5rem;
-
   --side: 16rem;       /* the sidebar */
   --measure: 46rem;    /* a line of prose */
-  --line: 1px;
-  --radius: 8px;
   --dot: 0.65rem;
-  --fade: 0.2s;
-  --flow: 3s;
 }
 
-/* Light mode, for a reader whose system is set to light: Sunlit brick, a
-   city in daylight, brick and plaster in afternoon sun, after the splash
-   page's night (n2 #11353). The same tokens, each given a daytime colour;
-   everything else follows from them. Every text colour clears 5:1 against
-   the ground. */
+/* Light mode: the colours are in base.css. Code is olive in daylight, and
+   the name catches the sun rather than glowing. */
 @media (prefers-color-scheme: light) {
-  :root {
-    --bg: #fbf6ee;             /* cream plaster */
-    --surface: #fffdf8;
-    --surface-2: #f0e3d2;      /* a terminal's title bar */
-    --term-bg: #fffcf6;
-    --line-c: #e2d3bf;
-    --fg: #2b241e;             /* brown ink */
-    --fg-quiet: #6e6257;
-    --accent: #9c3d1e;         /* terracotta */
-    --accent-strong: #7c2e14;
-    --glow: #e07a4a;
-    --brand-amber: #56682a;    /* olive, for code */
-  }
-  /* in daylight the name catches the sun rather than glowing */
+  :root { --brand-amber: #56682a; }
   .wordmark > span { text-shadow: 0 0 1px color-mix(in srgb, var(--glow) 60%, transparent); }
 }
 
@@ -150,7 +108,6 @@ button:hover { border-color: var(--accent); }
   text-shadow: 0 0 10px color-mix(in srgb, var(--glow) 60%, transparent), 0 0 24px color-mix(in srgb, var(--glow) 40%, transparent);
   animation: flow var(--flow) ease-in-out infinite;
 }
-@keyframes flow { 50% { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .wordmark > span { animation: none; } }
 
 /* ---- search: a field in the bar, the results under it --------------------- */
