@@ -1,7 +1,7 @@
 <!-- LOGO -->
 <h1>
 <p align="center">
-  <a href="https://cablehead.github.io/xs/">
+  <a href="https://www.cross.stream/docs/">
     <img src="https://github.com/user-attachments/assets/f0c019ad-885d-4837-b72b-ef6ff1f85c0f" alt="Logo">
   </a>
   <br><br>
@@ -12,7 +12,7 @@
     <br />
     <a href="#about">About</a>
     ·
-    <a href="https://cablehead.github.io/xs/">Documentation</a>
+    <a href="https://www.cross.stream/docs/">Documentation</a>
     ·
     <a href="https://discord.com/invite/YNbScHBHrh">Connect</a>
     ·
@@ -43,7 +43,7 @@ in strict order, append-only, so they can be replayed or reacted to later.
 
 For example, you might append a frame every time a message is
 [posted in a specific Discord channel](examples/discord-bot). You can then
-[`.cat`](https://cablehead.github.io/xs/reference/xs-nu/#cat) the stream to
+[`.cat`](https://www.cross.stream/docs/reference/xs-nu/) the stream to
 review all captured messages, and—if you're in a
 [Nushell](https://www.nushell.sh) session—use pipelines to filter, aggregate, or
 process them with a CLI tool.
@@ -51,7 +51,7 @@ process them with a CLI tool.
 ## Quick Start
 
 See the
-[installation guide](https://cablehead.github.io/xs/getting-started/installation/)
+[installation guide](https://www.cross.stream/docs/getting-started/installation/)
 to get started.
 
 ## Features

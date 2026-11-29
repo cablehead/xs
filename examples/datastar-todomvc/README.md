@@ -4,7 +4,7 @@
 > out of date. The example itself works with Datastar v1.0.5.
 
 TodoMVC implemented with Datastar frontend and [Nushell](https://www.nushell.sh)
-/ [cross.stream](https://cablehead.github.io/xs/) backend.
+/ [cross.stream](https://www.cross.stream/) backend.
 
 ## Live Demo
 
@@ -13,7 +13,7 @@ TodoMVC implemented with Datastar frontend and [Nushell](https://www.nushell.sh)
 ## Resources
 
 - 📖
-  **[Tutorial: Building TodoMVC with Datastar + xs](https://cablehead.github.io/xs/tutorials/datastar-todomvc/)**
+  **[Tutorial: Building TodoMVC with Datastar + xs](https://www.cross.stream/docs/how-to/datastar-todomvc/)**
 - Based on: https://data-star.dev/examples/todomvc
 
 ## Requirements
