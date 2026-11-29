@@ -197,10 +197,12 @@ body > header {
   background: var(--bg);
   position: sticky; top: 0; z-index: 2;
 }
-body > header .wordmark { font-size: var(--text-lg); }
+/* where you are: the site, then the docs under it */
+.crumb { font-size: var(--text-lg); color: var(--fg-quiet); white-space: nowrap; }
 
-body > header > a:not(.wordmark), body > header > small > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--text-sm); }
-body > header > a:not(.wordmark):hover, body > header > small > a:hover { color: var(--accent); }
+body > header > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--text-sm); }
+.crumb > a:not(.wordmark) { color: inherit; text-decoration: none; }
+body > header > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent); }
 
 #pages {
   padding: var(--space-4) var(--space-4) var(--space-6) var(--gutter);
@@ -284,7 +286,7 @@ body.home main { max-width: 72rem; margin: 0 auto; }
 @media (max-width: 760px) {
   body { grid-template-columns: minmax(0, 1fr); }
   body > header { gap: var(--space-2) var(--space-4); }
-  body > header > small { margin-right: auto; }
+  .crumb { margin-right: auto; }
   search { order: 3; flex: 1 1 100%; margin-right: 0; }
   #pages { grid-row: 3; position: static; max-height: none; border-right: 0; border-top: var(--line) solid var(--line-c); padding-left: var(--gutter); }
   main { padding-top: var(--space-4); }
