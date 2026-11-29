@@ -2,7 +2,7 @@
 # a component as raw text, and every link between pages and every image
 # leads somewhere.
 #
-#   nu docs/check-site.nu http://127.0.0.1:3045
+#   nu www/docs/check-site.nu http://127.0.0.1:3045
 #
 # Exits 1 and lists what's broken, if anything is.
 

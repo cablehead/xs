@@ -4,7 +4,7 @@
 # store, its examples in page order, in one Nushell session, so a later block
 # sees an earlier block's `let`.
 #
-#   nu docs/check-examples.nu <xs binary>
+#   nu www/docs/check-examples.nu <xs binary>
 #
 # Before comparing, both sides are cut to their words (no table borders or
 # spacing) and frame ids, hashes and times are masked, since those change on

@@ -1,6 +1,6 @@
 # xs docs, served by http-nu from the Markdown in content/.
 #
-#   http-nu :3045 docs/serve.nu
+#   http-nu --datastar :3045 www/serve.nu
 #
 # Each folder under content/ is a sidebar section; each file a page, ordered
 # by its frontmatter's sidebar.order.

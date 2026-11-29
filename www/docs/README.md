@@ -35,8 +35,8 @@ Then open http://localhost:3021/docs/. Pages are read on every request, so an ed
 CI runs both on every pull request that touches the docs:
 
 ```bash
-nu docs/check-site.nu http://localhost:3021
-nu docs/check-examples.nu (which xs | get path.0)
+nu www/docs/check-site.nu http://localhost:3021
+nu www/docs/check-examples.nu (which xs | get path.0)
 ```
 
 `check-site.nu` loads every page and follows every link and image between them. `check-examples.nu` runs each page's Nushell examples against a fresh xs store and compares the output with what the page shows.

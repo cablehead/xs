@@ -4,7 +4,7 @@
 #
 #   http-nu --datastar :3021 www/serve.nu
 #
-# One site with the docs: /docs/ is theirs, drawn by docs/serve.nu.
+# /docs/ is drawn by docs/serve.nu, in this folder.
 
 use http-nu/datastar *
 
@@ -12,7 +12,7 @@ use http-nu/datastar *
 const SITE = path self | path dirname
 
 # the docs' own handler, for everything under /docs/
-let docs = source ../docs/serve.nu
+let docs = source docs/serve.nu
 
 const RELEASE = {version: "v0.16.0" url: "https://github.com/cablehead/xs/releases/tag/v0.16.0" date: "2026-11-18"}
 

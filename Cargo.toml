@@ -16,6 +16,7 @@ exclude = [
     ".dagger/",
     ".claude/",
     "docs/",
+    "www/",
     "examples/",
     "notes/",
     "changes/",
