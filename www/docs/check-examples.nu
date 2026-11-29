@@ -13,7 +13,7 @@
 
 const DIR = path self | path dirname
 const CONTENT = $DIR | path join src content docs
-const XS_NU = $DIR | path join .. xs.nu
+const XS_NU = $DIR | path join .. .. xs.nu
 
 # The code blocks of a page in order, each with the output block after it,
 # if one is marked. Blocks without one still run: a tutorial sets things up
