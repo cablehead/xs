@@ -2,7 +2,7 @@
 
 The official documentation site for **xs** - an event stream store for personal, local-first use.
 
-Documentation is written in Markdown (`.md`) or MDX (`.mdx`) files in the `src/content/docs/` directory.
+The docs are plain Markdown files in `src/content/docs/`. [http-nu](https://github.com/cablehead/http-nu) serves them: `serve.nu` reads each page's Markdown when it's asked for and lays it out on the server, with `markdown.nu` turning the Markdown into HTML. The explanation page *Markdown as data* says how.
 
 ## Content Organization (Diataxis)
 
@@ -20,72 +20,23 @@ pages in the section that matches their purpose:
 When in doubt, ask: "Is the reader *learning* (tutorial), *doing* (how-to),
 *understanding* (explanation), or *looking something up* (reference)?"
 
-## Development Commands
+## Running the docs
 
-All commands are run from the `docs/` directory:
-
-| Command             | Action                                           |
-| :------------------ | :----------------------------------------------- |
-| `npm install`       | Installs dependencies                            |
-| `npm run dev`       | Starts local dev server at `localhost:4321/xs/`  |
-| `npm run build`     | Build your production site to `./dist/`          |
-| `npm run preview`   | Preview your build locally, before deploying     |
-| `npm run astro ...` | Run CLI commands like `astro add`, `astro check` |
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (version 18 or higher)
-- npm (comes with Node.js)
-
-### Getting Started
-
-1. Navigate to the docs directory:
-   ```bash
-   cd docs
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Install Playwright system dependencies (required for Mermaid diagrams):
-   ```bash
-   npx playwright install-deps
-   ```
-
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-The site will be available at `http://localhost:4321/xs/` (or another port if
-4321 is in use).
-
-### Building for Production
-
-To build the documentation site for production:
+From the repository root, serve the whole site, the splash page at `/` and the docs at `/docs/`:
 
 ```bash
-npm run build
+http-nu --datastar :3021 www/serve.nu
 ```
 
-This creates a `dist/` directory with the built site ready for deployment.
+Then open http://localhost:3021/docs/. Pages are read on every request, so an edit to a page shows on reload.
 
-To preview the production build locally:
+## Checks
+
+CI runs both on every pull request that touches the docs:
 
 ```bash
-npm run preview
+nu docs/check-site.nu http://localhost:3021
+nu docs/check-examples.nu (which xs | get path.0)
 ```
 
-### Automated Deployment
-
-The documentation is automatically deployed to GitHub Pages when changes are
-pushed to the `main` branch. The deployment workflow:
-
-1. **Trigger**: Push to `main` branch
-2. **Build**: Uses Node.js 18 with `npm ci` and `npm run build`
-3. **Deploy**: Publishes to GitHub Pages from the `docs/dist` directory
-
-The workflow configuration is in `.github/workflows/deploy-docs.yml`.
-
+`check-site.nu` loads every page and follows every link and image between them. `check-examples.nu` runs each page's Nushell examples against a fresh xs store and compares the output with what the page shows.
