@@ -11,7 +11,7 @@ To install:
 brew install cablehead/tap/x-macos-pasteboard
 ```
 
-You can use it as a [generator](https://cablehead.github.io/xs/reference/generators/) for `xs` to append the
+You can use it as a [service](https://www.cross.stream/docs/reference/services/) for `xs` to append the
 contents of your pasteboard to an event stream.
 
 ```nushell
