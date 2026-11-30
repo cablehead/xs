@@ -14,7 +14,7 @@ const SITE = path self | path dirname
 # the docs' own handler, for everything under /docs/
 let docs = source docs/serve.nu
 
-const RELEASE = {version: "v0.16.0" url: "https://github.com/cablehead/xs/releases/tag/v0.16.0" date: "2026-11-18"}
+const RELEASE = {version: "v0.16.1" url: "https://github.com/cablehead/xs/releases/tag/v0.16.1" date: "2026-11-30"}
 
 # What the demo appends, in order: each line typed, and the frame it makes.
 const FRAMES = [
