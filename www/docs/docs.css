@@ -218,6 +218,10 @@ figure.session::after {
 }
 figure.session pre { margin: 0; border: 0; border-radius: 0; }
 figure.session pre + pre { border-top: var(--line) dashed var(--line-c); color: var(--fg-quiet); }
+/* Output draws tables with box characters (─ ┬ │), which the site's web
+   font doesn't carry: a font that does, so every character is the same
+   width and the columns line up, and lines close enough that the bars join */
+figure.session pre + pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; line-height: 1.25; }
 figure.session pre + pre code { color: var(--fg-quiet); }
 
 mux-player {
