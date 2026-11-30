@@ -13,7 +13,6 @@
   --text-md: 1rem;
   --text-lg: 1.25rem;
   --text-xl: 1.75rem;
-  --text-hero: clamp(2.25rem, 7vw, 3rem);
   --text-tag: 1.2rem;
   --leading: 1.6;
   --leading-code: 1.7;
