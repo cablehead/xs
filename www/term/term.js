@@ -44,13 +44,18 @@ async function open(panel, status) {
     say("Booting Linux...");
     const vm = await createKernel({ distro: `${FILES}/alpine.erofs`, mounts: { "/mnt/xs": { xs, nu, "xs.nu": xsnu } }, consoleSize: { cols, rows } });
     await vm.exec("install", ["-m", "755", "/mnt/xs/xs", "/mnt/xs/nu", "/usr/local/bin/"], { user: "root" });
-    const sh = await vm.spawn(undefined, undefined, { cols, rows });
+    // set up out of sight: Nushell's config, with no banner and the xs
+    // commands loaded, and a store served in xs.nu's default place, so the
+    // terminal opens on a quiet prompt
+    const setup = [
+      "mkdir -p ~/.config/nushell ~/.local/share/cross.stream",
+      "printf '' > ~/.config/nushell/env.nu",
+      "printf '$env.config.show_banner = false\\nuse /mnt/xs/xs.nu *\\n' > ~/.config/nushell/config.nu",
+      "(xs serve ~/.local/share/cross.stream/store > /tmp/xs.log 2>&1 &)",
+    ].join(" && ");
+    const sh = await vm.spawn("sh", ["-c", `${setup}; clear; exec nu`], { cols, rows });
     sh.output.pipeTo(new WritableStream({ write: (b) => term.write(b) }));
     term.onData((d) => sh.write(d));
-    // a store served in the background, then nu with the xs commands
-    // xs.nu's commands look for the store in its default place
-    sh.write("mkdir -p ~/.local/share/cross.stream && xs serve ~/.local/share/cross.stream/store > /tmp/xs.log 2>&1 &\n");
-    sh.write("nu -e 'use /mnt/xs/xs.nu *'\n");
     say(`Ready in ${(Math.round(performance.now() - t0) / 1000).toFixed(1)} s: xs is serving a store, and nu has the xs commands.`);
     term.focus();
     window.__term = { vm, sh, term };
