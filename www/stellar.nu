@@ -1,14 +1,17 @@
 # www/stellar.nu: the site's stellar.css, cut to the values its pages use,
-# and the check that every value a page uses is defined.
+# and the check that every value a page uses is defined, and every value
+# defined is used.
 #
 #   nu www/stellar.nu build   # run Stellar on stellar.config.json, keep what's used
-#   nu www/stellar.nu check   # fail on any --name used but defined nowhere
+#   nu www/stellar.nu check   # fail on any --name used but defined nowhere,
+#                             # or defined but used nowhere
 #
 # Stellar writes every step of every ramp in stellar.config.json. The pages
 # use a few of them, so build keeps the custom properties the site refers to
 # (in its CSS, its HTML and the Nushell that draws it), and any that those
 # refer to in turn. check runs in CI: a name used but defined nowhere is an
-# error, as an undefined name is to a compiler.
+# error, as an undefined name is to a compiler, and so is a name defined
+# that nothing uses, as an unused variable is to a linter.
 
 const SITE = path self | path dirname
 
@@ -35,6 +38,35 @@ def defs [text: string] {
 # The custom properties the site's own files use.
 def used [] {
   sources | each {|f| refs (open --raw $f) } | flatten | uniq
+}
+
+# Each --name: value a text defines, with the names its value refers to.
+def decls [text: string] {
+  $text | parse --regex '(?<n>--[a-z][a-z0-9-]*)\s*:(?<v>[^;{}]*)' | each {|d| {name: $d.n refs: (refs $d.v)} }
+}
+
+# The names a page or rule uses for itself, not to define another name: a
+# CSS file's references outside its --name: value declarations, and every
+# reference in HTML and Nushell.
+def roots [] {
+  sources | each {|f|
+    let t = open --raw $f
+    if ($f | str ends-with ".css") { refs ($t | str replace --all --regex '--[a-z][a-z0-9-]*\s*:[^;{}]*' '') } else { refs $t }
+  } | flatten | uniq
+}
+
+# A name is live when a root uses it, or a live name's value refers to it.
+# A name ending in - is a prefix: every name it starts is live.
+def live [defs: list] {
+  let match = {|seen, name| $seen | any {|n| $n == $name or (($n | str ends-with '-') and ($name | str starts-with $n)) } }
+  mut seen = roots
+  loop {
+    let s = $seen
+    let more = $defs | where {|d| do $match $s $d.name } | get refs | flatten | uniq | where {|n| $n not-in $s }
+    if ($more | is-empty) { break }
+    $seen = $seen | append $more
+  }
+  $seen
 }
 
 export def main [] { help main }
@@ -76,9 +108,13 @@ export def "main check" [] {
   # defined in CSS, stellar.css included, or inline in a page (style="--kind: ...")
   let defined = sources | append ($SITE | path join stellar.css) | each {|f| defs (open --raw $f) } | flatten | uniq
   let missing = used | where {|n| if ($n | str ends-with '-') { not ($defined | any {|d| $d | str starts-with $n }) } else { $n not-in $defined } }
-  if ($missing | is-not-empty) {
-    print $"used but defined nowhere: ($missing | str join ', ')"
-    exit 1
-  }
-  print $"(used | length) custom properties used, all defined"
+  # defined in the site's CSS or stellar.css, but neither a page nor a live
+  # value uses it: dead weight, or a name a page lost
+  let defs = sources | append ($SITE | path join stellar.css) | where {|f| $f | str ends-with ".css" } | each {|f| decls (open --raw $f) } | flatten
+  let l = live $defs
+  let unused = $defs | get name | uniq | where {|d| not ($l | any {|n| $n == $d or (($n | str ends-with '-') and ($d | str starts-with $n)) }) }
+  if ($missing | is-not-empty) { print $"used but defined nowhere: ($missing | str join ', ')" }
+  if ($unused | is-not-empty) { print $"defined but used nowhere: ($unused | str join ', ')" }
+  if ($missing | is-not-empty) or ($unused | is-not-empty) { exit 1 }
+  print $"(used | length) custom properties used, all defined; ($defs | get name | uniq | length) defined, all used"
 }
