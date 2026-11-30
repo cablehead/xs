@@ -70,9 +70,20 @@ def topbar [] {
 <input type="search" placeholder="Search the docs" aria-label="Search the docs" data-bind:q data-on:input__debounce.200ms="($get)">
 <div id="results"></div>
 </search>
+<button type="button" id="term-open">Terminal</button>
 <a href="https://github.com/cablehead/xs">GitHub</a>
 <a href="https://discord.com/invite/YNbScHBHrh">Discord</a>
 </header>'
+}
+
+# The terminal's panel, hidden until the top bar's Terminal button opens
+# it: Linux, xs and Nushell in the browser (www/term/term.js).
+def terminal [] {
+  '<section id="term" hidden aria-label="terminal">
+<p><span class="term-status">Starting...</span> <button type="button" class="term-close">Close</button></p>
+<div class="term-screen"></div>
+</section>
+<script type="module" src="/term/term.js"></script>'
 }
 
 def head [title: string] {
@@ -96,6 +107,7 @@ def layout [title: string current: string body: string] {
 (topbar)
 <nav id="pages">(sidebar $current)</nav>
 <main><h1>($title | escape-html)</h1>($body)</main>
+(terminal)
 </body>
 </html>'
 }

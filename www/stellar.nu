@@ -19,7 +19,7 @@ const SITE = path self | path dirname
 # Nushell that writes pages and scripts.
 def sources [] {
   glob ($SITE | path join "**" "*.{css,html,nu}")
-  | where {|f| ($f | path basename) not-in [stellar.css stellar.nu] and not ($f | str contains "/src/content/") }
+  | where {|f| ($f | path basename) not-in [stellar.css stellar.nu] and not ($f | str contains "/src/content/") and not ($f | str contains "/term/files/") }
 }
 
 # Names a text refers to: var(--name), or "--name" in quotes, as a script

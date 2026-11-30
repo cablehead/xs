@@ -1,0 +1,36 @@
+# The files the docs' terminal runs on, pinned by URL and SHA-256 (the
+# digests GitHub lists for each release asset). www/term/fetch.nu downloads
+# whatever is missing into www/term/files/, which git ignores, and the site
+# serves them from /term/files/. Bump xs here with the RELEASE line in
+# www/serve.nu.
+[
+  {
+    name: unkernel
+    url: "https://github.com/pithings/unkernel/releases/download/v0.3.0-261130-3ef745b/unkernel.tgz"
+    sha256: "5c1c7de2663a6ef5a66ac527c8e5eb6cbc2b815f0f5d8d08a0f6275dab77ee90"
+    unpack: sdk
+  }
+  {
+    name: alpine
+    url: "https://github.com/pithings/unkernel/releases/download/v0.3.0-261130-3ef745b/alpine.erofs"
+    sha256: "b7f5c84d35dbcb999a8b59e57928fc3411e5f153d7cbf8422dd8efee60da15af"
+    unpack: file
+    file: alpine.erofs
+  }
+  {
+    name: xs
+    url: "https://github.com/cablehead/xs/releases/download/v0.16.1/cross-stream-v0.16.1-linux-arm64.tar.gz"
+    sha256: "0025fadf5a9d55d5f5c9c4c561a80aebfc6362c3243e4fc741739e0bd2b9fcd4"
+    unpack: binary
+    member: "cross-stream-v0.16.1/xs"
+    file: xs.gz
+  }
+  {
+    name: nu
+    url: "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-aarch64-unknown-linux-musl.tar.gz"
+    sha256: "19966b94ae19f52e2cf0402cb99844ddfa06e2361cf6c77b1b2e29abd17e9188"
+    unpack: binary
+    member: "nu-0.117.0-aarch64-unknown-linux-musl/nu"
+    file: nu.gz
+  }
+]
