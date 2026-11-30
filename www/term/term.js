@@ -44,7 +44,6 @@ async function open(panel, status) {
     fit.fit();
     const cols = term.cols, rows = term.rows;
     say("Downloading xs and Nushell, about 50 MB the first time...");
-    const t0 = performance.now();
     const [xs, nu, xsnu, config] = await Promise.all([gunzip(`${FILES}/xs.gz`), gunzip(`${FILES}/nu.gz`), fetch(`${FILES}/xs.nu`).then((r) => r.text()), fetch("/term/config.nu").then((r) => r.text())]);
     say("Booting Linux...");
     const vm = await createKernel({ distro: `${FILES}/alpine.erofs`, mounts: { "/mnt/xs": { xs, nu, "xs.nu": xsnu, "config.nu": config } }, consoleSize: { cols, rows } });
@@ -64,7 +63,8 @@ async function open(panel, status) {
     const refit = () => { if (panel.hidden) return; fit.fit(); sh.resize(term.cols, term.rows); };
     window.addEventListener("resize", refit);
     panel.refit = refit;
-    say(`Ready in ${(Math.round(performance.now() - t0) / 1000).toFixed(1)} s: xs is serving a store, and nu has the xs commands.`);
+    // the status line is for waiting and failing; once the prompt is up it says nothing
+    say("");
     term.focus();
     window.__term = { vm, sh, term };
   } catch (e) {
