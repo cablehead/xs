@@ -261,4 +261,4 @@ body.home main { max-width: 72rem; margin: 0 auto; }
 }
 #term[hidden] { display: none; }
 #term > p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); font: var(--text-sm) var(--font-mono); color: var(--fg); }
-.term-screen { overflow-x: auto; }
+.term-screen { height: 50vh; }

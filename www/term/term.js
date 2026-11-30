@@ -7,6 +7,7 @@
 
 const FILES = "/term/files";
 const XTERM = "https://cdnjs.cloudflare.com/ajax/libs/xterm/5.5.0";
+const FIT = "https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js";
 
 const load = (tag, attrs) => new Promise((ok, fail) => {
   const el = Object.assign(document.createElement(tag), attrs);
@@ -24,7 +25,7 @@ let started = false;
 
 async function open(panel, status) {
   panel.hidden = false;
-  if (started) return;
+  if (started) { panel.refit?.(); return; }
   started = true;
   const say = (t) => { status.textContent = t; };
   try {
@@ -33,29 +34,36 @@ async function open(panel, status) {
     if (!support.ok) { say(`This browser can't run the terminal: ${support.problems.join("; ")}`); return; }
     await Promise.all([
       load("link", { rel: "stylesheet", href: `${XTERM}/xterm.min.css` }),
-      load("script", { src: `${XTERM}/xterm.js` }),
+      load("script", { src: `${XTERM}/xterm.js` }).then(() => load("script", { src: FIT })),
     ]);
-    const cols = 100, rows = 24;
-    const term = new window.Terminal({ cols, rows, convertEol: false });
+    // the terminal fills its panel, and follows it when the window resizes
+    const term = new window.Terminal();
+    const fit = new window.FitAddon.FitAddon();
+    term.loadAddon(fit);
     term.open(panel.querySelector(".term-screen"));
+    fit.fit();
+    const cols = term.cols, rows = term.rows;
     say("Downloading xs and Nushell, about 50 MB the first time...");
     const t0 = performance.now();
-    const [xs, nu, xsnu] = await Promise.all([gunzip(`${FILES}/xs.gz`), gunzip(`${FILES}/nu.gz`), fetch(`${FILES}/xs.nu`).then((r) => r.text())]);
+    const [xs, nu, xsnu, config] = await Promise.all([gunzip(`${FILES}/xs.gz`), gunzip(`${FILES}/nu.gz`), fetch(`${FILES}/xs.nu`).then((r) => r.text()), fetch("/term/config.nu").then((r) => r.text())]);
     say("Booting Linux...");
-    const vm = await createKernel({ distro: `${FILES}/alpine.erofs`, mounts: { "/mnt/xs": { xs, nu, "xs.nu": xsnu } }, consoleSize: { cols, rows } });
+    const vm = await createKernel({ distro: `${FILES}/alpine.erofs`, mounts: { "/mnt/xs": { xs, nu, "xs.nu": xsnu, "config.nu": config } }, consoleSize: { cols, rows } });
     await vm.exec("install", ["-m", "755", "/mnt/xs/xs", "/mnt/xs/nu", "/usr/local/bin/"], { user: "root" });
-    // set up out of sight: Nushell's config, with no banner and the xs
-    // commands loaded, and a store served in xs.nu's default place, so the
-    // terminal opens on a quiet prompt
+    // set up out of sight: Nushell's config (www/term/config.nu: no banner,
+    // the xs commands loaded) and a store served in xs.nu's default place,
+    // so the terminal opens on a quiet prompt
     const setup = [
       "mkdir -p ~/.config/nushell ~/.local/share/cross.stream",
       "printf '' > ~/.config/nushell/env.nu",
-      "printf '$env.config.show_banner = false\\nuse /mnt/xs/xs.nu *\\n' > ~/.config/nushell/config.nu",
+      "cp /mnt/xs/config.nu ~/.config/nushell/config.nu",
       "(xs serve ~/.local/share/cross.stream/store > /tmp/xs.log 2>&1 &)",
     ].join(" && ");
     const sh = await vm.spawn("sh", ["-c", `${setup}; clear; exec nu`], { cols, rows });
     sh.output.pipeTo(new WritableStream({ write: (b) => term.write(b) }));
     term.onData((d) => sh.write(d));
+    const refit = () => { if (panel.hidden) return; fit.fit(); sh.resize(term.cols, term.rows); };
+    window.addEventListener("resize", refit);
+    panel.refit = refit;
     say(`Ready in ${(Math.round(performance.now() - t0) / 1000).toFixed(1)} s: xs is serving a store, and nu has the xs commands.`);
     term.focus();
     window.__term = { vm, sh, term };
