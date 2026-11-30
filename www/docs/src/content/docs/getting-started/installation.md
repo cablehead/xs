@@ -39,6 +39,16 @@ Then install `xs`:
 eget cablehead/xs
 ```
 
+### mise
+
+[mise](https://mise.jdx.dev) installs the same prebuilt binaries from GitHub releases:
+
+```sh
+mise use -g github:cablehead/xs
+```
+
+Without `-g`, it pins `xs` in the current project's `mise.toml` instead.
+
 ### cargo
 
 Works on Linux, macOS, and Windows.
