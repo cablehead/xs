@@ -247,17 +247,48 @@ Finally, let's pull a list of all our notes.
 
 #### nushell
 
-We can filter by topic and then pull out the text of each note:
+`-T` filters the stream by topic:
 
 ```nushell
-.cat | where topic == "notes" | each { $in.meta.text }
+.cat -T notes | get meta.text
 ```
 
 ```text output
 ───┬───────────────────
-0 │ a quick note
-1 │ submit TPS report
+ 0 │ a quick note
+ 1 │ submit TPS report
 ───┴───────────────────
+```
+
+Each frame's id carries the time it was written, and `--with-timestamp` adds
+it as a column. Nushell reads it as a date, so we can see when we wrote each
+note:
+
+```nushell
+.cat -T notes --with-timestamp | select timestamp meta.text
+```
+
+```text output
+─#─┬───timestamp───┬─────meta.text─────
+ 0 │ 4 minutes ago │ a quick note
+ 1 │ 1 minute ago  │ submit TPS report
+───┴───────────────┴───────────────────
+```
+
+how long we took between them:
+
+```nushell
+.cat -T notes --with-timestamp | get timestamp | $in.1 - $in.0
+```
+
+```text
+3min 12sec
+```
+
+and which notes are from the last hour:
+
+```nushell
+.cat -T notes --with-timestamp | where timestamp > ((date now) - 1hr) | get meta.text
 ```
 
 Fun!
@@ -265,7 +296,7 @@ Fun!
 #### bash
 
 ```bash
-xs cat ./store | jq -r 'select(.topic == "notes") | .meta.text'
+xs cat ./store -T notes | jq -r .meta.text
 ```
 
 ```text output
@@ -273,7 +304,13 @@ a quick note
 submit TPS report
 ```
 
-Fun! If you haven't already, check out the [Nushell](https://www.nushell.sh) tab. `xs` pairs
-well with Nushell's structured data pipeline.
+```bash
+xs cat ./store -T notes --with-timestamp | jq -r '[.timestamp, .meta.text] | @tsv'
+```
+
+```text
+2026-12-01T02:30:07.316+00:00	a quick note
+2026-12-01T02:30:09.343+00:00	submit TPS report
+```
 
 <!-- /tabs -->
