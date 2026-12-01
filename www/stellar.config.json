@@ -608,46 +608,12 @@
         {
           "name": "mono",
           "faces": [
-            "Dank Mono",
-            "Operator Mono",
             "Inconsolata",
-            "Fira Mono",
             "ui-monospace",
             "SF Mono",
-            "Monaco",
-            "Droid Sans Mono",
-            "Source Code Pro",
-            "Cascadia Code",
             "Menlo",
             "Consolas",
             "DejaVu Sans Mono",
-            "monospace"
-          ]
-        },
-        {
-          "name": "monospace-code",
-          "faces": [
-            "Dank Mono",
-            "Operator Mono",
-            "Inconsolata",
-            "Fira Mono",
-            "ui-monospace",
-            "SF Mono",
-            "Monaco",
-            "Droid Sans Mono",
-            "Source Code Pro",
-            "Cascadia Code",
-            "Menlo",
-            "Consolas",
-            "DejaVu Sans Mono",
-            "monospace"
-          ]
-        },
-        {
-          "name": "monospace-slab-serif",
-          "faces": [
-            "Nimbus Mono PS",
-            "Courier New",
             "monospace"
           ]
         },
