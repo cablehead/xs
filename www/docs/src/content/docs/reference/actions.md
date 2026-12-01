@@ -87,7 +87,7 @@ Append `xs.action.<name>.term` to undefine an action. The runtime emits
 
 ```nushell
 # Permanently remove the repeat action
-null | .append xs.action.repeat.term
+.append xs.action.repeat.term
 ```
 
 ## Error Handling

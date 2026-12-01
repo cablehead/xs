@@ -72,7 +72,7 @@ second word after the language:
 
 ````markdown
 ```bash
-echo -n | xs append ./store notes --meta '{"text":"a quick note"}'
+xs append ./store notes --meta '{"text":"a quick note"}'
 ```
 
 ```json output
@@ -90,7 +90,7 @@ between a pair of comments, and each output block marked `output`:
 ### nushell
 
 ```nushell
-null | .append notes --meta {text: "a quick note"}
+.append notes --meta {text: "a quick note"}
 ```
 
 ```text output
@@ -106,7 +106,7 @@ null | .append notes --meta {text: "a quick note"}
 ### bash
 
 ```bash
-echo -n | xs append ./store notes --meta '{"text":"a quick note"}'
+xs append ./store notes --meta '{"text":"a quick note"}'
 ```
 
 ```json output

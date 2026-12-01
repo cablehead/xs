@@ -8,7 +8,7 @@ sidebar:
 Append `xs.action.<name>.term` to remove a previously defined action.
 
 ```nushell
-null | .append xs.action.repeat.term
+.append xs.action.repeat.term
 ```
 
 The runtime drops the action from its active set and emits an

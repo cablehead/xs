@@ -73,7 +73,7 @@ OK! Let's append our first event:
 #### nushell
 
 ```nushell
-null | .append notes --meta {text: "a quick note"}
+.append notes --meta {text: "a quick note"}
 ```
 
 ```text output
@@ -89,7 +89,7 @@ null | .append notes --meta {text: "a quick note"}
 #### bash
 
 ```bash
-echo -n | xs append ./store notes --meta '{"text":"a quick note"}'
+xs append ./store notes --meta '{"text":"a quick note"}'
 ```
 
 ```json output
@@ -170,7 +170,7 @@ Let's submit another note:
 #### nushell
 
 ```nushell
-null | .append notes --meta {text: "submit TPS report"}
+.append notes --meta {text: "submit TPS report"}
 .cat
 ```
 
@@ -209,7 +209,7 @@ submit TPS report
 #### bash
 
 ```bash
-echo -n | xs append ./store notes --meta '{"text":"submit TPS report"}'
+xs append ./store notes --meta '{"text":"submit TPS report"}'
 xs cat ./store
 ```
 

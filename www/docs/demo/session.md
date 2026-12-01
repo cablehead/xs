@@ -5,7 +5,7 @@ title: Your First Stream
 Append a note:
 
 ```nushell
-null | .append notes --meta {text: "a quick note"}
+.append notes --meta {text: "a quick note"}
 ```
 
 ```text output
@@ -20,7 +20,7 @@ null | .append notes --meta {text: "a quick note"}
 The same from bash, where it comes back as JSON:
 
 ```bash
-echo -n | xs append ./store notes --meta '{"text":"a quick note"}'
+xs append ./store notes --meta '{"text":"a quick note"}'
 ```
 
 ```json output

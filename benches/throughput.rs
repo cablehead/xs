@@ -295,7 +295,7 @@ fn actor_closure(emit: bool, filtered: bool, target: usize) -> String {
     if $frame.topic != "ev" {{ return {{next: $state}} }}
     let n = ($state | default 0) + 1
     {body}
-    if $n == {target} {{ null | .append "bench.done" }}
+    if $n == {target} {{ .append "bench.done" }}
     {{next: $n}}
   }}
   start: "first"
