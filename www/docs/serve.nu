@@ -86,6 +86,13 @@ def terminal [] {
 <script type="module" src="/term/term.js"></script>'
 }
 
+# A stylesheet's address with its contents' hash, so a browser fetches it
+# again when it changes, as the home page's are (www/serve.nu).
+def css [path: string]: nothing -> string {
+  let rev = open --raw ($DIR | path join .. ($path | str trim --left --char "/")) | hash md5 | str substring 0..7
+  $"($path)?v=($rev)"
+}
+
 def head [title: string] {
   $'<!doctype html>
 <html lang="en">
@@ -93,10 +100,10 @@ def head [title: string] {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>($title | escape-html)</title>
-<link rel="stylesheet" href="/stellar.css">
-<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="(css /stellar.css)">
+<link rel="stylesheet" href="(css /base.css)">
 <link rel="stylesheet" href="($BASE)/syntax.css">
-<link rel="stylesheet" href="($BASE)/docs.css">
+<link rel="stylesheet" href="(css /docs/docs.css)">
 <script type="module" src="($DATASTAR_JS_PATH)"></script>
 </head>'
 }
