@@ -217,6 +217,10 @@ figure.session::after {
   border-bottom: var(--line) solid var(--line-c);
 }
 figure.session pre { margin: 0; border: 0; border-radius: 0; }
+/* the command's prompt, drawn by the page, so a copy or a selection never
+   takes it; copy sits in the title bar */
+figure.session .copy + pre code::before { content: "$ "; color: var(--fg-quiet); }
+figure.session .copy { position: absolute; z-index: 2; top: 0; right: var(--space-2); height: var(--bar); padding-block: 0; border: 0; background: none; color: var(--fg-quiet); font: var(--text-sm) var(--font-mono); }
 figure.session pre + pre { border-top: var(--line) dashed var(--line-c); color: var(--fg-quiet); }
 figure.session pre + pre code { color: var(--fg-quiet); }
 

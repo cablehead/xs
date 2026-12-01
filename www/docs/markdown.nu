@@ -57,7 +57,9 @@ def tabs-html [lines: list<string> nodes: list] {
 
 # demo:session
 def session-html [lines: list<string> command: record output: record] {
-  $'<figure class="session">(md-of $lines [$command])(md-of $lines [$output])</figure>'
+  # copy takes the command alone: the block right after the button
+  let copy = "<button type=\"button\" class=\"copy\" onclick=\"navigator.clipboard.writeText(this.nextElementSibling.innerText); this.textContent = 'copied'; setTimeout(() => this.textContent = 'copy', 1200)\">copy</button>"
+  $'<figure class="session">($copy)(md-of $lines [$command])(md-of $lines [$output])</figure>'
 }
 # /demo:session
 
