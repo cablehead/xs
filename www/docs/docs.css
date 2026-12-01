@@ -218,9 +218,9 @@ figure.session::after {
 }
 figure.session pre { margin: 0; border: 0; border-radius: 0; }
 /* the command's prompt, drawn by the page, so a copy or a selection never
-   takes it; copy sits in the title bar */
+   takes it; copy sits at the end of the command's first line */
 figure.session .copy + pre code::before { content: "$ "; color: var(--fg-quiet); }
-figure.session .copy { position: absolute; z-index: 2; top: 0; right: var(--space-2); height: var(--bar); padding-block: 0; border: 0; background: none; color: var(--fg-quiet); font: var(--text-sm) var(--font-mono); }
+figure.session .copy { position: absolute; z-index: 2; top: calc(var(--bar) + var(--space-3)); right: var(--space-4); height: calc(var(--text-sm) * var(--leading-code)); padding-block: 0; border: 0; background: none; color: var(--fg-quiet); font: var(--text-sm) var(--font-mono); }
 figure.session pre + pre { border-top: var(--line) dashed var(--line-c); color: var(--fg-quiet); }
 figure.session pre + pre code { color: var(--fg-quiet); }
 
