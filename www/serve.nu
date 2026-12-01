@@ -49,9 +49,9 @@ const PARTS = [
       {id: notes title: "Get all notes" comment: "Filter events to show only notes entries" cmd: '.cat --topic notes | get meta.text' rows: ($FRAMES | where topic == notes | get text)}
       {id: goal title: "Get current goal" comment: "The latest goal: the last frame on its topic" cmd: '.last goal | get meta.text' rows: [($FRAMES | where topic == goal | last | get text)]}
     ]
-    # the stylesheets' version, so a browser fetches them again when either changes
-    let css_v = [stellar.css base.css site.css] | each {|f| open --raw ($SITE | path join $f) } | str join | hash md5 | str substring 0..7
-    {frames: $FRAMES parts: $PARTS release: $RELEASE queries: $queries datastar: $DATASTAR_JS_PATH css_v: $css_v}
+    # each stylesheet's address carries a hash of it, so a browser fetches it again when it changes
+    let css = {stellar: (.static-href $SITE /stellar.css) base: (.static-href $SITE /base.css) site: (.static-href $SITE /site.css)}
+    {frames: $FRAMES parts: $PARTS release: $RELEASE queries: $queries datastar: $DATASTAR_JS_PATH css: $css}
     | .mj ($SITE | path join index.html)
   } else {
     .static $SITE $req.path

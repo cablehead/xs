@@ -22,8 +22,8 @@ jobs:
       run: cargo build --release --bin xs
     - name: Fetch http-nu
       run: |
-        curl -sL https://github.com/cablehead/http-nu/releases/download/v0.19.0/http-nu-v0.19.0-linux-amd64.tar.gz | tar -xz
-        echo "$PWD/http-nu-v0.19.0" >> "$GITHUB_PATH"
+        curl -sL https://github.com/cablehead/http-nu/releases/download/v0.19.1/http-nu-v0.19.1-linux-amd64.tar.gz | tar -xz
+        echo "$PWD/http-nu-v0.19.1" >> "$GITHUB_PATH"
     - name: Every CSS value the site uses is defined, and every one defined is used
       run: nu www/stellar.nu check
     - name: Every page, link and image

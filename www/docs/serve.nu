@@ -93,10 +93,10 @@ def head [title: string] {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>($title | escape-html)</title>
-<link rel="stylesheet" href="/stellar.css">
-<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="(.static-href ($DIR | path join ..) /stellar.css)">
+<link rel="stylesheet" href="(.static-href ($DIR | path join ..) /base.css)">
 <link rel="stylesheet" href="($BASE)/syntax.css">
-<link rel="stylesheet" href="($BASE)/docs.css">
+<link rel="stylesheet" href="(.static-href ($DIR | path join ..) /docs/docs.css)">
 <script type="module" src="($DATASTAR_JS_PATH)"></script>
 </head>'
 }
