@@ -5,7 +5,7 @@ title: Your First Stream
 Append a note:
 
 ```nushell
-null | .append notes --meta {text: "a quick note"}
+.append notes --meta {text: "a quick note"}
 ```
 
 ```text output

@@ -90,7 +90,7 @@ between a pair of comments, and each output block marked `output`:
 ### nushell
 
 ```nushell
-null | .append notes --meta {text: "a quick note"}
+.append notes --meta {text: "a quick note"}
 ```
 
 ```text output

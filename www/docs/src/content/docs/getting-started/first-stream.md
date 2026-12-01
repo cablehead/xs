@@ -73,7 +73,7 @@ OK! Let's append our first event:
 #### nushell
 
 ```nushell
-null | .append notes --meta {text: "a quick note"}
+.append notes --meta {text: "a quick note"}
 ```
 
 ```text output
@@ -170,7 +170,7 @@ Let's submit another note:
 #### nushell
 
 ```nushell
-null | .append notes --meta {text: "submit TPS report"}
+.append notes --meta {text: "submit TPS report"}
 .cat
 ```
 
