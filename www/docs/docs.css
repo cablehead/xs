@@ -9,11 +9,6 @@
 :root {
   --brand-amber: var(--named-amber-0);
 
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
-  --text-tag: 1.2rem;
   --leading: 1.6;
   --leading-code: 1.7;
   --bar: 2.25rem;      /* a terminal's title bar */
@@ -39,21 +34,21 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: var(--text-md)/var(--leading) var(--font-mono);
+  font: var(--font-size-0)/var(--leading) var(--font-mono);
   -webkit-font-smoothing: antialiased;
   --gutter: clamp(var(--space-3), 4vw, var(--space-5));
 }
 h1, h2, h3, h4 { font-weight: normal; color: var(--fg); line-height: 1.3; margin: var(--space-6) 0 var(--space-3); }
-h1 { font-size: var(--text-xl); margin-top: 0; }
-h2 { font-size: var(--text-lg); color: var(--accent); padding-bottom: var(--space-2); border-bottom: var(--line) solid var(--line-c); }
-h3 { font-size: var(--text-md); color: var(--brand-amber); margin-top: var(--space-5); }
-h4 { font-size: var(--text-md); color: var(--fg-quiet); }
+h1 { font-size: var(--font-size-4); margin-top: 0; }
+h2 { font-size: var(--font-size-2); color: var(--accent); padding-bottom: var(--space-2); border-bottom: var(--line) solid var(--line-c); }
+h3 { font-size: var(--font-size-0); color: var(--brand-amber); margin-top: var(--space-5); }
+h4 { font-size: var(--font-size-0); color: var(--fg-quiet); }
 p, ul, ol, table, blockquote, figure, pre, mux-player { margin: 0 0 var(--space-3); }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent-strong); }
 strong { font-weight: normal; color: var(--accent-strong); }
 code { font: inherit; color: var(--brand-amber); }
-small { font-size: var(--text-sm); color: var(--fg-quiet); }
+small { font-size: var(--font-size--1); color: var(--fg-quiet); }
 hr { border: 0; border-top: var(--line) solid var(--line-c); margin: var(--space-5) 0; }
 img { max-width: 100%; height: auto; border-radius: var(--radius); }
 li + li { margin-top: var(--space-1); }
@@ -61,7 +56,7 @@ ul ul, ol ol, li > ul, li > ol { margin: var(--space-1) 0 0; }
 
 /* code: a terminal pane, without the title bar unless it is a session */
 pre {
-  font: var(--text-sm)/var(--leading-code) var(--font-mono);
+  font: var(--font-size-0)/var(--leading-code) var(--font-mono);
   background: var(--term-bg);
   border: var(--line) solid var(--line-c);
   border-radius: var(--radius);
@@ -72,14 +67,14 @@ pre code { color: var(--fg); }
 /* every code block's copy button, at the end of its first line; a check
    shows for a moment once it has copied */
 pre { position: relative; }
-pre > .copy { position: absolute; top: var(--space-3); right: var(--space-4); height: calc(var(--text-sm) * var(--leading-code)); padding: 0; border: 0; background: none; color: var(--fg-quiet); cursor: pointer; }
+pre > .copy { position: absolute; top: var(--space-3); right: var(--space-4); height: calc(var(--font-size-0) * var(--leading-code)); padding: 0; border: 0; background: none; color: var(--fg-quiet); cursor: pointer; }
 pre > .copy:hover { color: var(--fg); }
 pre > .copy > svg + svg, pre > .copy[data-copied] > svg:first-child { display: none; }
 pre > .copy[data-copied] > svg + svg { display: inline; }
 /* syntax.css colours the code, on a background of its own: the pane wins */
 pre.code, pre .code { background: var(--term-bg); }
 
-table { border-collapse: collapse; font-size: var(--text-sm); display: block; overflow-x: auto; }
+table { border-collapse: collapse; font-size: var(--font-size-0); display: block; overflow-x: auto; }
 th, td { padding: var(--space-1) var(--space-3); border: var(--line) solid var(--line-c); text-align: left; vertical-align: top; }
 th { font-weight: normal; color: var(--accent); background: var(--surface); }
 
@@ -92,7 +87,7 @@ blockquote {
 blockquote > :last-child { margin-bottom: 0; }
 
 button {
-  font: var(--text-sm) var(--font-mono);
+  font: var(--font-size-0) var(--font-mono);
   color: var(--fg);
   background: var(--bg);
   border: var(--line) solid var(--line-c);
@@ -121,7 +116,7 @@ button:hover { border-color: var(--accent); }
 search { position: relative; flex: 0 1 18rem; margin-right: auto; }
 search input {
   width: 100%;
-  font: var(--text-sm) var(--font-mono);
+  font: var(--font-size-0) var(--font-mono);
   color: var(--fg);
   background: var(--surface);
   border: var(--line) solid var(--line-c);
@@ -141,8 +136,8 @@ search input:focus { outline: none; border-color: var(--accent); }
 #results a { display: block; padding: var(--space-2) var(--space-3); border-radius: calc(var(--radius) / 2); color: var(--fg); text-decoration: none; }
 #results a:hover, #results a:focus { background: var(--surface-2); }
 #results a > span { color: var(--accent); }
-#results p { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--fg-quiet); }
-#results > p { padding: var(--space-2) var(--space-3); margin: 0; font-size: var(--text-sm); color: var(--fg-quiet); }
+#results p { margin: var(--space-1) 0 0; font-size: var(--font-size--1); color: var(--fg-quiet); }
+#results > p { padding: var(--space-2) var(--space-3); margin: 0; font-size: var(--font-size--1); color: var(--fg-quiet); }
 
 /* ---- the page: a bar across the top, the sidebar, the page ---------------- */
 
@@ -161,19 +156,19 @@ body > header {
   position: sticky; top: 0; z-index: 2;
 }
 /* where you are: the site, then the docs under it */
-.crumb { font-size: var(--text-lg); color: var(--fg-quiet); white-space: nowrap; }
+.crumb { font-size: var(--font-size-2); color: var(--fg-quiet); white-space: nowrap; }
 
-body > header > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--text-sm); }
+body > header > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--font-size-0); }
 .crumb > a:not(.wordmark) { color: inherit; text-decoration: none; }
 body > header > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent); }
 
 #pages {
   padding: var(--space-4) var(--space-4) var(--space-6) var(--gutter);
   border-right: var(--line) solid var(--line-c);
-  font-size: var(--text-sm);
+  font-size: var(--font-size-0);
   position: sticky; top: 3.5rem; align-self: start; max-height: calc(100vh - 3.5rem); overflow-y: auto;
 }
-#pages h2 { font-size: var(--text-sm); color: var(--fg-quiet); border: 0; padding: 0; margin: var(--space-4) 0 var(--space-2); text-transform: lowercase; }
+#pages h2 { font-size: var(--font-size-0); color: var(--fg-quiet); border: 0; padding: 0; margin: var(--space-4) 0 var(--space-2); text-transform: lowercase; }
 #pages h2:first-child { margin-top: 0; }
 #pages ul { list-style: none; margin: 0; padding: 0; }
 #pages li + li { margin-top: 0; }
@@ -186,13 +181,13 @@ main > h1 { margin-bottom: var(--space-4); }
 
 /* ---- the home page: the contents, every page by section ----------------- */
 
-.lede { font-size: var(--text-lg); max-width: var(--measure); }
+.lede { font-size: var(--font-size-2); max-width: var(--measure); }
 .contents { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: var(--space-5) var(--space-6); margin-top: var(--space-6); }
 .contents h2 { margin-top: 0; }
 .contents section > p { color: var(--fg-quiet); }
 .contents ul { list-style: none; padding: 0; }
 .contents li + li { margin-top: var(--space-2); }
-.contents li > span { display: block; font-size: var(--text-sm); color: var(--fg-quiet); }
+.contents li > span { display: block; font-size: var(--font-size--1); color: var(--fg-quiet); }
 
 /* ---- blocks the renderer draws -------------------------------------------- */
 
@@ -274,5 +269,5 @@ body.home main { max-width: 72rem; margin: 0 auto; }
   padding: var(--space-2) var(--space-3);
 }
 #term[hidden] { display: none; }
-#term > p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); font: var(--text-sm) var(--font-mono); color: var(--fg); }
+#term > p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); font: var(--font-size--1) var(--font-mono); color: var(--fg); }
 .term-screen { height: 50vh; }

@@ -11,6 +11,15 @@
 @font-face { font-family: Inconsolata; src: url(/fonts/inconsolata-box.woff2) format("woff2"); font-weight: 400; unicode-range: U+2500-257F; }
 @font-face { font-family: Inconsolata; src: url(/fonts/inconsolata-box.woff2) format("woff2"); font-weight: 700; unicode-range: U+2500-257F; }
 
+/* Type, for the splash page and the docs alike: one weight, normal, and five
+   steps of stellar's --font-size scale, each with one job. A new size or
+   weight is added here first, with its job.
+     --font-size--1  small: captions, footnotes, the splash page's frames
+     --font-size-0   body: prose, code, tables, the sidebar, buttons
+     --font-size-2   heading: h2, the lede, the tagline
+     --font-size-4   title: a docs page's h1
+     --font-size-6   hero: the splash page's h1 */
+
 :root {
   --bg: var(--named-night-0);
   --surface: var(--named-night-1);
