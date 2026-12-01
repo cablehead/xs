@@ -20,7 +20,7 @@ Append a note:
 The same from bash, where it comes back as JSON:
 
 ```bash
-echo -n | xs append ./store notes --meta '{"text":"a quick note"}'
+xs append ./store notes --meta '{"text":"a quick note"}'
 ```
 
 ```json output

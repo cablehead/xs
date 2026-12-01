@@ -89,7 +89,7 @@ OK! Let's append our first event:
 #### bash
 
 ```bash
-echo -n | xs append ./store notes --meta '{"text":"a quick note"}'
+xs append ./store notes --meta '{"text":"a quick note"}'
 ```
 
 ```json output
@@ -209,7 +209,7 @@ submit TPS report
 #### bash
 
 ```bash
-echo -n | xs append ./store notes --meta '{"text":"submit TPS report"}'
+xs append ./store notes --meta '{"text":"submit TPS report"}'
 xs cat ./store
 ```
 
