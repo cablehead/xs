@@ -51,7 +51,7 @@ Stream frames from the store. Wraps [`xs cat`](../cli/#cat).
      [--from <id>] [--topic (-T) <patterns>]
 ```
 
-The flags are the [read options](../read-options/); `-T` accepts a topic
+The flags are the [read options](../read-options/); `--topic` accepts a topic
 pattern, a comma-separated list, or a Nushell list of strings. Two flags are
 Nushell-only: `--detail` (`-d`) includes all frame fields, and
 `--with-timestamp` returns the timestamp as a native `datetime`.

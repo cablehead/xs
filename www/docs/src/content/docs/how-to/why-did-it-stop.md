@@ -22,7 +22,7 @@ meta to know what happened:
 ### "Did this service crash or did I stop it?"
 
 ```nushell
-.cat -T xs.service.api.* | where topic =~ "fin\\." | last 1
+.cat --topic xs.service.api.* | where topic =~ "fin\\." | last 1
 ```
 
 If you see `fin.error`, the script crashed; the `meta.message` field has
@@ -35,7 +35,7 @@ If you see `fin.term`, you (or some other appender) asked for the stop.
 ### "Why isn't my service running after a restart?"
 
 ```nushell
-.cat -T xs.service.api.* | last 5
+.cat --topic xs.service.api.* | last 5
 ```
 
 Look for the most recent terminal frame:

@@ -29,7 +29,7 @@
 <main data-signals="{q: 'notes'}">
   <div class="row">
     <figure class="term">
-      <pre>{% for f in frames %}<span class="prompt">$</span> "{{ f.text }}" | <span class="cmd">.append {{ f.topic }}</span>
+      <pre>{% for f in frames %}<span class="prompt">$</span> <span class="cmd">.append {{ f.topic }}</span> --meta {text: "{{ f.text }}"}
 {% endfor %}</pre>
     </figure>
     <figure class="term">
