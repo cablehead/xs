@@ -9,7 +9,9 @@
 # Before comparing, both sides are cut to their words (no table borders or
 # spacing) and frame ids, hashes and times are masked, since those change on
 # every run. A command that follows the stream (`-f`) never ends, so it's
-# skipped. Exits 1 if any example's output differs.
+# skipped. Since spacing isn't compared, each table on the page is also checked
+# on its own: a row's first `│` sits under the first `┬` of the table's top
+# rule. Exits 1 if any example's output differs or a table doesn't line up.
 
 const DIR = path self | path dirname
 const CONTENT = $DIR | path join src content docs
@@ -102,9 +104,23 @@ def run-page [xs: path, file: path]: nothing -> list {
   } | append (if $out.exit_code != 0 and ($out.stderr | str trim | is-not-empty) { [{at: ($file | path relative-to $CONTENT) result: error note: ($out.stderr | str trim | str substring 0..400)}] } else { [] })
 }
 
+# The rows of a page's output tables whose first `│` isn't under the first `┬`
+# of the rule above them.
+def misaligned [file: path]: nothing -> list {
+  examples $file | where expected != null | each {|e|
+    $e.expected | lines | reduce --fold {tee: null bad: []} {|l, acc|
+      if ($l =~ "^[─╭]") and ($l | str contains "┬") {
+        $acc | update tee ($l | str index-of -g "┬")
+      } else if $acc.tee != null and ($l | str contains "│") and ($l | str index-of -g "│") != $acc.tee {
+        $acc | update bad { append $l }
+      } else { $acc }
+    } | get bad | each {|l| {at: $"($file | path relative-to $CONTENT):($e.line)" result: differs note: $"table doesn't line up: ($l)"} }
+  } | flatten
+}
+
 def main [xs: path] {
   let files = glob ($CONTENT | path join "**/*.md") | sort
-  let results = $files | each {|f| run-page ($xs | path expand) $f } | flatten
+  let results = $files | each {|f| run-page ($xs | path expand) $f } | flatten | append ($files | each {|f| misaligned $f } | flatten)
   $results | each {|r|
     print $"($r.result | fill -w 8) ($r.at)"
     if $r.result in [differs error] {
