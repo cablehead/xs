@@ -4,11 +4,6 @@
    Fonts and colour ramps come from the splash page's stellar.css, and the
    colours, spaces and light mode both share from its base.css. */
 
-/* Inconsolata as bunny.net serves it leaves out the box characters tables
-   are drawn with (─ ┬ │), and the browser took them from another font, of
-   another width. These are Inconsolata's own (fonts/, under fonts/OFL.txt). */
-@font-face { font-family: Inconsolata; src: url(fonts/inconsolata-box.woff2) format("woff2"); font-weight: 400; unicode-range: U+2500-257F; }
-
 /* ---- tokens -------------------------------------------------------------- */
 
 :root {

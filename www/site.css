@@ -10,8 +10,7 @@
 
 /* ---- tokens -------------------------------------------------------------- */
 
-/* Fonts come from stellar.css: --font-mono for the page, and
-   --font-monospace-slab-serif (Courier New) inside the terminals. */
+/* The font comes from stellar.css: --font-mono, everywhere. */
 
 :root {
   --brand-blue: var(--named-blue-0);
@@ -62,10 +61,10 @@ h3 { font-size: var(--text-md); }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent-strong); }
 code { font: inherit; color: var(--fg); }
-pre { font: var(--text-md)/var(--leading-code) var(--font-monospace-slab-serif); white-space: pre-wrap; overflow-x: auto; }
+pre { font: var(--text-md)/var(--leading-code) var(--font-mono); white-space: pre-wrap; overflow-x: auto; }
 small { font-size: var(--text-sm); color: var(--fg-quiet); }
 time { color: var(--fg-quiet); font-size: var(--text-sm); }
-table { border-collapse: collapse; font: var(--text-md)/var(--leading) var(--font-monospace-slab-serif); }
+table { border-collapse: collapse; font: var(--text-md)/var(--leading) var(--font-mono); }
 td { padding: var(--space-1) var(--space-3); border: var(--line) solid var(--line-c); }
 td:first-child { color: var(--fg-quiet); text-align: right; }
 ol { list-style: none; padding: 0; }
@@ -166,7 +165,7 @@ button.picked { color: var(--kind); border-color: var(--kind); background: color
 .frames > li {
   display: flex; justify-content: space-between; align-items: center; gap: var(--space-3);
   padding: 10px 14px;
-  font: var(--text-sm)/var(--leading-code) var(--font-monospace-slab-serif);
+  font: var(--text-sm)/var(--leading-code) var(--font-mono);
   color: var(--kind);
   background: color-mix(in srgb, var(--kind) 15%, transparent);
   border: var(--line) solid var(--kind);

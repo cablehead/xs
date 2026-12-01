@@ -5,6 +5,12 @@
    step 0, higher steps are lighter, and each step has an -on colour for
    text on it and a -dim one for quieter text, as http-nu's site does. */
 
+/* Inconsolata as bunny.net serves it leaves out the box characters tables
+   are drawn with (─ ┬ │), and the browser took them from another font, of
+   another width. These are Inconsolata's own (fonts/, under fonts/OFL.txt). */
+@font-face { font-family: Inconsolata; src: url(/fonts/inconsolata-box.woff2) format("woff2"); font-weight: 400; unicode-range: U+2500-257F; }
+@font-face { font-family: Inconsolata; src: url(/fonts/inconsolata-box.woff2) format("woff2"); font-weight: 700; unicode-range: U+2500-257F; }
+
 :root {
   --bg: var(--named-night-0);
   --surface: var(--named-night-1);

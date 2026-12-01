@@ -37,7 +37,10 @@ async function open(panel, status) {
       load("script", { src: `${XTERM}/xterm.js` }).then(() => load("script", { src: FIT })),
     ]);
     // the terminal fills its panel, and follows it when the window resizes
-    const term = new window.Terminal();
+    // in the page's font, loaded before xterm measures a character
+    const font = getComputedStyle(document.documentElement).getPropertyValue("--font-mono");
+    await Promise.all(["", "bold "].map((w) => document.fonts.load(`${w}16px ${font}`, "a─")));
+    const term = new window.Terminal({ fontFamily: font });
     const fit = new window.FitAddon.FitAddon();
     term.loadAddon(fit);
     term.open(panel.querySelector(".term-screen"));
