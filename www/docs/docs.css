@@ -69,6 +69,13 @@ pre {
   overflow-x: auto;
 }
 pre code { color: var(--fg); }
+/* every code block's copy button, at the end of its first line; a check
+   shows for a moment once it has copied */
+pre { position: relative; }
+pre > .copy { position: absolute; top: var(--space-3); right: var(--space-4); height: calc(var(--text-sm) * var(--leading-code)); padding: 0; border: 0; background: none; color: var(--fg-quiet); cursor: pointer; }
+pre > .copy:hover { color: var(--fg); }
+pre > .copy > svg + svg, pre > .copy[data-copied] > svg:first-child { display: none; }
+pre > .copy[data-copied] > svg + svg { display: inline; }
 /* syntax.css colours the code, on a background of its own: the pane wins */
 pre.code, pre .code { background: var(--term-bg); }
 
@@ -218,9 +225,8 @@ figure.session::after {
 }
 figure.session pre { margin: 0; border: 0; border-radius: 0; }
 /* the command's prompt, drawn by the page, so a copy or a selection never
-   takes it; copy sits at the end of the command's first line */
-figure.session .copy + pre code::before { content: "$ "; color: var(--fg-quiet); }
-figure.session .copy { position: absolute; z-index: 2; top: calc(var(--bar) + var(--space-3)); right: var(--space-4); height: calc(var(--text-sm) * var(--leading-code)); padding-block: 0; border: 0; background: none; color: var(--fg-quiet); font: var(--text-sm) var(--font-mono); }
+   takes it */
+figure.session > pre:first-child code::before { content: "$ "; color: var(--fg-quiet); }
 figure.session pre + pre { border-top: var(--line) dashed var(--line-c); color: var(--fg-quiet); }
 /* output's lines close enough that a table's bars join */
 figure.session pre + pre { line-height: 1.25; }
