@@ -25,10 +25,6 @@ lifecycle so you can build intuition for what happens under the hood.
 Start a store in terminal 1:
 
 ```bash
-
-```
-
-```text output
 xs serve ./store
 ```
 
