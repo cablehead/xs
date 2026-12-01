@@ -59,11 +59,18 @@ def tabs-html [lines: list<string> nodes: list] {
 
 # demo:session
 def session-html [lines: list<string> command: record output: record] {
-  # copy takes the command alone: the block right after the button
-  let copy = "<button type=\"button\" class=\"copy\" onclick=\"navigator.clipboard.writeText(this.nextElementSibling.innerText); this.textContent = 'copied'; setTimeout(() => this.textContent = 'copy', 1200)\">copy</button>"
-  $'<figure class="session">($copy)(md-of $lines [$command])(md-of $lines [$output])</figure>'
+  # copy takes the command alone: output has no button
+  $'<figure class="session">(code-html $lines $command)(md-of $lines [$output])</figure>'
 }
 # /demo:session
+
+# A code block with a copy button at its top right, as n2's and http-nu's
+# pages have: it copies the code, and shows a check for a moment.
+const COPY_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+def code-html [lines: list<string> node: record]: nothing -> string {
+  let copy = $"<button type=\"button\" class=\"copy\" aria-label=\"copy\" onclick=\"navigator.clipboard.writeText\(this.nextElementSibling.innerText\); this.dataset.copied = ''; setTimeout\(\(\) => delete this.dataset.copied, 1500\)\">($COPY_ICON)</button>"
+  md-of $lines [$node] | str replace -r '(<pre[^>]*>)' $"${1}($copy)"
+}
 
 # The source lines of nodes, as written.
 def raw-of [lines: list<string> nodes: list] {
@@ -133,6 +140,9 @@ def render-nodes [lines: list<string> nodes: list]: nothing -> string {
       let len = $rest | take while {|x| not ($x | is-comment "/tabs") } | length
       $out = ($out | append (tabs-html $lines ($rest | first $len)))
       $i = $i + 2 + $len
+    } else if $n.type == "code" and not ($n.attrs.meta? | default "" | split words | any {|w| $w == "output" }) {
+      $out = ($out | append (code-html $lines $n))
+      $i = $i + 1
     } else {
       $out = ($out | append (md-of $lines [$n]))
       $i = $i + 1
