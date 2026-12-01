@@ -227,7 +227,9 @@ figure.session pre { margin: 0; border: 0; border-radius: 0; }
 /* the command's prompt, drawn by the page, so a copy or a selection never
    takes it */
 figure.session > pre:first-child code::before { content: "$ "; color: var(--fg-quiet); }
-figure.session pre + pre { border-top: var(--line) dashed var(--line-c); color: var(--fg-quiet); }
+/* the command and its output close together, the dashed line between */
+figure.session > pre:first-child { padding-bottom: var(--space-2); }
+figure.session pre + pre { border-top: var(--line) dashed var(--line-c); color: var(--fg-quiet); padding-top: var(--space-2); }
 /* output's lines close enough that a table's bars join */
 figure.session pre + pre { line-height: 1.25; }
 figure.session pre + pre code { color: var(--fg-quiet); }
