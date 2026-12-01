@@ -171,6 +171,11 @@ Let's submit another note:
 
 ```nushell
 .append notes --meta {text: "submit TPS report"}
+```
+
+The stream now holds both notes:
+
+```nushell
 .cat
 ```
 
@@ -210,6 +215,11 @@ submit TPS report
 
 ```bash
 xs append ./store notes --meta '{"text":"submit TPS report"}'
+```
+
+The stream now holds both notes:
+
+```bash
 xs cat ./store
 ```
 
