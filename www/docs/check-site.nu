@@ -33,8 +33,10 @@ def main [site: string] {
     let r = try { http get --full --allow-errors $"($site)($path)" } catch { {status: 0 body: ""} }
     if $r.status != 200 { $broken = ($broken | append $"($path): status ($r.status)"); continue }
     let body = $r.body
-    # a component the renderer didn't know comes out escaped, as text
-    let raw = $body | parse --regex '<p>&lt;(?<tag>[A-Za-z][A-Za-z0-9-]*)' | get tag | uniq
+    # a component or tag the renderer didn't know comes out escaped, as text:
+    # looked for in the prose, outside code, where an escaped < is meant
+    let prose = $body | str replace -ra '(?s)<pre.*?</pre>|<code.*?</code>' ''
+    let raw = $prose | parse --regex '&lt;(?<tag>[A-Za-z][A-Za-z0-9-]*)[\s&]' | get tag | uniq
     if ($raw | is-not-empty) { $broken = ($broken | append $"($path): shows raw tags ($raw | str join ', ')") }
     # a code block with nothing in it: a command block left empty shows its
     # command as output
