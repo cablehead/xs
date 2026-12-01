@@ -247,10 +247,10 @@ Finally, let's pull a list of all our notes.
 
 #### nushell
 
-`-T` filters the stream by topic:
+`--topic` filters the stream by topic:
 
 ```nushell
-.cat -T notes | get meta.text
+.cat --topic notes | get meta.text
 ```
 
 ```text output
@@ -265,7 +265,7 @@ it as a column. Nushell reads it as a date, so we can see when we wrote each
 note:
 
 ```nushell
-.cat -T notes --with-timestamp | select timestamp meta.text
+.cat --topic notes --with-timestamp | select timestamp meta.text
 ```
 
 ```text output
@@ -278,7 +278,7 @@ note:
 how long we took between them:
 
 ```nushell
-.cat -T notes --with-timestamp | get timestamp | $in.1 - $in.0
+.cat --topic notes --with-timestamp | get timestamp | $in.1 - $in.0
 ```
 
 ```text
@@ -288,7 +288,7 @@ how long we took between them:
 and which notes are from the last hour:
 
 ```nushell
-.cat -T notes --with-timestamp | where timestamp > ((date now) - 1hr) | get meta.text
+.cat --topic notes --with-timestamp | where timestamp > ((date now) - 1hr) | get meta.text
 ```
 
 Fun!
@@ -296,7 +296,7 @@ Fun!
 #### bash
 
 ```bash
-xs cat ./store -T notes | jq -r .meta.text
+xs cat ./store --topic notes | jq -r .meta.text
 ```
 
 ```text output
@@ -305,7 +305,7 @@ submit TPS report
 ```
 
 ```bash
-xs cat ./store -T notes --with-timestamp | jq -r '[.timestamp, .meta.text] | @tsv'
+xs cat ./store --topic notes --with-timestamp | jq -r '[.timestamp, .meta.text] | @tsv'
 ```
 
 ```text

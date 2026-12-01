@@ -43,7 +43,7 @@ If the new script fails to parse:
 You can verify the fallback happened by looking for the lifecycle frames:
 
 ```nushell
-.cat -T xs.service.log.* | last 5
+.cat --topic xs.service.log.* | last 5
 ```
 
 Look for the `invalid` frame (the rejected attempt) and the most recent

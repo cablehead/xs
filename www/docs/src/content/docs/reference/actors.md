@@ -200,7 +200,7 @@ Actors can produce output in two ways:
 > ```nushell
 > {
 >   run: {||
->     .cat --follow --new -T job.start
+>     .cat --follow --new --topic job.start
 >     | generate {|frame, n = 0|
 >         $"job ($n + 1): working" | .append job.progress --ttl ephemeral
 >         # ... long-running work, appending progress as it goes ...
