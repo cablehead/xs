@@ -4,6 +4,11 @@
    Fonts and colour ramps come from the splash page's stellar.css, and the
    colours, spaces and light mode both share from its base.css. */
 
+/* Inconsolata as bunny.net serves it leaves out the box characters tables
+   are drawn with (─ ┬ │), and the browser took them from another font, of
+   another width. These are Inconsolata's own (fonts/, under fonts/OFL.txt). */
+@font-face { font-family: Inconsolata; src: url(fonts/inconsolata-box.woff2) format("woff2"); font-weight: 400; unicode-range: U+2500-257F; }
+
 /* ---- tokens -------------------------------------------------------------- */
 
 :root {
@@ -222,10 +227,8 @@ figure.session pre { margin: 0; border: 0; border-radius: 0; }
 figure.session .copy + pre code::before { content: "$ "; color: var(--fg-quiet); }
 figure.session .copy { position: absolute; z-index: 2; top: calc(var(--bar) + var(--space-3)); right: var(--space-4); height: calc(var(--text-sm) * var(--leading-code)); padding-block: 0; border: 0; background: none; color: var(--fg-quiet); font: var(--text-sm) var(--font-mono); }
 figure.session pre + pre { border-top: var(--line) dashed var(--line-c); color: var(--fg-quiet); }
-/* Output draws tables with box characters (─ ┬ │), which the site's web
-   font doesn't carry: a font that does, so every character is the same
-   width and the columns line up, and lines close enough that the bars join */
-figure.session pre + pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; line-height: 1.25; }
+/* output's lines close enough that a table's bars join */
+figure.session pre + pre { line-height: 1.25; }
 figure.session pre + pre code { color: var(--fg-quiet); }
 
 mux-player {
