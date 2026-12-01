@@ -42,11 +42,13 @@ def tabs-html [lines: list<string> nodes: list] {
       $acc | update (($acc | length) - 1) {|t| $t | update nodes ($t.nodes | append $n) }
     }
   }
-  # groups with the same labels share one signal, so they switch together
+  # groups with the same labels share one signal, so they switch together.
+  # The groups above change height with it, so a click puts the page back
+  # where the clicked button was on the screen.
   let signal = "tab_" + ($tabs | get label | sort | str join "_" | str replace -ra '[^a-zA-Z0-9_]' '_')
   let first = $tabs | first | get label
   let buttons = $tabs | each {|t|
-    $"<button role=\"tab\" data-on:click=\"$($signal) = '($t.label)'\" data-attr:aria-selected=\"$($signal) == '($t.label)'\">($t.label)</button>"
+    $"<button role=\"tab\" data-on:click=\"const y = el.getBoundingClientRect\(\).top; $($signal) = '($t.label)'; requestAnimationFrame\(\(\) => scrollBy\(0, el.getBoundingClientRect\(\).top - y\)\)\" data-attr:aria-selected=\"$($signal) == '($t.label)'\">($t.label)</button>"
   } | str join
   let panels = $tabs | each {|t|
     $"<section role=\"tabpanel\" data-show=\"$($signal) == '($t.label)'\">(render-nodes $lines $t.nodes)</section>"
