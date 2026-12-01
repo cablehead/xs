@@ -43,15 +43,16 @@ def tabs-html [lines: list<string> nodes: list] {
     }
   }
   # groups with the same labels share one signal, so they switch together.
-  # The groups above change height with it, so a click puts the page back
-  # where the clicked button was on the screen.
+  # A group's panes share one place and the others are hidden, not removed,
+  # so a group keeps the height of its tallest pane and a switch moves
+  # nothing on the page.
   let signal = "tab_" + ($tabs | get label | sort | str join "_" | str replace -ra '[^a-zA-Z0-9_]' '_')
   let first = $tabs | first | get label
   let buttons = $tabs | each {|t|
-    $"<button role=\"tab\" data-on:click=\"const y = el.getBoundingClientRect\(\).top; $($signal) = '($t.label)'; requestAnimationFrame\(\(\) => scrollBy\(0, el.getBoundingClientRect\(\).top - y\)\)\" data-attr:aria-selected=\"$($signal) == '($t.label)'\">($t.label)</button>"
+    $"<button role=\"tab\" data-on:click=\"$($signal) = '($t.label)'\" data-attr:aria-selected=\"$($signal) == '($t.label)'\">($t.label)</button>"
   } | str join
   let panels = $tabs | each {|t|
-    $"<section role=\"tabpanel\" data-show=\"$($signal) == '($t.label)'\">(render-nodes $lines $t.nodes)</section>"
+    $"<section role=\"tabpanel\"(if $t.label != $first { ' aria-hidden=\"true\"' } else { '' }) data-attr:aria-hidden=\"$($signal) != '($t.label)'\">(render-nodes $lines $t.nodes)</section>"
   } | str join
   (render-nodes $lines $lead) + $"<div class=\"tabs\" data-signals:($signal)=\"'($first)'\"><div role=\"tablist\">($buttons)</div>($panels)</div>"
 }
