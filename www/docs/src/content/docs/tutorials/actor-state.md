@@ -123,10 +123,6 @@ is frames from the store.
 In terminal 1:
 
 ```bash
-
-```
-
-```text output
 xs serve ./store
 ```
 

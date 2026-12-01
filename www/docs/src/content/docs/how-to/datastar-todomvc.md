@@ -230,11 +230,7 @@ You see three outputs - one for each event processed so far. Now toggle that sam
 
 In your watching terminal, you immediately see the new aggregated state:
 
-```bash
-
-```
-
-```text output
+```text
 ─#─┬────────────id─────────────┬─────────text─────────┬─completed─
  0 │ 03elvd78yq84vp6botmro8jyt │ Learn event sourcing │ false
  1 │ 03elvd8txt25bf13qyggp0cdp │ Build something cool │ false

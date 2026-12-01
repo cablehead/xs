@@ -12,17 +12,13 @@ We'll use cross.stream to store those turns so we can rebuild the conversation h
 
 > [!TIP]
 > For a full-featured project that manages LLM conversations this way, see
-> <a href="https://github.com/cablehead/gpt2099.nu" target="_blank" rel="noopener noreferrer">gpt2099</a>.
+> [gpt2099](https://github.com/cablehead/gpt2099.nu).
 
 ## Serve
 
 Start a local store in a separate terminal:
 
 ```bash
-
-```
-
-```text output
 xs serve ./chat-store
 ```
 

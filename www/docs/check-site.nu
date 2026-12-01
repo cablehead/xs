@@ -33,9 +33,15 @@ def main [site: string] {
     let r = try { http get --full --allow-errors $"($site)($path)" } catch { {status: 0 body: ""} }
     if $r.status != 200 { $broken = ($broken | append $"($path): status ($r.status)"); continue }
     let body = $r.body
-    # a component the renderer didn't know comes out escaped, as text
-    let raw = $body | parse --regex '<p>&lt;(?<tag>[A-Za-z][A-Za-z0-9-]*)' | get tag | uniq
+    # a component or tag the renderer didn't know comes out escaped, as text:
+    # looked for in the prose, outside code, where an escaped < is meant
+    let prose = $body | str replace -ra '(?s)<pre.*?</pre>|<code.*?</code>' ''
+    let raw = $prose | parse --regex '&lt;(?<tag>[A-Za-z][A-Za-z0-9-]*)[\s&]' | get tag | uniq
     if ($raw | is-not-empty) { $broken = ($broken | append $"($path): shows raw tags ($raw | str join ', ')") }
+    # a code block with nothing in it: a command block left empty shows its
+    # command as output
+    let empty = $body | parse --regex '(?s)<pre[^>]*><code[^>]*>(?<c>.*?)</code></pre>' | where {|b| $b.c | str replace -ra '<[^>]+>' '' | str trim | is-empty } | length
+    if $empty > 0 { $broken = ($broken | append $"($path): ($empty) empty code block\(s\)") }
     # links inside the page, and its images
     let main = $body | split row "<main>" | get 1? | default ""
     let links = $main | parse --regex 'href="(?<u>[^"#]+)' | get u | where {|u| not ($u | str starts-with "http") and not ($u | str starts-with "mailto:") }
