@@ -66,8 +66,10 @@ async function open(panel, status) {
     const refit = () => { if (panel.hidden) return; fit.fit(); sh.resize(term.cols, term.rows); };
     window.addEventListener("resize", refit);
     panel.refit = refit;
-    // the status line is for waiting and failing; once the prompt is up it says nothing
-    say("");
+    // the status line is for waiting and failing; once the prompt is up it
+    // credits what runs the terminal
+    const link = (href, text) => Object.assign(document.createElement("a"), {href, textContent: text});
+    status.replaceChildren("Linux in your browser by ", link("https://github.com/pithings/unkernel", "unkernel"), ", from ", link("https://x.com/_pi0_", "Pooya Parsa"));
     term.focus();
     window.__term = { vm, sh, term };
   } catch (e) {
