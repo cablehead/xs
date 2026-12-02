@@ -139,9 +139,11 @@ def home [] {
 (topbar)
 <main>
 <h1>xs docs</h1>
-<p class="lede"><code>xs</code> is an event stream store for personal, local-first use. New to it? Read <a href="($BASE)/getting-started/installation/">Installation</a>, then <a href="($BASE)/getting-started/first-stream/">Your First Stream</a>. The Terminal button at the top runs xs and Nushell in your browser with a store already started, so you can follow Your First Stream without installing anything.</p>
+<p class="lede"><code>xs</code> is an event stream store for personal, local-first use. New to it? Read <a href="($BASE)/getting-started/installation/">Installation</a>, then <a href="($BASE)/getting-started/first-stream/">Your First Stream</a>.</p>
+<p>The <a href="#term-open">Terminal</a> button at the top runs xs and Nushell in your browser with a store already started, so you can follow Your First Stream without installing anything.</p>
 <div class="contents">($sections)</div>
 </main>
+(terminal)
 </body>
 </html>'
 }

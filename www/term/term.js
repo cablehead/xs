@@ -91,11 +91,11 @@ if (btn && panel) {
   arrows(btn);
 }
 
-// An arrow from each box on the page that links to #term-open (a tip) up to
+// An arrow from each tip or paragraph on the page that links to #term-open up to
 // the Terminal button, drawn over the page and redrawn as it scrolls; it
 // shows only while both are in view.
 function arrows(btn) {
-  const boxes = [...document.querySelectorAll('main a[href="#term-open"]')].map((a) => a.closest("blockquote") || a);
+  const boxes = [...document.querySelectorAll('main a[href="#term-open"]')].map((a) => a.closest("blockquote") || a.closest("p") || a);
   if (!boxes.length) return;
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
