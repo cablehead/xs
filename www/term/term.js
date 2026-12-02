@@ -89,6 +89,12 @@ if (btn && panel) {
     e.preventDefault(); if (panel.hidden) btn.click();
   });
   arrows(btn);
+  // the home page's card about the button sits under it (docs.css .term-note)
+  const note = document.querySelector(".term-note");
+  if (note) {
+    const place = () => note.style.setProperty("--under-term", `${document.documentElement.clientWidth - btn.getBoundingClientRect().right}px`);
+    place(); addEventListener("resize", place); document.fonts?.ready.then(place);
+  }
 }
 
 // An arrow from each tip or paragraph on the page that links to #term-open up to

@@ -272,15 +272,19 @@ body.home main { max-width: 72rem; margin: 0 auto; }
   body > header { position: static; block-size: auto; }
 }
 
-/* the Terminal button and, on the home page, the line under it saying what
-   it does, hanging just below the bar, out of its flow, so the bar keeps its
-   height */
-.term-cta { position: relative; }
-.term-note { position: absolute; top: calc(100% + var(--space-3) + var(--space-2)); right: 0; width: max-content; max-width: 22rem; text-align: right; font-size: var(--font-size--1); color: var(--fg-quiet); }
-/* narrow, where the bar wraps: the note takes its own row at the bar's foot */
+/* on the home page, a card saying what the Terminal button does, tilted over
+   the page just under the button and scrolling away with it; term.js sets
+   --under-term, how far the button's right edge is from the page's */
+.term-note {
+  position: absolute; top: calc(var(--header) + var(--space-3)); right: var(--under-term, var(--gutter)); z-index: 1;
+  max-width: 20rem; padding: var(--space-2) var(--space-3);
+  background: var(--surface); border: var(--line) solid var(--line-c); border-radius: var(--radius);
+  font-size: var(--font-size--1); color: var(--fg-quiet);
+  rotate: -2deg; transform-origin: top right;
+}
+/* narrow, where the bar wraps and scrolls away: the card heads the page */
 @media (max-width: 760px) {
-  .term-cta { display: contents; }
-  .term-note { position: static; order: 4; flex: 1 1 100%; max-width: none; text-align: left; }
+  .term-note { position: static; margin: var(--space-4) var(--gutter) 0; max-width: none; }
 }
 
 /* the arrow from a tip that links to the Terminal button, up to the button

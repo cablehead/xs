@@ -59,9 +59,8 @@ def escape-html []: string -> string {
   str replace -a '&' '&amp;' | str replace -a '<' '&lt;' | str replace -a '>' '&gt;'
 }
 
-# The bar across the top of every page: the name, search, links out. On
-# the home page, a line under the Terminal button says what it does.
-def topbar [--note: string] {
+# The bar across the top of every page: the name, search, links out.
+def topbar [] {
   # Datastar expressions hold single quotes, which this string can't
   let empty = "''"
   let get = "@get('" + $BASE + "/search')"
@@ -71,7 +70,7 @@ def topbar [--note: string] {
 <input type="search" placeholder="Search the docs" aria-label="Search the docs" data-bind:q data-on:input__debounce.200ms="($get)">
 <div id="results"></div>
 </search>
-<span class="term-cta"><button type="button" id="term-open">Terminal</button>($note | default "" | if $in == "" { "" } else { $"<span class=\"term-note\">($in)</span>" })</span>
+<button type="button" id="term-open">Terminal</button>
 <a href="https://github.com/cablehead/xs">GitHub</a>
 <a href="https://discord.com/invite/YNbScHBHrh">Discord</a>
 </header>'
@@ -137,7 +136,8 @@ def home [] {
   } | str join
   $'(head "xs docs")
 <body class="home">
-(topbar --note "Runs xs and Nushell in your browser with a store already started, so you can follow Your First Stream without installing anything.")
+(topbar)
+<aside class="term-note">The Terminal button runs xs and Nushell in your browser with a store already started, so you can follow Your First Stream without installing anything.</aside>
 <main>
 <h1>xs docs</h1>
 <p class="lede"><code>xs</code> is an event stream store for personal, local-first use. New to it? Read <a href="($BASE)/getting-started/installation/">Installation</a>, then <a href="($BASE)/getting-started/first-stream/">Your First Stream</a>.</p>
