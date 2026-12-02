@@ -12,6 +12,11 @@
   --leading: 1.6;
   --leading-code: 1.7;
   --bar: 2.25rem;      /* a terminal's title bar */
+  /* the top bar's height, from its parts: its padding, the crumb's line (its
+     tallest item) and its border. The bar takes it as its height, and the
+     sidebar and every jump to a heading leave room for it. An item taller
+     than the crumb goes into this sum too. */
+  --header: calc(2 * var(--space-3) + var(--font-size-2) * var(--leading) + var(--line));
 
   --side: 16rem;       /* the sidebar */
   --measure: 46rem;    /* a line of prose */
@@ -28,6 +33,7 @@
 /* ---- raw tags ------------------------------------------------------------ */
 
 * { box-sizing: border-box; }
+html { scroll-padding-top: var(--header); }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
@@ -153,7 +159,7 @@ body > header {
   padding: var(--space-3) var(--gutter);
   border-bottom: var(--line) solid var(--line-c);
   background: var(--bg);
-  position: sticky; top: 0; z-index: 2;
+  position: sticky; top: 0; z-index: 2; block-size: var(--header);
 }
 /* where you are: the site, then the docs under it */
 .crumb { font-size: var(--font-size-2); color: var(--fg-quiet); white-space: nowrap; }
@@ -166,7 +172,7 @@ body > header > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent);
   padding: var(--space-4) var(--space-4) var(--space-6) var(--gutter);
   border-right: var(--line) solid var(--line-c);
   font-size: var(--font-size-0);
-  position: sticky; top: 3.5rem; align-self: start; max-height: calc(100vh - 3.5rem); overflow-y: auto;
+  position: sticky; top: var(--header); align-self: start; max-height: calc(100vh - var(--header)); overflow-y: auto;
 }
 #pages h2 { font-size: var(--font-size-0); color: var(--fg-quiet); border: 0; padding: 0; margin: var(--space-4) 0 var(--space-2); text-transform: lowercase; }
 #pages h2:first-child { margin-top: 0; }
@@ -258,7 +264,10 @@ body.home main { max-width: 72rem; margin: 0 auto; }
   #pages { grid-row: 3; position: static; max-height: none; border-right: 0; border-top: var(--line) solid var(--line-c); padding-left: var(--gutter); }
   main { padding-top: var(--space-4); }
   pre, figure.session, mux-player { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; border-inline: 0; }
-  body > header { position: static; }
+  /* the bar wraps and scrolls away here, so it keeps its own height and
+     nothing needs to leave room for it */
+  :root { --header: 0px; }
+  body > header { position: static; block-size: auto; }
 }
 
 /* the Terminal button and, just under the bar below it, its shout out to
