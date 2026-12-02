@@ -10,10 +10,10 @@ Let's create your first event stream.
 > [!TIP]
 > **The browser terminal**
 >
-> The **Terminal** button at the top of the page opens Linux, xs and Nushell
-> in your browser. It has already started a store in the default place and
-> loaded `xs.nu`, so skip the prerequisites, the Serve section and `XS_ADDR`,
-> and start at the Client section below.
+> The [Terminal](#term-open) button at the top of the page opens Linux, xs and
+> Nushell in your browser. It has already started a store in the default place
+> and loaded `xs.nu`, so skip the prerequisites, the Serve section and
+> `XS_ADDR`, and start at [Client](#client).
 
 > [!TIP]
 > **Prerequisites**

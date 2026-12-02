@@ -261,6 +261,12 @@ body.home main { max-width: 72rem; margin: 0 auto; }
   body > header { position: static; }
 }
 
+/* the arrow from a tip that links to the Terminal button, up to the button
+   (www/term/term.js) */
+#term-arrow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+#term-arrow path { fill: none; stroke: var(--accent); stroke-width: calc(2 * var(--line)); }
+#term-arrow marker path { fill: var(--accent); stroke: none; }
+
 /* ---- the terminal: a panel along the bottom, opened from the top bar ------ */
 
 #term {

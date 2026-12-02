@@ -144,6 +144,13 @@ def render-nodes [lines: list<string> nodes: list]: nothing -> string {
     } else if $n.type == "code" and not ($n.attrs.meta? | default "" | split words | any {|w| $w == "output" }) {
       $out = ($out | append (code-html $lines $n))
       $i = $i + 1
+    } else if $n.type =~ '^h[1-6]$' {
+      # a heading takes an id from its words, so a page can link to it, as
+      # [Client](#client)
+      let h = md-of $lines [$n]
+      let id = $h | str replace -a -r '<[^>]+>' '' | str downcase | str replace -a -r '[^a-z0-9]+' '-' | str trim -c '-'
+      $out = ($out | append ($h | str replace -r '^<(h[1-6])>' $'<$1 id="($id)">'))
+      $i = $i + 1
     } else {
       $out = ($out | append (md-of $lines [$n]))
       $i = $i + 1
