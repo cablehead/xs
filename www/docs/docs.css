@@ -201,9 +201,7 @@ main > h1 { margin-bottom: var(--space-4); }
 
 /* tabs: a row of keys over the panes, only the picked pane taking room. Groups
    with the same tabs switch together, so a group above you can change height:
-   the clicked tab puts itself back where it was (markdown.nu), so the
-   browser's scroll anchoring, which moved it 91px, stays out of it */
-html { overflow-anchor: none; }
+   the clicked tab puts itself back where it was (markdown.nu) */
 .tabs { margin: 0 0 var(--space-3); }
 .tabs > [role=tabpanel][aria-hidden]:not([aria-hidden=false]) { display: none; }
 .tabs [role=tablist] { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
