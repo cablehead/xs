@@ -49,7 +49,10 @@ def tabs-html [lines: list<string> nodes: list] {
   let signal = "tab_" + ($tabs | get label | sort | str join "_" | str replace -ra '[^a-zA-Z0-9_]' '_')
   let first = $tabs | first | get label
   let buttons = $tabs | each {|t|
-    $"<button role=\"tab\" data-on:click=\"$($signal) = '($t.label)'\" data-attr:aria-selected=\"$($signal) == '($t.label)'\">($t.label)</button>"
+    # groups with the same tabs switch together, so ones above can change
+    # height: once the panes have switched, the clicked tab is put back
+    # where it was on screen (scroll anchoring guessed wrong, docs.css)
+    $"<button role=\"tab\" data-on:click=\"let y = el.getBoundingClientRect\(\).top; $($signal) = '($t.label)'; requestAnimationFrame\(\(\) => scrollBy\({top: el.getBoundingClientRect\(\).top - y, behavior: 'instant'}\)\)\" data-attr:aria-selected=\"$($signal) == '($t.label)'\">($t.label)</button>"
   } | str join
   let panels = $tabs | each {|t|
     $"<section role=\"tabpanel\"(if $t.label != $first { ' aria-hidden=\"true\"' } else { '' }) data-attr:aria-hidden=\"$($signal) != '($t.label)'\">(render-nodes $lines $t.nodes)</section>"

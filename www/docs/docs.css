@@ -199,10 +199,13 @@ main > h1 { margin-bottom: var(--space-4); }
 
 /* ---- blocks the renderer draws -------------------------------------------- */
 
-/* tabs: a row of keys over the panes */
-.tabs { display: grid; margin: 0 0 var(--space-3); }
-.tabs > [role=tabpanel] { grid-row: 2; grid-column: 1; min-width: 0; }
-.tabs > [role=tabpanel][aria-hidden]:not([aria-hidden=false]) { visibility: hidden; }
+/* tabs: a row of keys over the panes, only the picked pane taking room. Groups
+   with the same tabs switch together, so a group above you can change height:
+   the clicked tab puts itself back where it was (markdown.nu), so the
+   browser's scroll anchoring, which moved it 91px, stays out of it */
+html { overflow-anchor: none; }
+.tabs { margin: 0 0 var(--space-3); }
+.tabs > [role=tabpanel][aria-hidden]:not([aria-hidden=false]) { display: none; }
 .tabs [role=tablist] { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
 .tabs [role=tab][aria-selected]:not([aria-selected=false]) { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 
