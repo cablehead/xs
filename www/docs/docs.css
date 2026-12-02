@@ -33,7 +33,9 @@
 /* ---- raw tags ------------------------------------------------------------ */
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: var(--header); }
+/* a jump to a heading leaves the bar and, under it, the gap the sidebar
+   leaves above its first heading, so the two line up */
+html { scroll-padding-top: calc(var(--header) + var(--space-4)); }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
