@@ -67,8 +67,9 @@ async function open(panel, status) {
     window.addEventListener("resize", refit);
     panel.refit = refit;
     // the status line is for waiting and failing; once the prompt is up it
-    // says nothing (the credit is under the Terminal button)
-    say("");
+    // credits what runs the terminal
+    const link = (href, text) => Object.assign(document.createElement("a"), {href, textContent: text});
+    status.replaceChildren("Linux in your browser by ", link("https://github.com/pithings/unkernel", "unkernel"), ", from ", link("https://x.com/_pi0_", "Pooya Parsa"));
     term.focus();
     window.__term = { vm, sh, term };
   } catch (e) {
@@ -105,9 +106,7 @@ function arrows(btn) {
   let queued = false;
   const draw = () => {
     queued = false;
-    // the arrow ends under the button's credit when it shows, else the button
-    const credit = btn.parentElement.querySelector(".term-credit");
-    const b = (credit?.offsetParent ? credit : btn).getBoundingClientRect(), vh = innerHeight;
+    const b = btn.getBoundingClientRect(), vh = innerHeight;
     boxes.forEach((box, i) => {
       const r = box.getBoundingClientRect();
       const shown = b.bottom > 0 && r.top < vh && r.bottom > 0 && r.top > b.bottom;

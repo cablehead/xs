@@ -70,7 +70,7 @@ def topbar [] {
 <input type="search" placeholder="Search the docs" aria-label="Search the docs" data-bind:q data-on:input__debounce.200ms="($get)">
 <div id="results"></div>
 </search>
-<span class="term-cta"><button type="button" id="term-open">Terminal</button><a class="term-credit" href="https://github.com/pithings/unkernel">Linux by unkernel</a></span>
+<button type="button" id="term-open">Terminal</button>
 <a href="https://github.com/cablehead/xs">GitHub</a>
 <a href="https://discord.com/invite/YNbScHBHrh">Discord</a>
 </header>'
