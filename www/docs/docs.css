@@ -270,6 +270,17 @@ body.home main { max-width: 72rem; margin: 0 auto; }
   body > header { position: static; block-size: auto; }
 }
 
+/* the Terminal button and, on the home page, the line under it saying what
+   it does, hanging just below the bar, out of its flow, so the bar keeps its
+   height */
+.term-cta { position: relative; }
+.term-note { position: absolute; top: calc(100% + var(--space-3) + var(--space-2)); right: 0; width: max-content; max-width: 22rem; text-align: right; font-size: var(--font-size--1); color: var(--fg-quiet); }
+/* narrow, where the bar wraps: the note takes its own row at the bar's foot */
+@media (max-width: 760px) {
+  .term-cta { display: contents; }
+  .term-note { position: static; order: 4; flex: 1 1 100%; max-width: none; text-align: left; }
+}
+
 /* the arrow from a tip that links to the Terminal button, up to the button
    (www/term/term.js) */
 #term-arrow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
