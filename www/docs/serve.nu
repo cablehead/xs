@@ -86,13 +86,27 @@ def terminal [] {
 <script type="module" src="/term/term.js"></script>'
 }
 
-def head [title: string] {
+# The page's <head>, with the tags a link preview reads: the page's own
+# title and description, and one picture for every docs page.
+def head [title: string description: string path: string] {
+  let desc = if $description == "" { "" } else {
+    $'<meta name="description" content="($description | escape-html)">
+<meta property="og:description" content="($description | escape-html)">
+'
+  }
   $'<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>($title | escape-html)</title>
+<meta property="og:title" content="($title | escape-html)">
+($desc)<meta property="og:image" content="https://www.cross.stream/assets/og-docs.png">
+<meta property="og:image:width" content="2600">
+<meta property="og:image:height" content="1366">
+<meta property="og:image:alt" content="The xs docs home, with a note pointing at the Terminal button">
+<meta property="og:url" content="https://www.cross.stream($BASE)/($path)">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="(.static-href ($DIR | path join ..) /stellar.css)">
 <link rel="stylesheet" href="(.static-href ($DIR | path join ..) /base.css)">
 <link rel="stylesheet" href="($BASE)/syntax.css">
@@ -101,8 +115,9 @@ def head [title: string] {
 </head>'
 }
 
-def layout [title: string current: string body: string] {
-  $'(head $"($title) - xs docs")
+def layout [title: string current: string body: string description: string = ""] {
+  let path = if $current == "" { "" } else { $"($current)/" }
+  $'(head $"($title) - xs docs" $description $path)
 <body>
 (topbar)
 <nav id="pages">(sidebar $current)</nav>
@@ -134,7 +149,7 @@ def home [] {
     } | str join
     $'<section><h2>($s.label)</h2><p>($BLURBS | get $s.label)</p><ul>($items)</ul></section>'
   } | str join
-  $'(head "xs docs")
+  $'(head "xs docs" "The xs documentation, from installation to the command reference." "")
 <body class="home">
 (topbar)
 <main>
@@ -196,7 +211,7 @@ def demo [] {
   let page = pages | where slug == $slug | get 0?
   if $page != null {
     let p = read-page $page.file
-    layout $page.title $page.slug (md render (open --raw $page.file))
+    layout $page.title $page.slug (md render (open --raw $page.file)) ($p.meta.description? | default "")
   } else if $slug == "search" {
     # a GET carries its signals in the query, so there is no body to read
     let q = "" | from datastar-signals $req | get q? | default ""

@@ -34,8 +34,9 @@ def main [site: string] {
     if $r.status != 200 { $broken = ($broken | append $"($path): status ($r.status)"); continue }
     let body = $r.body
     # a component or tag the renderer didn't know comes out escaped, as text:
-    # looked for in the prose, outside code, where an escaped < is meant
-    let prose = $body | str replace -ra '(?s)<pre.*?</pre>|<code.*?</code>' ''
+    # looked for in the prose, outside code and the <head>'s tags, where an
+    # escaped < is meant
+    let prose = $body | str replace -ra '(?s)<head>.*?</head>|<pre.*?</pre>|<code.*?</code>' ''
     let raw = $prose | parse --regex '&lt;(?<tag>[A-Za-z][A-Za-z0-9-]*)[\s&]' | get tag | uniq
     if ($raw | is-not-empty) { $broken = ($broken | append $"($path): shows raw tags ($raw | str join ', ')") }
     # a code block with nothing in it: a command block left empty shows its
