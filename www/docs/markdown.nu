@@ -53,7 +53,7 @@ def tabs-html [lines: list<string> nodes: list] {
     # height: once the panes have switched, the clicked tab is put back
     # where it was on screen, with the browser's scroll anchoring off for
     # that moment (it moved the tab by up to 91px)
-    $"<button role=\"tab\" data-on:click=\"let y = el.getBoundingClientRect\(\).top, d = document.documentElement.style; d.overflowAnchor = 'none'; $($signal) = '($t.label)'; requestAnimationFrame\(\(\) => { scrollBy\({top: el.getBoundingClientRect\(\).top - y, behavior: 'instant'}\); d.overflowAnchor = '' }\)\" data-attr:aria-selected=\"$($signal) == '($t.label)'\">($t.label)</button>"
+    $"<button role=\"tab\" data-on:click=\"let y = el.getBoundingClientRect\(\).top, d = el.closest\('.page'\).style; d.overflowAnchor = 'none'; $($signal) = '($t.label)'; requestAnimationFrame\(\(\) => { el.closest\('.page'\).scrollBy\({top: el.getBoundingClientRect\(\).top - y, behavior: 'instant'}\); d.overflowAnchor = '' }\)\" data-attr:aria-selected=\"$($signal) == '($t.label)'\">($t.label)</button>"
   } | str join
   let panels = $tabs | each {|t|
     $"<section role=\"tabpanel\"(if $t.label != $first { ' aria-hidden=\"true\"' } else { '' }) data-attr:aria-hidden=\"$($signal) != '($t.label)'\">(render-nodes $lines $t.nodes)</section>"

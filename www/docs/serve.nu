@@ -119,9 +119,11 @@ def layout [title: string current: string body: string description: string = ""]
   let path = if $current == "" { "" } else { $"($current)/" }
   $'(head $"($title) - xs docs" $description $path)
 <body>
+<div class="page" tabindex="-1">
 (topbar)
 <nav id="pages">(sidebar $current)</nav>
 <main><h1>($title | escape-html)</h1>($body)</main>
+</div>
 (terminal)
 </body>
 </html>'
@@ -151,6 +153,7 @@ def home [] {
   } | str join
   $'(head "xs docs" "The xs documentation, from installation to the command reference." "")
 <body class="home">
+<div class="page" tabindex="-1">
 (topbar)
 <main>
 <aside class="term-note"><svg viewBox="0 0 128 66" aria-hidden="true"><path d="M8 64 C8 6, 50 6, 112 6"/><path class="head" d="M108 -2 L126 6 L108 14 z"/></svg><p>The Terminal button runs xs and Nushell in your browser with a store already started, so you can follow <a href="($BASE)/getting-started/first-stream/">Your First Stream</a> without installing anything.</p></aside>
@@ -158,6 +161,7 @@ def home [] {
 <p class="lede"><code>xs</code> is an event stream store for personal, local-first use. New to it? Read <a href="($BASE)/getting-started/installation/">Installation</a>, then <a href="($BASE)/getting-started/first-stream/">Your First Stream</a>.</p>
 <div class="contents">($sections)</div>
 </main>
+</div>
 (terminal)
 </body>
 </html>'

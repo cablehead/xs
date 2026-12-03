@@ -12,6 +12,8 @@
   --leading: 1.6;
   --leading-code: 1.7;
   --bar: 2.25rem;      /* a terminal's title bar */
+  --term-h: 55vh;      /* the terminal, when open */
+  --view: 100dvh;      /* the height the page is seen in */
   /* the top bar's height, from its parts: its padding, the crumb's line (its
      tallest item) and its border. The bar takes it as its height, and the
      sidebar and every jump to a heading leave room for it. An item taller
@@ -33,11 +35,14 @@
 /* ---- raw tags ------------------------------------------------------------ */
 
 * { box-sizing: border-box; }
-/* a jump to a heading leaves the bar and, under it, the gap the sidebar
-   leaves above its first heading, so the two line up */
-html { scroll-padding-top: calc(var(--header) + var(--space-4)); }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* The window is a column, always: the page on top, scrolling in a box of
+   its own, and under it the terminal, when it is open. A jump to a heading
+   leaves the bar and, under it, the gap the sidebar leaves above its first
+   heading, so the two line up. */
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body > .page { flex: 1; min-height: 0; overflow-y: auto; outline: none; scroll-padding-top: calc(var(--header) + var(--space-4)); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { body > .page { scroll-behavior: auto; } }
+body:has(#term:not([hidden])) { --view: calc(100dvh - var(--term-h)); }
 body {
   margin: 0;
   background: var(--bg);
@@ -149,13 +154,13 @@ search input:focus { outline: none; border-color: var(--accent); }
 
 /* ---- the page: a bar across the top, the sidebar, the page ---------------- */
 
-body {
+.page {
   display: grid;
   grid-template-columns: var(--side) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
-  min-height: 100vh;
+  min-height: 100%;
 }
-body > header {
+.page > header {
   grid-column: 1 / -1;
   display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
   padding: var(--space-3) var(--gutter);
@@ -166,15 +171,15 @@ body > header {
 /* where you are: the site, then the docs under it */
 .crumb { font-size: var(--font-size-2); color: var(--fg-quiet); white-space: nowrap; }
 
-body > header > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--font-size-0); }
+.page > header > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--font-size-0); }
 .crumb > a:not(.wordmark) { color: inherit; text-decoration: none; }
-body > header > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent); }
+.page > header > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent); }
 
 #pages {
   padding: var(--space-4) var(--space-4) var(--space-6) var(--gutter);
   border-right: var(--line) solid var(--line-c);
   font-size: var(--font-size-0);
-  position: sticky; top: var(--header); align-self: start; max-height: calc(100vh - var(--header)); overflow-y: auto;
+  position: sticky; top: var(--header); align-self: start; max-height: calc(var(--view) - var(--header)); overflow-y: auto;
 }
 #pages h2 { font-size: var(--font-size-0); color: var(--fg-quiet); border: 0; padding: 0; margin: var(--space-4) 0 var(--space-2); text-transform: lowercase; }
 #pages h2:first-child { margin-top: 0; }
@@ -254,14 +259,14 @@ pre.source { background: var(--surface); }
 .rendered { border: var(--line) dashed var(--line-c); border-radius: var(--radius); padding: var(--space-4); }
 
 /* the home page has no sidebar: the contents are its body */
-body.home { display: block; }
+body.home .page { display: block; }
 body.home main { max-width: 72rem; margin: 0 auto; }
 
 /* ---- narrow: one column, the page first, the sidebar after it ------------- */
 
 @media (max-width: 760px) {
-  body { grid-template-columns: minmax(0, 1fr); }
-  body > header { gap: var(--space-2) var(--space-4); }
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .page > header { gap: var(--space-2) var(--space-4); }
   .crumb { margin-right: auto; }
   search { order: 3; flex: 1 1 100%; margin-right: 0; }
   #pages { grid-row: 3; position: static; max-height: none; border-right: 0; border-top: var(--line) solid var(--line-c); padding-left: var(--gutter); }
@@ -270,7 +275,7 @@ body.home main { max-width: 72rem; margin: 0 auto; }
   /* the bar wraps and scrolls away here, so it keeps its own height and
      nothing needs to leave room for it */
   :root { --header: 0px; }
-  body > header { position: static; block-size: auto; }
+  .page > header { position: static; block-size: auto; }
 }
 
 /* on the home page, a card saying what the Terminal button does, as a callout
@@ -307,15 +312,14 @@ body.home main { max-width: 72rem; margin: 0 auto; }
 #term-arrow path { fill: none; stroke: var(--accent); stroke-width: calc(2 * var(--line)); }
 #term-arrow marker path { fill: var(--accent); stroke: none; }
 
-/* ---- the terminal: a panel along the bottom, opened from the top bar ------ */
+/* ---- the terminal: the bottom of the window, opened from the top bar ----- */
 
 #term {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  max-height: 60vh; overflow: auto;
+  flex: none; height: var(--term-h); display: flex; flex-direction: column;
   background: var(--surface); border-top: var(--line) solid var(--line-c);
   box-shadow: 0 calc(-1 * var(--space-3)) var(--space-5) color-mix(in srgb, black 30%, transparent);
   padding: var(--space-2) var(--space-3);
 }
 #term[hidden] { display: none; }
 #term > p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); font: var(--font-size-0) var(--font-mono); color: var(--fg); }
-.term-screen { height: 50vh; }
+.term-screen { flex: 1; min-height: 0; }
