@@ -53,15 +53,23 @@ async function open(panel, status) {
     await vm.exec("install", ["-m", "755", "/mnt/xs/xs", "/mnt/xs/nu", "/usr/local/bin/"], { user: "root" });
     // set up out of sight: Nushell's config (www/term/config.nu: no banner,
     // the xs commands loaded) and a store served in xs.nu's default place,
-    // so the terminal opens on a quiet prompt
+    // waited on until it answers, so the terminal opens on a quiet prompt
     const setup = [
       "mkdir -p ~/.config/nushell ~/.local/share/cross.stream",
       "printf '' > ~/.config/nushell/env.nu",
       "cp /mnt/xs/config.nu ~/.config/nushell/config.nu",
       "(xs serve ~/.local/share/cross.stream/store > /tmp/xs.log 2>&1 &)",
+      "while [ ! -S ~/.local/share/cross.stream/store/sock ]; do sleep 0.1; done",
     ].join(" && ");
     const sh = await vm.spawn("sh", ["-c", `${setup}; clear; exec nu`], { cols, rows });
-    sh.output.pipeTo(new WritableStream({ write: (b) => term.write(b) }));
+    // the first prompt gets a .cat typed at it, so the terminal opens on the
+    // store's first frame, xs.start, as a first look at what's in it
+    let typed = false;
+    const prompt = new TextDecoder();
+    sh.output.pipeTo(new WritableStream({ write: (b) => {
+      term.write(b);
+      if (!typed && prompt.decode(b, {stream: true}).includes(" > ")) { typed = true; sh.write(".cat\r"); }
+    } }));
     term.onData((d) => sh.write(d));
     const refit = () => { if (panel.hidden) return; fit.fit(); sh.resize(term.cols, term.rows); };
     window.addEventListener("resize", refit);
