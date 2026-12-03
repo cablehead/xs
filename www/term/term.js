@@ -89,25 +89,21 @@ if (btn && panel) {
     e.preventDefault(); if (panel.hidden) btn.click();
   });
   arrows(btn);
-  // the home page's card about the button sits under it (docs.css .term-note)
-  const note = document.querySelector(".term-note");
-  if (note) {
-    const place = () => note.style.setProperty("--under-term", `${document.documentElement.clientWidth - btn.getBoundingClientRect().right}px`);
-    place(); addEventListener("resize", place); document.fonts?.ready.then(place);
-  }
 }
 
 // An arrow from each tip or paragraph on the page that links to #term-open up to
 // the Terminal button, drawn over the page and redrawn as it scrolls; it
-// shows only while both are in view.
+// shows only while both are in view. The home page's card about the button
+// gets a fat one, bending out of its side when it sits left of the button.
 function arrows(btn) {
-  const boxes = [...document.querySelectorAll('main a[href="#term-open"]')].map((a) => a.closest("blockquote") || a.closest("p") || a);
+  const note = document.querySelector(".term-note");
+  const boxes = [...document.querySelectorAll('main a[href="#term-open"]')].map((a) => a.closest("blockquote") || a.closest("p") || a).concat(note ? [note] : []);
   if (!boxes.length) return;
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.id = "term-arrow"; svg.setAttribute("aria-hidden", "true");
   svg.innerHTML = '<defs><marker id="term-arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>';
-  const paths = boxes.map(() => { const p = document.createElementNS(ns, "path"); p.setAttribute("marker-end", "url(#term-arrow-head)"); svg.append(p); return p; });
+  const paths = boxes.map((box) => { const p = document.createElementNS(ns, "path"); p.setAttribute("marker-end", "url(#term-arrow-head)"); if (box === note) p.classList.add("fat"); svg.append(p); return p; });
   document.body.append(svg);
   let queued = false;
   const draw = () => {
@@ -115,12 +111,19 @@ function arrows(btn) {
     const b = btn.getBoundingClientRect(), vh = innerHeight;
     boxes.forEach((box, i) => {
       const r = box.getBoundingClientRect();
-      const shown = b.bottom > 0 && r.top < vh && r.bottom > 0 && r.top > b.bottom;
+      // the card's arrow would cross the opening lines on a phone: none there
+      const shown = b.bottom > 0 && r.top < vh && r.bottom > 0 && r.top > b.bottom && !(box === note && matchMedia("(max-width: 760px)").matches);
       paths[i].style.display = shown ? "" : "none";
       if (!shown) return;
       // from the box's top edge, under the button where it can be, up to
       // the button's bottom middle
-      const x2 = b.left + b.width / 2, y2 = b.bottom + 4;
+      const x2 = b.left + b.width / 2, y2 = b.bottom + 6;
+      if (box === note && r.right + 24 < x2) {
+        // out of the card's right side, sweeping over and up into the button
+        const x1 = r.right + 8, y1 = r.top + r.height / 2;
+        paths[i].setAttribute("d", `M ${x1} ${y1} C ${x2} ${y1}, ${x2} ${y1}, ${x2} ${y2 + 4}`);
+        return;
+      }
       const x1 = Math.min(Math.max(x2, r.left + 24), r.right - 24), y1 = r.top - 4;
       const dy = (y1 - y2) / 2;
       paths[i].setAttribute("d", `M ${x1} ${y1} C ${x1} ${y1 - dy}, ${x2} ${y2 + dy}, ${x2} ${y2}`);
