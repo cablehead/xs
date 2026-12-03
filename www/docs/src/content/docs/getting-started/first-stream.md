@@ -313,6 +313,8 @@ Fun!
 
 #### bash
 
+`--topic` filters the stream by topic:
+
 ```bash
 xs cat ./store --topic notes | jq -r .meta.text
 ```
@@ -321,6 +323,9 @@ xs cat ./store --topic notes | jq -r .meta.text
 a quick note
 submit TPS report
 ```
+
+Each frame's id carries the time it was written, and `--with-timestamp` adds
+it to each frame, so we can see when we wrote each note:
 
 ```bash
 xs cat ./store --topic notes --with-timestamp | jq -r '[.timestamp, .meta.text] | @tsv'
