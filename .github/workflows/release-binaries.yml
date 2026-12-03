@@ -4,6 +4,9 @@ on:
   push:
     branches: [ "**" ]   # test builds on all branches
     tags: [ "v*" ]       # releases on tags
+    # a push that only changes the docs site can't change the binaries;
+    # tag pushes always build, as GitHub doesn't apply paths to tags
+    paths-ignore: [ "www/**" ]
   workflow_dispatch:
 
 permissions:
