@@ -8,6 +8,14 @@ sidebar:
 Let's create your first event stream.
 
 > [!TIP]
+> **The browser terminal**
+>
+> The [Terminal](#term-open) button at the top of the page opens Linux, xs and
+> Nushell in your browser. It has already started a store in the default place
+> and loaded `xs.nu`, so skip the prerequisites, the Serve section and
+> `XS_ADDR`, and start at [Client](#client).
+
+> [!TIP]
 > **Prerequisites**
 >
 > Before starting, make sure you have:
@@ -305,6 +313,8 @@ Fun!
 
 #### bash
 
+`--topic` filters the stream by topic:
+
 ```bash
 xs cat ./store --topic notes | jq -r .meta.text
 ```
@@ -313,6 +323,9 @@ xs cat ./store --topic notes | jq -r .meta.text
 a quick note
 submit TPS report
 ```
+
+Each frame's id carries the time it was written, and `--with-timestamp` adds
+it to each frame, so we can see when we wrote each note:
 
 ```bash
 xs cat ./store --topic notes --with-timestamp | jq -r '[.timestamp, .meta.text] | @tsv'

@@ -35,7 +35,7 @@ open --raw getting-started/first-stream.md | from md --verbose | where type == c
 ```text output
 {
   type: code,
-  position: {start: {line: 28, column: 1}, end: {line: 30, column: 4}},
+  position: {start: {line: 36, column: 1}, end: {line: 38, column: 4}},
   attrs: {value: "xs serve ./store", lang: bash, fence: true}
 }
 ```

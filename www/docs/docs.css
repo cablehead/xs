@@ -12,6 +12,11 @@
   --leading: 1.6;
   --leading-code: 1.7;
   --bar: 2.25rem;      /* a terminal's title bar */
+  /* the top bar's height, from its parts: its padding, the crumb's line (its
+     tallest item) and its border. The bar takes it as its height, and the
+     sidebar and every jump to a heading leave room for it. An item taller
+     than the crumb goes into this sum too. */
+  --header: calc(2 * var(--space-3) + var(--font-size-2) * var(--leading) + var(--line));
 
   --side: 16rem;       /* the sidebar */
   --measure: 46rem;    /* a line of prose */
@@ -28,6 +33,9 @@
 /* ---- raw tags ------------------------------------------------------------ */
 
 * { box-sizing: border-box; }
+/* a jump to a heading leaves the bar and, under it, the gap the sidebar
+   leaves above its first heading, so the two line up */
+html { scroll-padding-top: calc(var(--header) + var(--space-4)); }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
@@ -48,7 +56,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent-strong); }
 strong { font-weight: normal; color: var(--accent-strong); }
 code { font: inherit; color: var(--brand-amber); }
-small { font-size: var(--font-size--1); color: var(--fg-quiet); }
+small { font-size: var(--font-size-0); color: var(--fg-quiet); }
 hr { border: 0; border-top: var(--line) solid var(--line-c); margin: var(--space-5) 0; }
 img { max-width: 100%; height: auto; border-radius: var(--radius); }
 li + li { margin-top: var(--space-1); }
@@ -136,8 +144,8 @@ search input:focus { outline: none; border-color: var(--accent); }
 #results a { display: block; padding: var(--space-2) var(--space-3); border-radius: calc(var(--radius) / 2); color: var(--fg); text-decoration: none; }
 #results a:hover, #results a:focus { background: var(--surface-2); }
 #results a > span { color: var(--accent); }
-#results p { margin: var(--space-1) 0 0; font-size: var(--font-size--1); color: var(--fg-quiet); }
-#results > p { padding: var(--space-2) var(--space-3); margin: 0; font-size: var(--font-size--1); color: var(--fg-quiet); }
+#results p { margin: var(--space-1) 0 0; font-size: var(--font-size-0); color: var(--fg-quiet); }
+#results > p { padding: var(--space-2) var(--space-3); margin: 0; font-size: var(--font-size-0); color: var(--fg-quiet); }
 
 /* ---- the page: a bar across the top, the sidebar, the page ---------------- */
 
@@ -153,7 +161,7 @@ body > header {
   padding: var(--space-3) var(--gutter);
   border-bottom: var(--line) solid var(--line-c);
   background: var(--bg);
-  position: sticky; top: 0; z-index: 2;
+  position: sticky; top: 0; z-index: 2; block-size: var(--header);
 }
 /* where you are: the site, then the docs under it */
 .crumb { font-size: var(--font-size-2); color: var(--fg-quiet); white-space: nowrap; }
@@ -166,7 +174,7 @@ body > header > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent);
   padding: var(--space-4) var(--space-4) var(--space-6) var(--gutter);
   border-right: var(--line) solid var(--line-c);
   font-size: var(--font-size-0);
-  position: sticky; top: 3.5rem; align-self: start; max-height: calc(100vh - 3.5rem); overflow-y: auto;
+  position: sticky; top: var(--header); align-self: start; max-height: calc(100vh - var(--header)); overflow-y: auto;
 }
 #pages h2 { font-size: var(--font-size-0); color: var(--fg-quiet); border: 0; padding: 0; margin: var(--space-4) 0 var(--space-2); text-transform: lowercase; }
 #pages h2:first-child { margin-top: 0; }
@@ -187,14 +195,15 @@ main > h1 { margin-bottom: var(--space-4); }
 .contents section > p { color: var(--fg-quiet); }
 .contents ul { list-style: none; padding: 0; }
 .contents li + li { margin-top: var(--space-2); }
-.contents li > span { display: block; font-size: var(--font-size--1); color: var(--fg-quiet); }
+.contents li > span { display: block; font-size: var(--font-size-0); color: var(--fg-quiet); }
 
 /* ---- blocks the renderer draws -------------------------------------------- */
 
-/* tabs: a row of keys over the panes */
-.tabs { display: grid; margin: 0 0 var(--space-3); }
-.tabs > [role=tabpanel] { grid-row: 2; grid-column: 1; min-width: 0; }
-.tabs > [role=tabpanel][aria-hidden]:not([aria-hidden=false]) { visibility: hidden; }
+/* tabs: a row of keys over the panes, only the picked pane taking room. Groups
+   with the same tabs switch together, so a group above you can change height:
+   the clicked tab puts itself back where it was (markdown.nu) */
+.tabs { margin: 0 0 var(--space-3); }
+.tabs > [role=tabpanel][aria-hidden]:not([aria-hidden=false]) { display: none; }
 .tabs [role=tablist] { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
 .tabs [role=tab][aria-selected]:not([aria-selected=false]) { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 
@@ -258,8 +267,45 @@ body.home main { max-width: 72rem; margin: 0 auto; }
   #pages { grid-row: 3; position: static; max-height: none; border-right: 0; border-top: var(--line) solid var(--line-c); padding-left: var(--gutter); }
   main { padding-top: var(--space-4); }
   pre, figure.session, mux-player { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; border-inline: 0; }
-  body > header { position: static; }
+  /* the bar wraps and scrolls away here, so it keeps its own height and
+     nothing needs to leave room for it */
+  :root { --header: 0px; }
+  body > header { position: static; block-size: auto; }
 }
+
+/* on the home page, a card saying what the Terminal button does, as a callout
+   on a flyer: tilted, glowing like the video, with a fat arrow bending up
+   from it into the button. No script measures anything: the card is pinned
+   the same distance from the page's right edge as the button, which the bar
+   keeps 184px in at every width (GitHub and Discord after it), so the arrow is
+   a fixed picture in the card. Change the bar's links, and the arrow needs
+   redrawing. Only where there's room beside the title and opening lines. */
+.term-note { display: none; }
+@media (min-width: 1300px) {
+  .term-note {
+    display: block; position: absolute;
+    top: calc(var(--header) + var(--space-5)); right: 184px; width: 17rem;
+  }
+  .term-note > p {
+    position: relative; z-index: 1; margin: 0; padding: var(--space-3) var(--space-4);
+    background: var(--surface); border: var(--line) solid color-mix(in srgb, var(--glow) 70%, transparent); border-radius: var(--radius);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--glow) 45%, transparent);
+    font-size: var(--font-size-0); color: var(--fg);
+    rotate: -2deg;
+  }
+  /* up from the card.s top and over into the button.s left
+     side, 98px left of the card's right edge */
+  /* above the bar (z-index 2), which it reaches into */
+  .term-note > svg { position: absolute; z-index: 3; right: 102px; bottom: calc(100% + 2px); width: 128px; height: 66px; overflow: visible; }
+  .term-note > svg path { fill: none; stroke: var(--accent); stroke-width: calc(4 * var(--line)); stroke-linecap: round; }
+  .term-note > svg path.head { fill: var(--accent); stroke: none; }
+}
+
+/* the arrow from a tip that links to the Terminal button, up to the button
+   (www/term/term.js) */
+#term-arrow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+#term-arrow path { fill: none; stroke: var(--accent); stroke-width: calc(2 * var(--line)); }
+#term-arrow marker path { fill: var(--accent); stroke: none; }
 
 /* ---- the terminal: a panel along the bottom, opened from the top bar ------ */
 
@@ -271,5 +317,5 @@ body.home main { max-width: 72rem; margin: 0 auto; }
   padding: var(--space-2) var(--space-3);
 }
 #term[hidden] { display: none; }
-#term > p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); font: var(--font-size--1) var(--font-mono); color: var(--fg); }
+#term > p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); font: var(--font-size-0) var(--font-mono); color: var(--fg); }
 .term-screen { height: 50vh; }

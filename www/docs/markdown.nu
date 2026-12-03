@@ -49,7 +49,11 @@ def tabs-html [lines: list<string> nodes: list] {
   let signal = "tab_" + ($tabs | get label | sort | str join "_" | str replace -ra '[^a-zA-Z0-9_]' '_')
   let first = $tabs | first | get label
   let buttons = $tabs | each {|t|
-    $"<button role=\"tab\" data-on:click=\"$($signal) = '($t.label)'\" data-attr:aria-selected=\"$($signal) == '($t.label)'\">($t.label)</button>"
+    # groups with the same tabs switch together, so ones above can change
+    # height: once the panes have switched, the clicked tab is put back
+    # where it was on screen, with the browser's scroll anchoring off for
+    # that moment (it moved the tab by up to 91px)
+    $"<button role=\"tab\" data-on:click=\"let y = el.getBoundingClientRect\(\).top, d = document.documentElement.style; d.overflowAnchor = 'none'; $($signal) = '($t.label)'; requestAnimationFrame\(\(\) => { scrollBy\({top: el.getBoundingClientRect\(\).top - y, behavior: 'instant'}\); d.overflowAnchor = '' }\)\" data-attr:aria-selected=\"$($signal) == '($t.label)'\">($t.label)</button>"
   } | str join
   let panels = $tabs | each {|t|
     $"<section role=\"tabpanel\"(if $t.label != $first { ' aria-hidden=\"true\"' } else { '' }) data-attr:aria-hidden=\"$($signal) != '($t.label)'\">(render-nodes $lines $t.nodes)</section>"
@@ -143,6 +147,13 @@ def render-nodes [lines: list<string> nodes: list]: nothing -> string {
       $i = $i + 2 + $len
     } else if $n.type == "code" and not ($n.attrs.meta? | default "" | split words | any {|w| $w == "output" }) {
       $out = ($out | append (code-html $lines $n))
+      $i = $i + 1
+    } else if $n.type =~ '^h[1-6]$' {
+      # a heading takes an id from its words, so a page can link to it, as
+      # [Client](#client)
+      let h = md-of $lines [$n]
+      let id = $h | str replace -a -r '<[^>]+>' '' | str downcase | str replace -a -r '[^a-z0-9]+' '-' | str trim -c '-'
+      $out = ($out | append ($h | str replace -r '^<(h[1-6])>' $'<$1 id="($id)">'))
       $i = $i + 1
     } else {
       $out = ($out | append (md-of $lines [$n]))
