@@ -21,6 +21,7 @@
   --header: calc(2 * var(--space-3) + var(--font-size-2) * var(--leading) + var(--line));
 
   --side: 16rem;       /* the sidebar */
+  --toc: 15rem;        /* the page's contents, on a wide window */
   --measure: 46rem;    /* a line of prose */
   --dot: 0.65rem;
 }
@@ -261,6 +262,23 @@ pre.source { background: var(--surface); }
 /* the home page has no sidebar: the contents are its body */
 body.home .page { display: block; }
 body.home main { max-width: 72rem; margin: 0 auto; }
+
+/* ---- wide: the page's own contents on the right --------------------------- */
+
+#toc { display: none; }
+@media (min-width: 1300px) {
+  .page:has(> #toc) { grid-template-columns: var(--side) minmax(0, 1fr) var(--toc); }
+  #toc {
+    display: block; font-size: var(--font-size-0);
+    padding: var(--space-5) var(--gutter) var(--space-6) var(--space-3);
+    position: sticky; top: var(--header); align-self: start; max-height: calc(var(--view) - var(--header)); overflow-y: auto;
+  }
+  #toc h2 { font-size: var(--font-size-0); color: var(--fg-quiet); border: 0; padding: 0; margin: 0 0 var(--space-2); text-transform: lowercase; }
+  #toc ul { list-style: none; margin: 0; padding: 0; }
+  #toc a { display: block; padding: var(--space-1) 0; color: var(--fg-quiet); text-decoration: none; }
+  #toc a:hover { color: var(--accent); }
+  #toc .l3 a { padding-left: var(--space-3); }
+}
 
 /* ---- narrow: one column, the page first, the sidebar after it ------------- */
 
