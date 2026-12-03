@@ -290,13 +290,13 @@ body.home main { max-width: 72rem; margin: 0 auto; }
     position: relative; z-index: 1; margin: 0; padding: var(--space-3) var(--space-4);
     background: var(--surface); border: var(--line) solid color-mix(in srgb, var(--glow) 70%, transparent); border-radius: var(--radius);
     box-shadow: 0 0 30px color-mix(in srgb, var(--glow) 45%, transparent);
-    font-size: var(--font-size--1); color: var(--fg);
+    font-size: var(--font-size-0); color: var(--fg);
     rotate: -2deg;
   }
-  /* from the card's top, near its left, up and over into the button's left
+  /* up from the card.s top and over into the button.s left
      side, 98px left of the card's right edge */
   /* above the bar (z-index 2), which it reaches into */
-  .term-note > svg { position: absolute; z-index: 3; left: 40px; bottom: calc(100% + 2px); width: 128px; height: 66px; overflow: visible; }
+  .term-note > svg { position: absolute; z-index: 3; right: 102px; bottom: calc(100% + 2px); width: 128px; height: 66px; overflow: visible; }
   .term-note > svg path { fill: none; stroke: var(--accent); stroke-width: calc(4 * var(--line)); stroke-linecap: round; }
   .term-note > svg path.head { fill: var(--accent); stroke: none; }
 }
