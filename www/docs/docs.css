@@ -274,22 +274,31 @@ body.home main { max-width: 72rem; margin: 0 auto; }
 }
 
 /* on the home page, a card saying what the Terminal button does, as a callout
-   on a flyer: tilted, glowing like the video, with a fat arrow bending from
-   it up to the button (term.js). It floats in the empty space right of the
-   title and opening lines, so the page doesn't move for it; a window too
-   narrow to have that space, a phone's included, goes without it, with the
-   button in plain sight in the bar. */
+   on a flyer: tilted, glowing like the video, with a fat arrow bending up
+   from it into the button. No script measures anything: the card is pinned
+   the same distance from the page's right edge as the button, which the bar
+   keeps 184px in at every width (GitHub and Discord after it), so the arrow is
+   a fixed picture in the card. Change the bar's links, and the arrow needs
+   redrawing. Only where there's room beside the title and opening lines. */
 .term-note { display: none; }
-@media (min-width: 1240px) {
-  body.home main { position: relative; }
+@media (min-width: 1300px) {
   .term-note {
-    display: block; position: absolute; z-index: 1; top: var(--space-5); right: calc(var(--gutter) + 3rem); width: 17rem;
-    padding: var(--space-3) var(--space-4);
+    display: block; position: absolute;
+    top: calc(var(--header) + var(--space-5)); right: 184px; width: 17rem;
+  }
+  .term-note > p {
+    position: relative; z-index: 1; margin: 0; padding: var(--space-3) var(--space-4);
     background: var(--surface); border: var(--line) solid color-mix(in srgb, var(--glow) 70%, transparent); border-radius: var(--radius);
     box-shadow: 0 0 30px color-mix(in srgb, var(--glow) 45%, transparent);
     font-size: var(--font-size--1); color: var(--fg);
     rotate: -2deg;
   }
+  /* from the card's top, near its left, up and over into the button's left
+     side, 98px left of the card's right edge */
+  /* above the bar (z-index 2), which it reaches into */
+  .term-note > svg { position: absolute; z-index: 3; left: 40px; bottom: calc(100% + 2px); width: 128px; height: 66px; overflow: visible; }
+  .term-note > svg path { fill: none; stroke: var(--accent); stroke-width: calc(4 * var(--line)); stroke-linecap: round; }
+  .term-note > svg path.head { fill: var(--accent); stroke: none; }
 }
 
 /* the arrow from a tip that links to the Terminal button, up to the button
@@ -297,7 +306,6 @@ body.home main { max-width: 72rem; margin: 0 auto; }
 #term-arrow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 #term-arrow path { fill: none; stroke: var(--accent); stroke-width: calc(2 * var(--line)); }
 #term-arrow marker path { fill: var(--accent); stroke: none; }
-#term-arrow path.fat { stroke-width: calc(4 * var(--line)); stroke-linecap: round; }
 
 /* ---- the terminal: a panel along the bottom, opened from the top bar ------ */
 

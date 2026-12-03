@@ -93,17 +93,15 @@ if (btn && panel) {
 
 // An arrow from each tip or paragraph on the page that links to #term-open up to
 // the Terminal button, drawn over the page and redrawn as it scrolls; it
-// shows only while both are in view. The home page's card about the button
-// gets a fat one, bending out of its side when it sits left of the button.
+// shows only while both are in view.
 function arrows(btn) {
-  const note = document.querySelector(".term-note");
-  const boxes = [...document.querySelectorAll('main a[href="#term-open"]')].map((a) => a.closest("blockquote") || a.closest("p") || a).concat(note ? [note] : []);
+  const boxes = [...document.querySelectorAll('main a[href="#term-open"]')].map((a) => a.closest("blockquote") || a.closest("p") || a);
   if (!boxes.length) return;
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.id = "term-arrow"; svg.setAttribute("aria-hidden", "true");
   svg.innerHTML = '<defs><marker id="term-arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>';
-  const paths = boxes.map((box) => { const p = document.createElementNS(ns, "path"); p.setAttribute("marker-end", "url(#term-arrow-head)"); if (box === note) p.classList.add("fat"); svg.append(p); return p; });
+  const paths = boxes.map(() => { const p = document.createElementNS(ns, "path"); p.setAttribute("marker-end", "url(#term-arrow-head)"); svg.append(p); return p; });
   document.body.append(svg);
   let queued = false;
   const draw = () => {
@@ -117,13 +115,6 @@ function arrows(btn) {
       // from the box's top edge, under the button where it can be, up to
       // the button's bottom middle
       const x2 = b.left + b.width / 2, y2 = b.bottom + 6;
-      if (box === note && r.left + 60 < b.left) {
-        // up out of the card's top, near its left, sweeping right into the
-        // button's left side
-        const x1 = r.left + 48, y1 = r.top - 6, xe = b.left - 8, ye = b.top + b.height / 2;
-        paths[i].setAttribute("d", `M ${x1} ${y1} C ${x1} ${ye}, ${x1 + (xe - x1) / 3} ${ye}, ${xe} ${ye}`);
-        return;
-      }
       const x1 = Math.min(Math.max(x2, r.left + 24), r.right - 24), y1 = r.top - 4;
       const dy = (y1 - y2) / 2;
       paths[i].setAttribute("d", `M ${x1} ${y1} C ${x1} ${y1 - dy}, ${x2} ${y2 + dy}, ${x2} ${y2}`);
