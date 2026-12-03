@@ -120,7 +120,7 @@ def head [title: string description: string path: string] {
 def toc [body: string] {
   let hs = $body | parse --regex '<h(?<l>[23]) id="(?<id>[^"]+)">(?<h>.*?)</h[23]>'
   if ($hs | length) < 2 { return "" }
-  let items = $hs | each {|h| $'<li class="l($h.l)"><a href="#($h.id)">($h.h | str replace -ra '<[^>]+>' '')</a></li>' } | str join
+  let items = $hs | each {|h| $'<li class="l($h.l)"><a href="#($h.id)">($h.h | str replace -ra '</?a\b[^>]*>' '')</a></li>' } | str join
   $'<nav id="toc" aria-label="on this page"><h2>on this page</h2><ul>($items)</ul></nav>'
 }
 
