@@ -111,17 +111,17 @@ function arrows(btn) {
     const b = btn.getBoundingClientRect(), vh = innerHeight;
     boxes.forEach((box, i) => {
       const r = box.getBoundingClientRect();
-      // the card's arrow would cross the opening lines on a phone: none there
-      const shown = b.bottom > 0 && r.top < vh && r.bottom > 0 && r.top > b.bottom && !(box === note && matchMedia("(max-width: 760px)").matches);
+      const shown = b.bottom > 0 && r.top < vh && r.bottom > 0 && r.top > b.bottom;
       paths[i].style.display = shown ? "" : "none";
       if (!shown) return;
       // from the box's top edge, under the button where it can be, up to
       // the button's bottom middle
       const x2 = b.left + b.width / 2, y2 = b.bottom + 6;
-      if (box === note && r.right + 24 < x2) {
-        // out of the card's right side, sweeping over and up into the button
-        const x1 = r.right + 8, y1 = r.top + r.height / 2;
-        paths[i].setAttribute("d", `M ${x1} ${y1} C ${x2} ${y1}, ${x2} ${y1}, ${x2} ${y2 + 4}`);
+      if (box === note && r.left + 60 < b.left) {
+        // up out of the card's top, near its left, sweeping right into the
+        // button's left side
+        const x1 = r.left + 48, y1 = r.top - 6, xe = b.left - 8, ye = b.top + b.height / 2;
+        paths[i].setAttribute("d", `M ${x1} ${y1} C ${x1} ${ye}, ${x1 + (xe - x1) / 3} ${ye}, ${xe} ${ye}`);
         return;
       }
       const x1 = Math.min(Math.max(x2, r.left + 24), r.right - 24), y1 = r.top - 4;

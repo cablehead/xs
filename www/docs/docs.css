@@ -274,15 +274,22 @@ body.home main { max-width: 72rem; margin: 0 auto; }
 }
 
 /* on the home page, a card saying what the Terminal button does, as a callout
-   on a flyer: under the opening lines at the right, tilted, glowing like the
-   video, with a fat arrow bending from it up to the button (term.js) */
-.term-note {
-  display: block; width: fit-content; max-width: 19rem;
-  margin: var(--space-5) 8rem var(--space-6) auto; padding: var(--space-3) var(--space-4);
-  background: var(--surface); border: var(--line) solid color-mix(in srgb, var(--glow) 70%, transparent); border-radius: var(--radius);
-  box-shadow: 0 0 30px color-mix(in srgb, var(--glow) 45%, transparent);
-  font-size: var(--font-size--1); color: var(--fg);
-  rotate: -2deg;
+   on a flyer: tilted, glowing like the video, with a fat arrow bending from
+   it up to the button (term.js). It floats in the empty space right of the
+   title and opening lines, so the page doesn't move for it; a window too
+   narrow to have that space, a phone's included, goes without it, with the
+   button in plain sight in the bar. */
+.term-note { display: none; }
+@media (min-width: 1240px) {
+  body.home main { position: relative; }
+  .term-note {
+    display: block; position: absolute; z-index: 1; top: var(--space-5); right: calc(var(--gutter) + 3rem); width: 17rem;
+    padding: var(--space-3) var(--space-4);
+    background: var(--surface); border: var(--line) solid color-mix(in srgb, var(--glow) 70%, transparent); border-radius: var(--radius);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--glow) 45%, transparent);
+    font-size: var(--font-size--1); color: var(--fg);
+    rotate: -2deg;
+  }
 }
 
 /* the arrow from a tip that links to the Terminal button, up to the button

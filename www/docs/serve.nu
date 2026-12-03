@@ -138,9 +138,9 @@ def home [] {
 <body class="home">
 (topbar)
 <main>
+<aside class="term-note">The Terminal button runs xs and Nushell in your browser with a store already started, so you can follow <a href="($BASE)/getting-started/first-stream/">Your First Stream</a> without installing anything.</aside>
 <h1>xs docs</h1>
 <p class="lede"><code>xs</code> is an event stream store for personal, local-first use. New to it? Read <a href="($BASE)/getting-started/installation/">Installation</a>, then <a href="($BASE)/getting-started/first-stream/">Your First Stream</a>.</p>
-<aside class="term-note">The Terminal button runs xs and Nushell in your browser with a store already started, so you can follow Your First Stream without installing anything.</aside>
 <div class="contents">($sections)</div>
 </main>
 (terminal)
