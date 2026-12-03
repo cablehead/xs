@@ -56,7 +56,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent-strong); }
 strong { font-weight: normal; color: var(--accent-strong); }
 code { font: inherit; color: var(--brand-amber); }
-small { font-size: var(--font-size--1); color: var(--fg-quiet); }
+small { font-size: var(--font-size-0); color: var(--fg-quiet); }
 hr { border: 0; border-top: var(--line) solid var(--line-c); margin: var(--space-5) 0; }
 img { max-width: 100%; height: auto; border-radius: var(--radius); }
 li + li { margin-top: var(--space-1); }
@@ -144,8 +144,8 @@ search input:focus { outline: none; border-color: var(--accent); }
 #results a { display: block; padding: var(--space-2) var(--space-3); border-radius: calc(var(--radius) / 2); color: var(--fg); text-decoration: none; }
 #results a:hover, #results a:focus { background: var(--surface-2); }
 #results a > span { color: var(--accent); }
-#results p { margin: var(--space-1) 0 0; font-size: var(--font-size--1); color: var(--fg-quiet); }
-#results > p { padding: var(--space-2) var(--space-3); margin: 0; font-size: var(--font-size--1); color: var(--fg-quiet); }
+#results p { margin: var(--space-1) 0 0; font-size: var(--font-size-0); color: var(--fg-quiet); }
+#results > p { padding: var(--space-2) var(--space-3); margin: 0; font-size: var(--font-size-0); color: var(--fg-quiet); }
 
 /* ---- the page: a bar across the top, the sidebar, the page ---------------- */
 
@@ -195,7 +195,7 @@ main > h1 { margin-bottom: var(--space-4); }
 .contents section > p { color: var(--fg-quiet); }
 .contents ul { list-style: none; padding: 0; }
 .contents li + li { margin-top: var(--space-2); }
-.contents li > span { display: block; font-size: var(--font-size--1); color: var(--fg-quiet); }
+.contents li > span { display: block; font-size: var(--font-size-0); color: var(--fg-quiet); }
 
 /* ---- blocks the renderer draws -------------------------------------------- */
 
@@ -317,5 +317,5 @@ body.home main { max-width: 72rem; margin: 0 auto; }
   padding: var(--space-2) var(--space-3);
 }
 #term[hidden] { display: none; }
-#term > p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); font: var(--font-size--1) var(--font-mono); color: var(--fg); }
+#term > p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); font: var(--font-size-0) var(--font-mono); color: var(--fg); }
 .term-screen { height: 50vh; }
