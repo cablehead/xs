@@ -12,6 +12,7 @@
   --leading: 1.6;
   --leading-code: 1.7;
   --bar: 2.25rem;      /* a terminal's title bar */
+  --term-h: 55vh;      /* the terminal panel, when open */
   /* the top bar's height, from its parts: its padding, the crumb's line (its
      tallest item) and its border. The bar takes it as its height, and the
      sidebar and every jump to a heading leave room for it. An item taller
@@ -311,11 +312,16 @@ body.home main { max-width: 72rem; margin: 0 auto; }
 
 #term {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  max-height: 60vh; overflow: auto;
+  height: var(--term-h); display: flex; flex-direction: column;
   background: var(--surface); border-top: var(--line) solid var(--line-c);
   box-shadow: 0 calc(-1 * var(--space-3)) var(--space-5) color-mix(in srgb, black 30%, transparent);
   padding: var(--space-2) var(--space-3);
 }
 #term[hidden] { display: none; }
 #term > p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 0 var(--space-2); font: var(--font-size-0) var(--font-mono); color: var(--fg); }
-.term-screen { height: 50vh; }
+.term-screen { flex: 1; min-height: 0; }
+/* while it is open, the page and the sidebar end above it, so every part of
+   both scrolls clear of it, and a link to a heading lands above it too */
+html:has(#term:not([hidden])) { scroll-padding-bottom: var(--term-h); }
+body:has(#term:not([hidden])) main { padding-bottom: calc(var(--term-h) + var(--space-5)); }
+body:has(#term:not([hidden])) #pages { max-height: calc(100vh - var(--header) - var(--term-h)); }
