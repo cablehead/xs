@@ -13,7 +13,7 @@
   --leading-code: 1.7;
   --bar: 2.25rem;      /* a terminal's title bar */
   --term-h: 55vh;      /* the terminal, when open */
-  --view: 100vh;       /* the height the page is seen in */
+  --view: 100dvh;      /* the height the page is seen in */
   /* the top bar's height, from its parts: its padding, the crumb's line (its
      tallest item) and its border. The bar takes it as its height, and the
      sidebar and every jump to a heading leave room for it. An item taller
@@ -35,11 +35,14 @@
 /* ---- raw tags ------------------------------------------------------------ */
 
 * { box-sizing: border-box; }
-/* a jump to a heading leaves the bar and, under it, the gap the sidebar
-   leaves above its first heading, so the two line up */
-html { scroll-padding-top: calc(var(--header) + var(--space-4)); }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* The window is a column, always: the page on top, scrolling in a box of
+   its own, and under it the terminal, when it is open. A jump to a heading
+   leaves the bar and, under it, the gap the sidebar leaves above its first
+   heading, so the two line up. */
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body > .page { flex: 1; min-height: 0; overflow-y: auto; outline: none; scroll-padding-top: calc(var(--header) + var(--space-4)); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { body > .page { scroll-behavior: auto; } }
+body:has(#term:not([hidden])) { --view: calc(100dvh - var(--term-h)); }
 body {
   margin: 0;
   background: var(--bg);
@@ -155,7 +158,7 @@ search input:focus { outline: none; border-color: var(--accent); }
   display: grid;
   grid-template-columns: var(--side) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
-  min-height: 100vh;
+  min-height: 100%;
 }
 .page > header {
   grid-column: 1 / -1;
@@ -311,14 +314,6 @@ body.home main { max-width: 72rem; margin: 0 auto; }
 
 /* ---- the terminal: the bottom of the window, opened from the top bar ----- */
 
-/* While it is open the window is a column: the page on top, scrolling in a
-   box of its own, and the terminal under it, so it covers nothing. */
-body:has(#term:not([hidden])) { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-body:has(#term:not([hidden])) > .page {
-  flex: 1; min-height: 0; overflow-y: auto;
-  --view: calc(100dvh - var(--term-h));
-  scroll-padding-top: calc(var(--header) + var(--space-4));
-}
 #term {
   flex: none; height: var(--term-h); display: flex; flex-direction: column;
   background: var(--surface); border-top: var(--line) solid var(--line-c);

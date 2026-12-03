@@ -23,15 +23,12 @@ const gunzip = async (url) => {
 
 let started = false;
 
-// Opening and closing moves the page between the window's scroll and a box
-// of its own above the terminal (www/docs/docs.css), so each keeps your place.
+// The page scrolls in a box of its own (www/docs/docs.css), so it takes the
+// focus on load: the keys that scroll (Space, Page Down, the arrows) then
+// scroll it before anything is clicked, as they would a whole window.
 const page = document.querySelector(".page");
-function show(panel, on) {
-  if (!page) { panel.hidden = !on; return; }
-  const y = on ? scrollY : page.scrollTop;
-  panel.hidden = !on;
-  if (on) page.scrollTop = y; else scrollTo(0, y);
-}
+page?.focus({preventScroll: true});
+const show = (panel, on) => { panel.hidden = !on; };
 
 async function open(panel, status) {
   show(panel, true);
