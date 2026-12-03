@@ -23,8 +23,18 @@ const gunzip = async (url) => {
 
 let started = false;
 
+// Opening and closing moves the page between the window's scroll and a box
+// of its own above the terminal (www/docs/docs.css), so each keeps your place.
+const page = document.querySelector(".page");
+function show(panel, on) {
+  if (!page) { panel.hidden = !on; return; }
+  const y = on ? scrollY : page.scrollTop;
+  panel.hidden = !on;
+  if (on) page.scrollTop = y; else scrollTo(0, y);
+}
+
 async function open(panel, status) {
-  panel.hidden = false;
+  show(panel, true);
   if (started) { panel.refit?.(); return; }
   started = true;
   const say = (t) => { status.textContent = t; };
@@ -81,8 +91,8 @@ async function open(panel, status) {
 const btn = document.getElementById("term-open"), panel = document.getElementById("term");
 if (btn && panel) {
   const status = panel.querySelector(".term-status");
-  btn.addEventListener("click", () => (panel.hidden ? open(panel, status) : (panel.hidden = true)));
-  panel.querySelector(".term-close").addEventListener("click", () => { panel.hidden = true; });
+  btn.addEventListener("click", () => (panel.hidden ? open(panel, status) : show(panel, false)));
+  panel.querySelector(".term-close").addEventListener("click", () => show(panel, false));
   // a link to #term-open in a page opens the terminal too
   document.addEventListener("click", (e) => {
     if (!e.target.closest?.('a[href="#term-open"]')) return;
@@ -121,7 +131,7 @@ function arrows(btn) {
     });
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-  addEventListener("scroll", queue, {passive: true}); addEventListener("resize", queue);
+  addEventListener("scroll", queue, {passive: true, capture: true}); addEventListener("resize", queue);
   // and as the page settles: styles and fonts can land after this runs
   new ResizeObserver(queue).observe(document.body); document.fonts?.ready.then(queue);
   draw();
