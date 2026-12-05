@@ -91,6 +91,10 @@ pre.code, pre .code { background: var(--term-bg); }
 table { border-collapse: collapse; font-size: var(--font-size-0); display: block; overflow-x: auto; }
 th, td { padding: var(--space-1) var(--space-3); border: var(--line) solid var(--line-c); text-align: left; vertical-align: top; }
 th { font-weight: normal; color: var(--accent); background: var(--surface); }
+/* Zebra rows carry the eye across a wide table, and the row under the
+   pointer stands out. */
+tbody tr:nth-child(even) { background: var(--surface); }
+tbody tr:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 
 blockquote {
   padding: var(--space-3) var(--space-4);
