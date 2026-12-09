@@ -101,7 +101,7 @@ def head [title: string description: string path: string] {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>($title | escape-html)</title>
 <meta property="og:title" content="($title | escape-html)">
-($desc)<meta property="og:image" content="https://www.cross.stream/assets/og-docs.png">
+($desc)<meta property="og:image" content="https://www.cross.stream(.static-href ($DIR | path join ..) /assets/og-docs.png)">
 <meta property="og:image:width" content="2600">
 <meta property="og:image:height" content="1366">
 <meta property="og:image:alt" content="The xs docs home, with a note pointing at the Terminal button">

@@ -49,9 +49,10 @@ const PARTS = [
       {id: notes title: "Get all notes" comment: "Filter events to show only notes entries" cmd: '.cat --topic notes | get meta.text' rows: ($FRAMES | where topic == notes | get text)}
       {id: goal title: "Get current goal" comment: "The latest goal: the last frame on its topic" cmd: '.last goal | get meta.text' rows: [($FRAMES | where topic == goal | last | get text)]}
     ]
-    # each stylesheet's address carries a hash of it, so a browser fetches it again when it changes
+    # each stylesheet's address, and the link preview's picture's, carries a
+    # hash of the file, so a browser or a chat app fetches it again when it changes
     let css = {stellar: (.static-href $SITE /stellar.css) base: (.static-href $SITE /base.css) site: (.static-href $SITE /site.css)}
-    {frames: $FRAMES parts: $PARTS release: $RELEASE queries: $queries datastar: $DATASTAR_JS_PATH css: $css}
+    {frames: $FRAMES parts: $PARTS release: $RELEASE queries: $queries datastar: $DATASTAR_JS_PATH css: $css og: (.static-href $SITE /assets/og.png)}
     | .mj ($SITE | path join index.html)
   } else {
     .static $SITE $req.path
