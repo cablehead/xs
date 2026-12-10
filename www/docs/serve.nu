@@ -67,12 +67,14 @@ def topbar [] {
   $'<header data-signals:q="($empty)">
 <span class="crumb"><a class="wordmark" href="/">cross.<span>stream</span></a> / <a href="($BASE)/">docs</a></span>
 <search>
-<input type="search" placeholder="Search the docs" aria-label="Search the docs" data-bind:q data-on:input__debounce.200ms="($get)">
+<input type="search" placeholder="Search" aria-label="Search the docs" data-bind:q data-on:input__debounce.200ms="($get)">
 <div id="results"></div>
 </search>
+<nav>
 <button type="button" id="term-open">Terminal</button>
 <a href="https://github.com/cablehead/xs">GitHub</a>
 <a href="https://discord.com/invite/YNbScHBHrh">Discord</a>
+</nav>
 </header>'
 }
 
@@ -166,8 +168,8 @@ def home [] {
 <div class="page" tabindex="-1">
 (topbar)
 <main>
-<aside class="term-note"><svg viewBox="0 0 128 66" aria-hidden="true"><path d="M8 64 C8 6, 50 6, 112 6"/><path class="head" d="M108 -2 L126 6 L108 14 z"/></svg><p>The Terminal button runs xs and Nushell in your browser with a store already started, so you can follow <a href="($BASE)/getting-started/first-stream/">Your First Stream</a> without installing anything.</p></aside>
 <h1>xs docs</h1>
+<aside class="term-note"><svg viewBox="0 0 24 40" preserveAspectRatio="none" aria-hidden="true"><path d="M12 40 C4 30, 20 22, 12 10"/><path class="head" d="M3 13 L12 -2 L21 13 z"/></svg><p>The Terminal button runs xs and Nushell in your browser with a store already started, so you can follow <a href="($BASE)/getting-started/first-stream/">Your First Stream</a> without installing anything.</p></aside>
 <p class="lede"><code>xs</code> is an event stream store for personal, local-first use. New to it? Read <a href="($BASE)/getting-started/installation/">Installation</a>, then <a href="($BASE)/getting-started/first-stream/">Your First Stream</a>.</p>
 <div class="contents">($sections)</div>
 </main>
