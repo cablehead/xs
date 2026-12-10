@@ -28,7 +28,9 @@ let started = false;
 // scroll it before anything is clicked, as they would a whole window.
 const page = document.querySelector(".page");
 page?.focus({preventScroll: true});
-const show = (panel, on) => { panel.hidden = !on; };
+// the panel shows or hides, and the Terminal button says which, so it keeps
+// its highlight while the terminal is open
+const show = (panel, on) => { panel.hidden = !on; document.getElementById("term-open")?.setAttribute("aria-expanded", String(on)); };
 
 async function open(panel, status) {
   show(panel, true);
@@ -103,15 +105,44 @@ if (btn && panel) {
     if (!e.target.closest?.('a[href="#term-open"]')) return;
     e.preventDefault(); if (panel.hidden) btn.click();
   });
+  btn.setAttribute("aria-expanded", String(!panel.hidden));
+  note(btn);
   arrows(btn);
+}
+
+// The home page's card about the button hangs under the bar's links, from the
+// Terminal button's left edge to the last link's right, and its arrow rises
+// from the card into the button's middle. The card scrolls
+// away with the page, and the arrow shortens as it goes, its tip kept at the
+// button, until the card is under the bar.
+function note(btn) {
+  const card = document.querySelector(".term-note"), svg = card?.querySelector("svg");
+  if (!svg) return;
+  const place = () => {
+    if (!card.offsetParent) return;
+    const b = btn.getBoundingClientRect(), last = btn.parentElement.lastElementChild.getBoundingClientRect();
+    const c = card.getBoundingClientRect(), right = parseFloat(getComputedStyle(card).right);
+    card.style.right = `${right + c.right - last.right}px`;
+    card.style.width = `${last.right - b.left}px`;
+    svg.style.left = `${b.left + b.width / 2 - 12 - card.getBoundingClientRect().left}px`;
+    rise();
+  };
+  const rise = () => {
+    const h = card.getBoundingClientRect().top - btn.getBoundingClientRect().bottom - 8;
+    svg.style.height = `${Math.max(h, 0)}px`; svg.style.visibility = h > 4 ? "" : "hidden";
+  };
+  addEventListener("resize", place); document.fonts?.ready.then(place); place();
+  card.closest(".page")?.addEventListener("scroll", rise, {passive: true});
 }
 
 // An arrow from each tip or paragraph on the page that links to #term-open up to
 // the Terminal button, drawn over the page and redrawn as it scrolls; it
-// shows only while both are in view.
+// shows only while both are in view, and only where its line crosses no
+// words or boxes between them, which it would strike through.
 function arrows(btn) {
   const boxes = [...document.querySelectorAll('main a[href="#term-open"]')].map((a) => a.closest("blockquote") || a.closest("p") || a);
   if (!boxes.length) return;
+  const toc = document.getElementById("toc");
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.id = "term-arrow"; svg.setAttribute("aria-hidden", "true");
@@ -131,9 +162,36 @@ function arrows(btn) {
       // the button's bottom middle
       const x2 = b.left + b.width / 2, y2 = b.bottom + 6;
       const x1 = Math.min(Math.max(x2, r.left + 24), r.right - 24), y1 = r.top - 4;
+      // with the page's contents between them, up from the box to the gap
+      // above the contents, along it, and up into the button
+      const t = toc?.offsetParent ? toc.getBoundingClientRect() : null, head = toc?.querySelector("h2")?.getBoundingClientRect();
+      if (t && head && x2 > t.left && y1 > head.top) {
+        const lane = (t.top + head.top) / 2, rr = Math.max(0, Math.min(16, (lane - y2) / 2, (x2 - x1) / 2));
+        paths[i].setAttribute("d", `M ${x1} ${y1} V ${lane + rr} Q ${x1} ${lane}, ${x1 + rr} ${lane} H ${x2 - rr} Q ${x2} ${lane}, ${x2} ${lane - rr} V ${y2}`);
+        return;
+      }
       const dy = (y1 - y2) / 2;
       paths[i].setAttribute("d", `M ${x1} ${y1} C ${x1} ${y1 - dy}, ${x2} ${y2 + dy}, ${x2} ${y2}`);
     });
+    boxes.forEach((box, i) => { if (paths[i].style.display !== "none" && crosses(paths[i], box)) paths[i].style.display = "none"; });
+  };
+  // the words and boxes the line would cross: each line of text, as its
+  // own box, and a search box, code or table whole
+  const crosses = (path, box) => {
+    const b = btn.getBoundingClientRect(), r = box.getBoundingClientRect(), rects = [];
+    for (const el of document.querySelectorAll(".page > header :is(.crumb, search, nav > a), main :is(h1, h2, h3, h4, p, li, pre, table, figure, blockquote)")) {
+      if (el === box || box.contains(el) || el.contains(box)) continue;
+      const e = el.getBoundingClientRect();
+      if (e.bottom < b.bottom || e.top > r.top) continue;
+      if (el.matches("search, pre, table, figure, blockquote")) { rects.push(e); continue; }
+      const range = document.createRange(); range.selectNodeContents(el); rects.push(...range.getClientRects());
+    }
+    const n = path.getTotalLength();
+    for (let l = 12; l < n - 12; l += 6) {
+      const p = path.getPointAtLength(l);
+      if (rects.some((e) => p.x > e.left - 4 && p.x < e.right + 4 && p.y > e.top - 2 && p.y < e.bottom + 2)) return true;
+    }
+    return false;
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
   addEventListener("scroll", queue, {passive: true, capture: true}); addEventListener("resize", queue);

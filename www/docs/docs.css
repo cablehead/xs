@@ -1,13 +1,17 @@
 /* docs.css: the xs docs, in the look of www.cross.stream. Built the same
    way as that page's site.css: every value is a token, raw tags are styled
    once and make most of the page, and a class names a block, never a look.
-   Fonts and colour ramps come from the splash page's stellar.css, and the
-   colours, spaces and light mode both share from its base.css. */
+   Colour ramps come from the splash page's stellar.css, and the colours,
+   spaces and light mode both share from its base.css. The fonts are the
+   system's own: its sans serif for reading, its monospace for code and
+   labels. */
 
 /* ---- tokens -------------------------------------------------------------- */
 
 :root {
   --brand-amber: var(--named-amber-0);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --leading: 1.6;
   --leading-code: 1.7;
@@ -23,6 +27,13 @@
   --side: 16rem;       /* the sidebar */
   --toc: 15rem;        /* the page's contents, on a wide window */
   --measure: 46rem;    /* a line of prose */
+  --main: calc(var(--measure) + 2 * var(--space-6));    /* the page, a line of prose and its padding */
+  /* room between the columns, growing from none on a 1300px window to the
+     widest space, so a wide window spreads the page out */
+  --breathe: clamp(0rem, (100vw - 1300px) / 6, var(--space-7));
+  /* the sidebar, the page and its contents: past this width the three sit
+     in the middle of the window, and the bar's ends line up with them */
+  --frame: calc(var(--side) + var(--main) + var(--toc) + 2 * var(--breathe));
   --dot: 0.65rem;
 }
 
@@ -48,20 +59,22 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: var(--font-size-0)/var(--leading) var(--font-mono);
+  font: var(--font-size-0)/var(--leading) var(--font-sans);
   -webkit-font-smoothing: antialiased;
   --gutter: clamp(var(--space-3), 4vw, var(--space-5));
 }
-h1, h2, h3, h4 { font-weight: normal; color: var(--fg); line-height: 1.3; margin: var(--space-6) 0 var(--space-3); }
-h1 { font-size: var(--font-size-4); margin-top: 0; }
-h2 { font-size: var(--font-size-2); color: var(--accent); padding-bottom: var(--space-2); border-bottom: var(--line) solid var(--line-c); }
-h3 { font-size: var(--font-size-0); color: var(--brand-amber); margin-top: var(--space-5); }
-h4 { font-size: var(--font-size-0); color: var(--fg-quiet); }
+/* one job each: the font says what kind of text it is, the size its rank,
+   the weight whether it's a heading, the colour its role */
+h1, h2, h3, h4 { font-weight: 600; color: var(--fg); line-height: 1.3; margin: var(--space-6) 0 var(--space-3); }
+h1 { font-size: var(--font-size-4); letter-spacing: -0.01em; margin-top: 0; }
+h2 { font-size: var(--font-size-2); letter-spacing: -0.01em; padding-bottom: var(--space-2); border-bottom: var(--line) solid var(--line-c); }
+h3 { font-size: var(--font-size-0); margin-top: var(--space-5); }
+h4 { font-size: var(--font-size-0); }
 p, ul, ol, table, blockquote, figure, pre, mux-player { margin: 0 0 var(--space-3); }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent-strong); }
-strong { font-weight: normal; color: var(--accent-strong); }
-code { font: inherit; color: var(--brand-amber); }
+strong { font-weight: 600; color: var(--fg); }
+code { font: inherit; font-family: var(--font-mono); color: var(--brand-amber); }
 small { font-size: var(--font-size-0); color: var(--fg-quiet); }
 hr { border: 0; border-top: var(--line) solid var(--line-c); margin: var(--space-5) 0; }
 img { max-width: 100%; height: auto; border-radius: var(--radius); }
@@ -81,7 +94,9 @@ pre code { color: var(--fg); }
 /* every code block's copy button, at the end of its first line; a check
    shows for a moment once it has copied */
 pre { position: relative; }
-pre > .copy { position: absolute; top: var(--space-3); right: var(--space-4); height: calc(var(--font-size-0) * var(--leading-code)); padding: 0; border: 0; background: none; color: var(--fg-quiet); cursor: pointer; }
+/* it stands on the block's own background, out to its edge, so a first
+   line long enough to reach it passes under it rather than through it */
+pre > .copy { position: absolute; top: var(--space-3); right: 0; height: calc(var(--font-size-0) * var(--leading-code)); padding: 0 var(--space-4) 0 var(--space-2); border: 0; border-radius: 0; background: inherit; color: var(--fg-quiet); cursor: pointer; }
 pre > .copy:hover { color: var(--fg); }
 pre > .copy > svg + svg, pre > .copy[data-copied] > svg:first-child { display: none; }
 pre > .copy[data-copied] > svg + svg { display: inline; }
@@ -90,7 +105,7 @@ pre.code, pre .code { background: var(--term-bg); }
 
 table { border-collapse: collapse; font-size: var(--font-size-0); display: block; overflow-x: auto; }
 th, td { padding: var(--space-1) var(--space-3); border: var(--line) solid var(--line-c); text-align: left; vertical-align: top; }
-th { font-weight: normal; color: var(--accent); background: var(--surface); }
+th { font-weight: 600; color: var(--fg); background: var(--surface); }
 /* Zebra rows carry the eye across a wide table, and the row under the
    pointer stands out. */
 tbody tr:nth-child(even) { background: var(--surface); }
@@ -131,7 +146,7 @@ button:hover { border-color: var(--accent); }
 
 /* ---- search: a field in the bar, the results under it --------------------- */
 
-search { position: relative; flex: 0 1 18rem; margin-right: auto; }
+search { position: relative; flex: 0 1 18rem; min-width: 0; margin-right: auto; }
 search input {
   width: 100%;
   font: var(--font-size-0) var(--font-mono);
@@ -167,18 +182,23 @@ search input:focus { outline: none; border-color: var(--accent); }
 }
 .page > header {
   grid-column: 1 / -1;
-  display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
-  padding: var(--space-3) var(--gutter);
+  display: flex; align-items: baseline; gap: var(--space-4);
+  font-family: var(--font-mono);
+  padding: var(--space-3) max(var(--gutter), calc((100% - var(--frame)) / 2 + var(--gutter)));
   border-bottom: var(--line) solid var(--line-c);
   background: var(--bg);
   position: sticky; top: 0; z-index: 2; block-size: var(--header);
 }
-/* where you are: the site, then the docs under it */
-.crumb { font-size: var(--font-size-2); color: var(--fg-quiet); white-space: nowrap; }
+/* where you are: the site, large, then "/ docs" at the size of the bar's
+   other words, on their line */
+.crumb { font-size: var(--font-size-0); color: var(--fg-quiet); white-space: nowrap; }
+.crumb > .wordmark { font-size: var(--font-size-2); }
 
-.page > header > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--font-size-0); }
+/* Terminal and the links out wrap together, never one by one */
+.page > header > nav { display: flex; align-items: baseline; gap: var(--space-4); }
+.page > header > nav > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--font-size-0); }
 .crumb > a:not(.wordmark) { color: inherit; text-decoration: none; }
-.page > header > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent); }
+.page > header > nav > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent); }
 
 #pages {
   padding: var(--space-4) var(--space-4) var(--space-6) var(--gutter);
@@ -186,7 +206,7 @@ search input:focus { outline: none; border-color: var(--accent); }
   font-size: var(--font-size-0);
   position: sticky; top: var(--header); align-self: start; max-height: calc(var(--view) - var(--header)); overflow-y: auto;
 }
-#pages h2 { font-size: var(--font-size-0); color: var(--fg-quiet); border: 0; padding: 0; margin: var(--space-4) 0 var(--space-2); text-transform: lowercase; }
+#pages h2 { font-size: var(--font-size-0); font-family: var(--font-mono); font-weight: normal; letter-spacing: normal; color: var(--fg-quiet); border: 0; padding: 0; margin: var(--space-4) 0 var(--space-2); text-transform: lowercase; }
 #pages h2:first-child { margin-top: 0; }
 #pages ul { list-style: none; margin: 0; padding: 0; }
 #pages li + li { margin-top: 0; }
@@ -194,13 +214,13 @@ search input:focus { outline: none; border-color: var(--accent); }
 #pages a:hover { color: var(--accent); }
 #pages a[aria-current] { color: var(--accent); background: var(--surface); }
 
-main { padding: var(--space-5) var(--gutter) var(--space-7); max-width: calc(var(--measure) + 2 * var(--space-6)); }
+main { padding: var(--space-5) var(--gutter) var(--space-7); max-width: var(--main); }
 main > h1 { margin-bottom: var(--space-4); }
 
 /* ---- the home page: the contents, every page by section ----------------- */
 
 .lede { font-size: var(--font-size-2); max-width: var(--measure); }
-.contents { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: var(--space-5) var(--space-6); margin-top: var(--space-6); }
+.contents { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: var(--space-5) calc(var(--space-6) + var(--breathe)); margin-top: var(--space-6); }
 .contents h2 { margin-top: 0; }
 .contents section > p { color: var(--fg-quiet); }
 .contents ul { list-style: none; padding: 0; }
@@ -215,7 +235,7 @@ main > h1 { margin-bottom: var(--space-4); }
 .tabs { margin: 0 0 var(--space-3); }
 .tabs > [role=tabpanel][aria-hidden]:not([aria-hidden=false]) { display: none; }
 .tabs [role=tablist] { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
-.tabs [role=tab][aria-selected]:not([aria-selected=false]) { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.tabs [role=tab][aria-selected]:not([aria-selected=false]), button[aria-expanded=true] { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 
 /* a command and its output: one terminal, with the title bar and its dots */
 figure.session {
@@ -265,30 +285,36 @@ pre.source { background: var(--surface); }
 
 /* the home page has no sidebar: the contents are its body */
 body.home .page { display: block; }
-body.home main { max-width: 72rem; margin: 0 auto; }
+body.home main { max-width: var(--frame); margin: 0 auto; }
 
 /* ---- wide: the page's own contents on the right --------------------------- */
 
+/* The sidebar, the page and its contents take the middle three columns, and
+   a window wider than the three splits what is left between the outer two.
+   A page without contents keeps the column empty, so the sidebar stays put
+   from page to page. */
 #toc { display: none; }
 @media (min-width: 1300px) {
-  .page:has(> #toc) { grid-template-columns: var(--side) minmax(0, 1fr) var(--toc); }
+  .page { grid-template-columns: 1fr var(--side) minmax(0, var(--main)) var(--toc) 1fr; column-gap: var(--breathe); }
+  #pages { grid-column: 2; }
+  main { grid-column: 3; }
   #toc {
-    display: block; font-size: var(--font-size-0);
+    grid-column: 4; display: block; font-size: var(--font-size-0); text-align: right;
     padding: var(--space-5) var(--gutter) var(--space-6) var(--space-3);
     position: sticky; top: var(--header); align-self: start; max-height: calc(var(--view) - var(--header)); overflow-y: auto;
   }
-  #toc h2 { font-size: var(--font-size-0); color: var(--fg-quiet); border: 0; padding: 0; margin: 0 0 var(--space-2); text-transform: lowercase; }
+  #toc h2 { font-size: var(--font-size-0); font-family: var(--font-mono); font-weight: normal; letter-spacing: normal; color: var(--fg-quiet); border: 0; padding: 0; margin: 0 0 var(--space-2); text-transform: lowercase; }
   #toc ul { list-style: none; margin: 0; padding: 0; }
-  #toc a { display: block; padding: var(--space-1) 0; color: var(--fg-quiet); text-decoration: none; }
+  #toc a { display: block; padding: var(--space-1) 0; color: var(--fg); text-decoration: none; }
   #toc a:hover { color: var(--accent); }
-  #toc .l3 a { padding-left: var(--space-3); }
+  #toc .l3 a { padding-right: var(--space-3); }
 }
 
 /* ---- narrow: one column, the page first, the sidebar after it ------------- */
 
 @media (max-width: 760px) {
   .page { grid-template-columns: minmax(0, 1fr); }
-  .page > header { gap: var(--space-2) var(--space-4); }
+  .page > header { gap: var(--space-2) var(--space-4); flex-wrap: wrap; }
   .crumb { margin-right: auto; }
   search { order: 3; flex: 1 1 100%; margin-right: 0; }
   #pages { grid-row: 3; position: static; max-height: none; border-right: 0; border-top: var(--line) solid var(--line-c); padding-left: var(--gutter); }
@@ -301,14 +327,17 @@ body.home main { max-width: 72rem; margin: 0 auto; }
 }
 
 /* on the home page, a card saying what the Terminal button does, as a callout
-   on a flyer: tilted, glowing like the video, with a fat arrow bending up
-   from it into the button. No script measures anything: the card is pinned
-   the same distance from the page's right edge as the button, which the bar
-   keeps 184px in at every width (GitHub and Discord after it), so the arrow is
-   a fixed picture in the card. Change the bar's links, and the arrow needs
-   redrawing. Only where there's room beside the title and opening lines. */
+   on a flyer: tilted, glowing like the video, hung under the top bar's links,
+   from the Terminal button's left to Discord's right, with a fat arrow up
+   from it into the button. www/term/term.js measures the links and places
+   the card and its arrow, wherever the bar's font puts them. Only where
+   there's room beside the title and opening lines. It scrolls away with
+   the page: .page is what scrolls, so the card is placed against it. */
 .term-note { display: none; }
 @media (min-width: 1300px) {
+  .page:has(> main > .term-note) { position: relative; }
+  /* the opening lines stop short of the card */
+  body.home .lede { max-width: calc(var(--measure) - 10rem); }
   .term-note {
     display: block; position: absolute;
     top: calc(var(--header) + var(--space-5)); right: 184px; width: 17rem;
@@ -320,10 +349,9 @@ body.home main { max-width: 72rem; margin: 0 auto; }
     font-size: var(--font-size-0); color: var(--fg);
     rotate: -2deg;
   }
-  /* up from the card.s top and over into the button.s left
-     side, 98px left of the card's right edge */
-  /* above the bar (z-index 2), which it reaches into */
-  .term-note > svg { position: absolute; z-index: 3; right: 102px; bottom: calc(100% + 2px); width: 128px; height: 66px; overflow: visible; }
+  /* up from the card's top into the button's underside, above the bar
+     (z-index 2), which it reaches into; term.js sets its left and height */
+  .term-note > svg { position: absolute; z-index: 3; left: var(--space-5); bottom: calc(100% + 2px); width: 24px; height: 40px; overflow: visible; }
   .term-note > svg path { fill: none; stroke: var(--accent); stroke-width: calc(4 * var(--line)); stroke-linecap: round; }
   .term-note > svg path.head { fill: var(--accent); stroke: none; }
 }
