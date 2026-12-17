@@ -104,6 +104,19 @@ With `XS_ADDR` set, xs.nu convenience functions will automatically use the remot
 
 See the [xs.nu reference](../xs-nu/) for all available convenience functions.
 
+### Inside a store
+
+Since 0.16.1, the store commands built into xs follow `XS_ADDR` too: `.append`, `.cat`, `.last`, `.get`, `.remove`, `.cas` and `.cas-post`. So Nushell running inside a store (an actor, a service, an action, or `xs eval`), or in a program that embeds xs, such as http-nu, can reach another store:
+
+```nu
+with-env {XS_ADDR: "/home/app/logs"} {
+  "hi" | .append site.www
+  .cat --topic site.www
+}
+```
+
+Without `XS_ADDR`, they use the store they run in. In an actor, an `.append` to another store is written at once and returns the frame. An `.append` to the actor's own store still lands when the closure returns.
+
 ## Connection Examples
 
 ### Local Development
