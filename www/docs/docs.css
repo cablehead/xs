@@ -26,14 +26,6 @@
 
   --side: 16rem;       /* the sidebar */
   --toc: 15rem;        /* the page's contents, on a wide window */
-  --measure: 46rem;    /* a line of prose */
-  --main: calc(var(--measure) + 2 * var(--space-6));    /* the page, a line of prose and its padding */
-  /* room between the columns, growing from none on a 1300px window to the
-     widest space, so a wide window spreads the page out */
-  --breathe: clamp(0rem, (100vw - 1300px) / 6, var(--space-7));
-  /* the sidebar, the page and its contents: past this width the three sit
-     in the middle of the window, and the bar's ends line up with them */
-  --frame: calc(var(--side) + var(--main) + var(--toc) + 2 * var(--breathe));
   --dot: 0.65rem;
 }
 
@@ -62,6 +54,19 @@ body {
   font: var(--font-size-0)/var(--leading) var(--font-sans);
   -webkit-font-smoothing: antialiased;
   --gutter: clamp(var(--space-3), 4vw, var(--space-5));
+}
+/* The page's width. Its characters are the body's, so it is a registered
+   length: worked out here once, and the same in larger or smaller type. */
+@property --measure { syntax: "<length>"; inherits: true; initial-value: 0px; }
+body {
+  --measure: 89ch;     /* the page's text and code */
+  --main: calc(var(--measure) + 2 * var(--gutter));    /* the page, its text and its padding */
+  /* room between the columns, growing from none once all three have their
+     full width to the widest space, so a wide window spreads the page out */
+  --breathe: clamp(0rem, (100vw - var(--side) - var(--main) - var(--toc)) / 6, var(--space-7));
+  /* the sidebar, the page and its contents: past this width the three sit
+     in the middle of the window, and the bar's ends line up with them */
+  --frame: calc(var(--side) + var(--main) + var(--toc) + 2 * var(--breathe));
 }
 /* one job each: the font says what kind of text it is, the size its rank,
    the weight whether it's a heading, the colour its role */
