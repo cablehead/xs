@@ -8,8 +8,6 @@
   --leading: 1.6;
   --leading-code: 1.7;
   --bar: 2.25rem;
-  --term-h: 55vh;
-  --view: 100dvh;      /* window height, less the terminal when open */
   /* Top bar: padding, one line of text, border. The sidebar and heading links
      are offset by this. Update it if the bar gets a taller item. */
   --header: calc(2 * var(--space-3) + var(--font-size-2) * var(--leading) + var(--line));
@@ -26,10 +24,9 @@
 
 * { box-sizing: border-box; }
 /* Only .page scrolls. The body never does. */
-body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-body > .page { flex: 1; min-height: 0; overflow-y: auto; outline: none; scroll-padding-top: calc(var(--header) + var(--space-4)); scroll-behavior: smooth; }
+body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body > .page { container-type: size; flex: 1; min-height: 0; overflow-y: auto; outline: none; scroll-padding-top: calc(var(--header) + var(--space-4)); scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { body > .page { scroll-behavior: auto; } }
-body:has(#term:not([hidden])) { --view: calc(100dvh - var(--term-h)); }
 body {
   margin: 0;
   background: var(--bg);
@@ -66,7 +63,7 @@ pre {
 pre { position: relative; }
 pre code { color: var(--fg); }
 /* Has a background so that a long first line doesn't show through it. */
-pre > .copy { position: absolute; top: var(--space-3); right: 0; height: calc(var(--font-size-0) * var(--leading-code)); padding: 0 var(--space-4) 0 var(--space-2); border: 0; border-radius: 0; background: inherit; color: var(--fg-quiet); cursor: pointer; }
+pre > .copy { position: absolute; top: var(--space-3); right: 0; height: 1lh; line-height: inherit; padding: 0 var(--space-4) 0 var(--space-2); border: 0; border-radius: 0; background: inherit; color: var(--fg-quiet); cursor: pointer; }
 pre > .copy:hover { color: var(--fg); }
 pre > .copy > svg + svg, pre > .copy[data-copied] > svg:first-child { display: none; }
 pre > .copy[data-copied] > svg + svg { display: inline; }
@@ -124,14 +121,12 @@ search input {
 }
 search input:focus { outline: none; border-color: var(--accent); }
 #results:not(:empty) {
-  position: absolute; top: calc(100% + var(--space-2)); left: 0; width: min(32rem, 90vw);
+  position: absolute; top: 100%; left: 0; margin-top: var(--space-2); width: min(32rem, 90vw);
   max-height: 70vh; overflow-y: auto;
   background: var(--surface); border: var(--line) solid var(--line-c); border-radius: var(--radius);
   box-shadow: 0 var(--space-3) var(--space-5) color-mix(in srgb, black 50%, transparent);
   padding: var(--space-2);
 }
-#results ul { list-style: none; margin: 0; padding: 0; }
-#results li + li { margin-top: 0; }
 #results a { display: block; padding: var(--space-2) var(--space-3); border-radius: calc(var(--radius) / 2); color: var(--fg); text-decoration: none; }
 #results a:hover, #results a:focus { background: var(--surface-2); }
 #results a > span { color: var(--accent); }
@@ -160,21 +155,23 @@ search input:focus { outline: none; border-color: var(--accent); }
 .crumb { font-size: var(--font-size-0); color: var(--fg-quiet); white-space: nowrap; }
 .crumb > .wordmark { font-size: var(--font-size-2); }
 
-.page > header nav { display: flex; align-items: baseline; gap: var(--space-4); }
+.page > header nav { anchor-name: --links; display: flex; align-items: baseline; gap: var(--space-4); }
 .page > header nav > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--font-size-0); }
 .crumb > a:not(.wordmark) { color: inherit; text-decoration: none; }
 .page > header nav > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent); }
+
+:is(#pages, #toc) h2 { font: var(--font-size-0) var(--font-mono); line-height: 1.3; letter-spacing: normal; color: var(--fg-quiet); border: 0; padding: 0; margin: 0 0 var(--space-2); text-transform: lowercase; }
+:is(#pages, #toc, #results) ul { list-style: none; margin: 0; padding: 0; }
+:is(#pages, #results) li + li { margin-top: 0; }
 
 #pages {
   padding: var(--space-4) var(--space-4) var(--space-6) var(--gutter);
   border-right: var(--line) solid var(--line-c);
   font-size: var(--font-size-0);
-  position: sticky; top: var(--header); align-self: start; max-height: calc(var(--view) - var(--header)); overflow-y: auto;
+  position: sticky; top: var(--header); align-self: start; max-height: calc(100cqh - var(--header)); overflow-y: auto;
 }
-#pages h2 { font-size: var(--font-size-0); font-family: var(--font-mono); font-weight: normal; letter-spacing: normal; color: var(--fg-quiet); border: 0; padding: 0; margin: var(--space-4) 0 var(--space-2); text-transform: lowercase; }
+#pages h2 { margin-top: var(--space-4); }
 #pages h2:first-child { margin-top: 0; }
-#pages ul { list-style: none; margin: 0; padding: 0; }
-#pages li + li { margin-top: 0; }
 #pages a { display: block; padding: var(--space-1) var(--space-2); margin-left: calc(-1 * var(--space-2)); border-radius: calc(var(--radius) / 2); color: var(--fg); text-decoration: none; }
 #pages a:hover { color: var(--accent); }
 #pages a[aria-current] { color: var(--accent); background: var(--surface); }
@@ -258,10 +255,8 @@ body.home main { grid-column: 1 / -1; max-width: none; }
   #toc {
     grid-column: 4; display: block; font-size: var(--font-size-0); text-align: right;
     padding: var(--space-5) var(--gutter) var(--space-6) var(--space-3);
-    position: sticky; top: var(--header); align-self: start; max-height: calc(var(--view) - var(--header)); overflow-y: auto;
+    position: sticky; top: var(--header); align-self: start; max-height: calc(100cqh - var(--header)); overflow-y: auto;
   }
-  #toc h2 { font-size: var(--font-size-0); font-family: var(--font-mono); font-weight: normal; letter-spacing: normal; color: var(--fg-quiet); border: 0; padding: 0; margin: 0 0 var(--space-2); text-transform: lowercase; }
-  #toc ul { list-style: none; margin: 0; padding: 0; }
   #toc a { display: block; padding: var(--space-1) 0; color: var(--fg); text-decoration: none; }
   #toc a:hover { color: var(--accent); }
   #toc .l3 a { padding-right: var(--space-3); }
@@ -283,8 +278,7 @@ body.home main { grid-column: 1 / -1; max-width: none; }
   .page > header { position: static; block-size: auto; }
 }
 
-/* A note on the home page, pointing at the Terminal button. term.js sets its
-   position and width from the button's. */
+/* A note on the home page, pointing at the Terminal button. */
 .term-note { display: none; }
 @media (min-width: 1300px) {
   .page:has(> main > .term-note) { position: relative; }
@@ -292,7 +286,7 @@ body.home main { grid-column: 1 / -1; max-width: none; }
   body.home .lede { max-width: 56ch; }
   .term-note {
     display: block; position: absolute;
-    top: calc(var(--header) + var(--space-5)); right: 184px; width: 17rem;
+    top: calc(var(--header) + var(--space-5)); left: anchor(--links left); right: anchor(--links right);
   }
   .term-note > p {
     position: relative; z-index: 1; margin: 0; padding: var(--space-3) var(--space-4);
@@ -301,22 +295,15 @@ body.home main { grid-column: 1 / -1; max-width: none; }
     font-size: var(--font-size-0); color: var(--fg);
     rotate: -2deg;
   }
-  /* The arrow. term.js sets its left and height. It overlaps the header, which
-     is z-index 2. */
-  .term-note > svg { position: absolute; z-index: 3; left: var(--space-5); bottom: calc(100% + 2px); width: 24px; height: 40px; overflow: visible; }
+  .term-note > svg { position: absolute; left: 3rem; bottom: 100%; width: 24px; height: 24px; overflow: visible; }
   .term-note > svg path { fill: none; stroke: var(--accent); stroke-width: calc(4 * var(--line)); stroke-linecap: round; }
   .term-note > svg path.head { fill: var(--accent); stroke: none; }
 }
 
-/* Arrow from a link in the text to the Terminal button, drawn by term.js. */
-#term-arrow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
-#term-arrow path { fill: none; stroke: var(--accent); stroke-width: calc(2 * var(--line)); }
-#term-arrow marker path { fill: var(--accent); stroke: none; }
-
 /* Terminal panel */
 
 #term {
-  flex: none; height: var(--term-h); display: flex; flex-direction: column;
+  flex: none; height: 55vh; display: flex; flex-direction: column;
   background: var(--surface); border-top: var(--line) solid var(--line-c);
   box-shadow: 0 calc(-1 * var(--space-3)) var(--space-5) color-mix(in srgb, black 30%, transparent);
   padding: var(--space-2) var(--space-3);
