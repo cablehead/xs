@@ -193,24 +193,16 @@ Actors can produce output in two ways:
 > none are written. `--ttl ephemeral` frames are held too (they are broadcast,
 > not stored), so an actor cannot report progress mid-step.
 >
-> For long work, such as a slow external call, use a
-> [service](../services/) that follows the stream. Its appends land
-> immediately, and `generate` carries state from one frame to the next:
+> For a slow job, such as an external call, have the actor call an
+> [action](../actions/). The actor moves on to the next frame, and the action
+> writes `<name>.response` or `<name>.error` when it ends:
 >
 > ```nushell
-> {
->   run: {||
->     .cat --follow --new --topic job.start
->     | generate {|frame, n = 0|
->         $"job ($n + 1): working" | .append job.progress --ttl ephemeral
->         # ... long-running work, appending progress as it goes ...
->         $"job ($n + 1): done" | .append job.result
->         {next: ($n + 1)}
->       }
->     | ignore
->   }
-> }
+> null | .append publish.call --meta {args: {id: $frame.id}}
 > ```
+>
+> A [service](../services/) is for producing a stream that keeps going, such as
+> following a log.
 
 All output frames automatically include:
 
