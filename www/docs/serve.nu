@@ -64,7 +64,7 @@ def topbar [] {
   # Datastar expressions hold single quotes, which this string can't
   let empty = "''"
   let get = "@get('" + $BASE + "/search')"
-  $'<header data-signals:q="($empty)">
+  $'<header data-signals:q="($empty)"><div>
 <span class="crumb"><a class="wordmark" href="/">cross.<span>stream</span></a> / <a href="($BASE)/">docs</a></span>
 <search>
 <input type="search" placeholder="Search" aria-label="Search the docs" data-bind:q data-on:input__debounce.200ms="($get)">
@@ -75,7 +75,7 @@ def topbar [] {
 <a href="https://github.com/cablehead/xs">GitHub</a>
 <a href="https://discord.com/invite/YNbScHBHrh">Discord</a>
 </nav>
-</header>'
+</div></header>'
 }
 
 # The terminal's panel, hidden until the top bar's Terminal button opens
