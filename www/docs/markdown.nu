@@ -152,7 +152,7 @@ def render-nodes [lines: list<string> nodes: list]: nothing -> string {
       # a heading takes an id from its words, so a page can link to it, as
       # [Client](#client)
       let h = md-of $lines [$n]
-      let id = $h | str replace -a -r '<[^>]+>' '' | str downcase | str replace -a -r '[^a-z0-9]+' '-' | str trim -c '-'
+      let id = $h | str replace -a -r '<[^>]+>' '' | str lowercase | str replace -a -r '[^a-z0-9]+' '-' | str trim -c '-'
       $out = ($out | append ($h | str replace -r '^<(h[1-6])>' $'<$1 id="($id)">'))
       $i = $i + 1
     } else {

@@ -41,7 +41,7 @@ def conditional-pipe [
 }
 
 export def project_todo_state [] {
-  generate {|frame, state = {todos: [] live: false interaction_count: 0 start_time: null time_to_first_view: null}|
+  generate {|frame, state: record = {todos: [] live: false interaction_count: 0 start_time: null time_to_first_view: null}|
     if ($frame.topic == "xs.threshold") {
       let current_time = (date now | format date "%s%3f" | into float)
       let time_to_first_view = if $state.start_time != null {

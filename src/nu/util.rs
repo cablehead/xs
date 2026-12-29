@@ -1,11 +1,17 @@
 use std::io::Read;
 
-use chrono::{DateTime, Utc};
+use nu_protocol::jiff::tz::Offset;
 use nu_protocol::shell_error::generic::GenericError;
-use nu_protocol::{PipelineData, Record, ShellError, Span, Value};
+use nu_protocol::{DateTime, PipelineData, Record, ShellError, Span, Value};
 
 use crate::store::Frame;
 use crate::store::Store;
+
+/// The UTC date at `millis` milliseconds since the Unix epoch, or None past
+/// year 9999, where Nushell's dates end.
+pub fn date_from_millis(millis: i64) -> Option<DateTime> {
+    DateTime::from_unix_millis(millis, Offset::UTC)
+}
 
 /// Convert a topic argument to the comma-separated string form used by
 /// `ReadOptions::topic`. Accepts a string (commas allowed) or a list of
@@ -99,10 +105,8 @@ pub fn frame_to_value(frame: &Frame, span: Span, with_timestamp: bool) -> Value 
     }
 
     if with_timestamp {
-        let millis = frame.id.timestamp() as i64;
-        let dt: DateTime<Utc> = DateTime::from_timestamp_millis(millis)
-            .unwrap_or_else(|| DateTime::from_timestamp(0, 0).unwrap());
-        record.push("timestamp", Value::date(dt.fixed_offset(), span));
+        let date = date_from_millis(frame.id.timestamp() as i64).unwrap_or(DateTime::UNIX_EPOCH);
+        record.push("timestamp", Value::date(date, span));
     }
 
     Value::record(record, span)

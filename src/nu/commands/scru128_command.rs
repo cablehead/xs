@@ -62,12 +62,10 @@ fn get_record_input(
 fn add_when_field(nu_value: Value, span: nu_protocol::Span) -> Value {
     if let Value::Record { val: record, .. } = &nu_value {
         if let Some(Value::Int { val: ts_ms, .. }) = record.get("ts_ms") {
-            let when = Value::date(
-                chrono::DateTime::from_timestamp_millis(*ts_ms)
-                    .unwrap_or_else(chrono::Utc::now)
-                    .into(),
-                span,
-            );
+            let Some(date) = util::date_from_millis(*ts_ms) else {
+                return nu_value;
+            };
+            let when = Value::date(date, span);
             // Insert `when` right after `ts_ms` so the reading order stays
             // ts_ms, when, counters, node.
             let mut new_record = Record::new();
