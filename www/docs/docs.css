@@ -57,11 +57,10 @@ pre {
   background: var(--term-bg);
   border: var(--line) solid var(--line-c);
   border-radius: var(--radius);
-  padding: var(--space-3) var(--space-4);
-  overflow-x: auto;
 }
 pre { position: relative; }
-pre code { color: var(--fg); }
+/* The code scrolls, not the pre, so that the copy button stays at the edge. */
+pre > code { display: block; padding: var(--space-3) var(--space-4); overflow-x: auto; color: var(--fg); }
 /* Has a background so that a long first line doesn't show through it. */
 pre > .copy { position: absolute; top: var(--space-3); right: 0; height: 1lh; line-height: inherit; padding: 0 var(--space-4) 0 var(--space-2); border: 0; border-radius: 0; background: inherit; color: var(--fg-quiet); cursor: pointer; }
 pre > .copy:hover { color: var(--fg); }
@@ -221,11 +220,11 @@ figure.session::after {
 figure.session pre { margin: 0; border: 0; border-radius: 0; }
 /* In CSS so that copying the command leaves it out. */
 figure.session > pre:first-child code::before { content: "$ "; color: var(--fg-quiet); }
-figure.session > pre:first-child { padding-bottom: var(--space-2); }
-figure.session pre + pre { border-top: var(--line) dashed var(--line-c); color: var(--fg-quiet); padding-top: var(--space-2); }
+figure.session > pre:first-child > code { padding-bottom: var(--space-2); }
+figure.session pre + pre { border-top: var(--line) dashed var(--line-c); color: var(--fg-quiet); }
 /* Tight enough for table borders to join up. */
 figure.session pre + pre { line-height: 1.25; }
-figure.session pre + pre code { color: var(--fg-quiet); }
+figure.session pre + pre > code { padding-top: var(--space-2); color: var(--fg-quiet); }
 
 mux-player {
   display: block; width: 100%; aspect-ratio: 863 / 540;
