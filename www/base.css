@@ -68,5 +68,20 @@
   }
 }
 
+/* a terminal's title bar: a figure's caption, with a Mac window's buttons */
+figcaption {
+  display: flex; align-items: center;
+  min-height: 2.25rem; padding: var(--space-1) var(--space-3);
+  background: var(--surface-2);
+  border-bottom: var(--line) solid var(--line-c);
+}
+/* the red button, and the other two as its shadows */
+figcaption::before {
+  content: "";
+  width: 0.75rem; height: 0.75rem; margin-right: 2.75rem; border-radius: 50%;
+  background: var(--dot-red);
+  box-shadow: 1.25rem 0 var(--dot-amber), 2.5rem 0 var(--dot-green);
+}
+
 /* the name's glow drifts along it */
 @keyframes flow { 50% { background-position: 100% 50%; } }
