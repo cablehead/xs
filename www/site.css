@@ -108,7 +108,7 @@ nav > a:first-child { border-color: var(--accent); color: var(--accent); }
 nav > a:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
 nav > a:has(time) { border-color: transparent; background: none; }
 
-/* ---- a terminal: a figure whose caption is its title bar (base.css) ------ */
+/* ---- a terminal: a figure whose caption is its title bar ----------------- */
 
 figure.term {
   background: var(--term-bg);
@@ -124,8 +124,21 @@ figure.term > ol { padding-top: 0; }
 .cmd { color: var(--brand-amber); }
 .comment { color: var(--fg-quiet); }
 
-/* the title bar holds a name and the queries */
-figcaption { min-height: 2.75rem; flex-wrap: wrap; gap: var(--space-2); font-size: var(--font-size-0); color: var(--brand-amber); }
+/* the title bar: a Mac window's buttons, then a name and the queries */
+figcaption {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  min-height: 2.75rem; padding: var(--space-1) var(--space-3);
+  background: var(--surface-2);
+  border-bottom: var(--line) solid var(--line-c);
+  font-size: var(--font-size-0); color: var(--brand-amber);
+}
+/* the red button, and the other two as its shadows */
+figcaption::before {
+  content: "";
+  width: 0.75rem; height: 0.75rem; margin-right: 2.75rem; border-radius: 50%;
+  background: var(--dot-red);
+  box-shadow: 1.25rem 0 var(--dot-amber), 2.5rem 0 var(--dot-green);
+}
 figcaption > span { margin-right: auto; }
 
 /* the picked query wears its topic's colour, as the frames it reads do */
@@ -189,4 +202,6 @@ footer a:nth-child(3) { color: var(--fg); }
   .row { grid-template-columns: 1fr; }
   figure.term { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; border-inline: 0; }
   figcaption > span { display: none; }
+  /* the queries share the bar's one row */
+  figcaption > button { flex: auto; padding-inline: var(--space-1); }
 }
