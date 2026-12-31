@@ -58,12 +58,10 @@ pre {
   border: var(--line) solid var(--line-c);
   border-radius: var(--radius);
 }
-pre { position: relative; }
-/* The code scrolls, not the pre, so that the copy button stays at the edge.
-   The space on its right is the button's width, so that the button doesn't hide the end of a line. */
-pre > code { display: block; padding: var(--space-3) var(--space-4); padding-right: calc(var(--space-2) + 1em + var(--space-4)); overflow-x: auto; color: var(--fg); }
-/* Has a background so that a long first line doesn't show through it. */
-pre > .copy { position: absolute; top: var(--space-3); right: 0; height: 1lh; line-height: inherit; padding: 0 var(--space-4) 0 var(--space-2); border: 0; border-radius: 0; background: inherit; color: var(--fg-quiet); cursor: pointer; }
+/* The code scrolls, and the copy button sits beside it. */
+pre:has(> .copy) { display: flex; flex-direction: row-reverse; align-items: start; }
+pre > code { display: block; flex: 1; min-width: 0; padding: var(--space-3) var(--space-4); overflow-x: auto; color: var(--fg); }
+pre > .copy { height: 1lh; margin-top: var(--space-3); padding: 0 var(--space-4) 0 var(--space-2); line-height: inherit; border: 0; background: none; color: var(--fg-quiet); cursor: pointer; }
 pre > .copy:hover { color: var(--fg); }
 pre > .copy > svg + svg, pre > .copy[data-copied] > svg:first-child { display: none; }
 pre > .copy[data-copied] > svg + svg { display: inline; }
