@@ -124,21 +124,8 @@ figure.term > ol { padding-top: 0; }
 .cmd { color: var(--brand-amber); }
 .comment { color: var(--fg-quiet); }
 
-/* the title bar: a Mac window's buttons, then a name and the queries */
-figcaption {
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
-  min-height: 2.75rem; padding: var(--space-1) var(--space-3);
-  background: var(--surface-2);
-  border-bottom: var(--line) solid var(--line-c);
-  font-size: var(--font-size-0); color: var(--brand-amber);
-}
-/* the red button, and the other two as its shadows */
-figcaption::before {
-  content: "";
-  width: 0.75rem; height: 0.75rem; margin-right: 2.75rem; border-radius: 50%;
-  background: var(--dot-red);
-  box-shadow: 1.25rem 0 var(--dot-amber), 2.5rem 0 var(--dot-green);
-}
+/* the title bar (base.css) also holds a name and the queries */
+figcaption { flex-wrap: wrap; gap: var(--space-2); min-height: 2.75rem; font-size: var(--font-size-0); color: var(--brand-amber); }
 figcaption > span { margin-right: auto; }
 
 /* the picked query wears its topic's colour, as the frames it reads do */

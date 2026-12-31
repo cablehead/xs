@@ -7,11 +7,9 @@
 
   --leading: 1.6;
   --leading-code: 1.7;
-  --bar: 2.25rem;
 
   --side: 16rem;       /* sidebar width */
   --toc: 15rem;        /* table of contents width */
-  --dot: 0.65rem;
 }
 
 @media (prefers-color-scheme: light) {
@@ -186,30 +184,15 @@ main > h1 { margin-bottom: var(--space-4); }
 
 /* A command and its output, with a terminal title bar */
 figure.session {
-  position: relative;
   background: var(--term-bg);
   border: var(--line) solid var(--line-c);
   border-radius: var(--radius);
-  padding-top: var(--bar);
   overflow: hidden;
-}
-figure.session::before {
-  content: "";
-  position: absolute; z-index: 1; top: calc((var(--bar) - var(--dot)) / 2); left: var(--space-3);
-  width: var(--dot); height: var(--dot); border-radius: 50%;
-  background: var(--dot-red);
-  box-shadow: calc(var(--dot) * 1.6) 0 var(--dot-amber), calc(var(--dot) * 3.2) 0 var(--dot-green);
-}
-figure.session::after {
-  content: "";
-  position: absolute; inset: 0 0 auto 0; height: var(--bar);
-  background: var(--surface-2);
-  border-bottom: var(--line) solid var(--line-c);
 }
 figure.session pre { margin: 0; border: 0; border-radius: 0; }
 /* In CSS so that copying the command leaves it out. */
-figure.session > pre:first-child code::before { content: "$ "; color: var(--fg-quiet); }
-figure.session > pre:first-child > code { padding-bottom: var(--space-2); }
+figure.session > figcaption + pre code::before { content: "$ "; color: var(--fg-quiet); }
+figure.session > figcaption + pre > code { padding-bottom: var(--space-2); }
 figure.session pre + pre { border-top: var(--line) dashed var(--line-c); color: var(--fg-quiet); }
 /* Tight enough for table borders to join up. */
 figure.session pre + pre { line-height: 1.25; }

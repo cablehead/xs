@@ -65,7 +65,7 @@ def tabs-html [lines: list<string> nodes: list] {
 # demo:session
 def session-html [lines: list<string> command: record output: record] {
   # copy takes the command alone: output has no button
-  $'<figure class="session">(code-html $lines $command)(md-of $lines [$output])</figure>'
+  $'<figure class="session"><figcaption></figcaption>(code-html $lines $command)(md-of $lines [$output])</figure>'
 }
 # /demo:session
 
