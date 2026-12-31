@@ -277,6 +277,7 @@ fn format_connection_error(addr: &str) -> String {
 #[tokio::main]
 async fn main() -> Result<(), xs::Error> {
     // Install the default rustls crypto provider first
+    #[allow(deprecated, reason = "Nushell's own TLS still uses ring")]
     rustls::crypto::ring::default_provider()
         .install_default()
         .expect("Failed to install rustls crypto provider");

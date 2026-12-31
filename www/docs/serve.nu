@@ -183,13 +183,13 @@ def home [] {
 # first, each with the line it was found on. Read from the Markdown on each
 # request, as the pages are.
 def search [q: string] {
-  let words = $q | str downcase | split words | where ($it | str length) > 1
+  let words = $q | str lowercase | split words | where ($it | str length) > 1
   if ($words | is-empty) { return '<div id="results"></div>' }
   let hits = pages | each {|p|
-    let title = $p.title | str downcase
+    let title = $p.title | str lowercase
     let doc = read-page $p.file
     let lines = $doc.body | lines | where {|l| ($l | str trim) != "" and not ($l | str starts-with "```") }
-    let found = $lines | where {|l| let low = $l | str downcase; $words | all {|w| $low | str contains $w } }
+    let found = $lines | where {|l| let low = $l | str lowercase; $words | all {|w| $low | str contains $w } }
     let in_title = $words | all {|w| $title | str contains $w }
     if (not $in_title) and ($found | is-empty) { return null }
     # the line it was found on, or the page's description when only the title matched

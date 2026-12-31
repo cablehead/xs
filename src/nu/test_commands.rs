@@ -555,7 +555,24 @@ mod tests {
         // the human-readable view.
         let ts_ms = record.get("ts_ms").unwrap().as_int().unwrap();
         let when = record.get("when").unwrap().as_date().unwrap();
-        assert_eq!(ts_ms, when.timestamp_millis());
+        assert_eq!(ts_ms, when.timestamp().as_millisecond());
+    }
+
+    // The largest id is in the year 10889, and Nushell's dates end at 9999.
+    #[test]
+    fn test_scru128_unpack_past_the_last_date() {
+        let engine = setup_scru128_test_env();
+        let unpacked = nu_eval(
+            &engine,
+            PipelineData::empty(),
+            ".id unpack f5lxx1zz5pnorynqglhzmsp33",
+        );
+        let record = unpacked.as_record().unwrap();
+        assert_eq!(
+            record.get("ts_ms").unwrap().as_int().unwrap(),
+            281474976710655
+        );
+        assert!(record.get("when").is_none());
     }
 
     #[test]
@@ -723,7 +740,8 @@ mod tests {
         );
         let timestamp = result.get_data_by_key("timestamp");
         assert!(timestamp.is_some());
-        assert!(timestamp.unwrap().as_date().is_ok());
+        let date = timestamp.unwrap().as_date().unwrap();
+        assert_eq!(date.offset(), nu_protocol::jiff::tz::Offset::UTC);
 
         // Verify frame id still matches
         assert_eq!(
