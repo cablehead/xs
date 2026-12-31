@@ -73,8 +73,8 @@ def session-html [lines: list<string> command: record output: record] {
 # pages have: it copies the code, and shows a check for a moment.
 const COPY_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
 def code-html [lines: list<string> node: record]: nothing -> string {
-  let copy = $"<button type=\"button\" class=\"copy\" aria-label=\"copy\" onclick=\"navigator.clipboard.writeText\(this.nextElementSibling.innerText\); this.dataset.copied = ''; setTimeout\(\(\) => delete this.dataset.copied, 1500\)\">($COPY_ICON)</button>"
-  md-of $lines [$node] | str replace -r '(<pre[^>]*>)' $"${1}($copy)"
+  let copy = $"<button type=\"button\" class=\"copy\" aria-label=\"copy\" onclick=\"navigator.clipboard.writeText\(this.previousElementSibling.innerText\); this.dataset.copied = ''; setTimeout\(\(\) => delete this.dataset.copied, 1500\)\">($COPY_ICON)</button>"
+  md-of $lines [$node] | str replace '</pre>' $"($copy)</pre>"
 }
 
 # The source lines of nodes, as written.
