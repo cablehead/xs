@@ -50,16 +50,15 @@ li + li { margin-top: var(--space-1); }
 ul ul, ol ol, li > ul, li > ol { margin: var(--space-1) 0 0; }
 
 pre {
+  display: flex;
   font: var(--font-size-0)/var(--leading-code) var(--font-mono);
   background: var(--term-bg);
   border: var(--line) solid var(--line-c);
   border-radius: var(--radius);
 }
-pre { position: relative; }
-/* The code scrolls, not the pre, so that the copy button stays at the edge. */
-pre > code { display: block; padding: var(--space-3) var(--space-4); overflow-x: auto; color: var(--fg); }
-/* Has a background so that a long first line doesn't show through it. */
-pre > .copy { position: absolute; top: var(--space-3); right: 0; height: 1lh; line-height: inherit; padding: 0 var(--space-4) 0 var(--space-2); border: 0; border-radius: 0; background: inherit; color: var(--fg-quiet); cursor: pointer; }
+/* The code scrolls, and the copy button sits beside it. */
+pre > code { flex: 1; padding: var(--space-3) var(--space-4); overflow-x: auto; color: var(--fg); }
+pre > .copy { align-self: start; padding: var(--space-3) var(--space-4) 0 var(--space-2); line-height: inherit; border: 0; background: none; color: var(--fg-quiet); cursor: pointer; }
 pre > .copy:hover { color: var(--fg); }
 pre > .copy > svg + svg, pre > .copy[data-copied] > svg:first-child { display: none; }
 pre > .copy[data-copied] > svg + svg { display: inline; }
@@ -204,7 +203,7 @@ mux-player {
   box-shadow: 0 0 30px color-mix(in srgb, var(--glow) 45%, transparent);
 }
 
-pre.mermaid { background: none; border: 0; padding: 0; text-align: center; color: var(--fg-quiet); }
+pre.mermaid { display: block; background: none; border: 0; padding: 0; text-align: center; color: var(--fg-quiet); }
 
 /* Used by the demo page */
 pre.source { background: var(--surface); }
