@@ -59,8 +59,9 @@ pre {
   border-radius: var(--radius);
 }
 pre { position: relative; }
-/* The code scrolls, not the pre, so that the copy button stays at the edge. */
-pre > code { display: block; padding: var(--space-3) var(--space-4); overflow-x: auto; color: var(--fg); }
+/* The code scrolls, not the pre, so that the copy button stays at the edge.
+   The space on its right is the button's width, so that the button doesn't hide the end of a line. */
+pre > code { display: block; padding: var(--space-3) var(--space-4); padding-right: calc(var(--space-2) + 1em + var(--space-4)); overflow-x: auto; color: var(--fg); }
 /* Has a background so that a long first line doesn't show through it. */
 pre > .copy { position: absolute; top: var(--space-3); right: 0; height: 1lh; line-height: inherit; padding: 0 var(--space-4) 0 var(--space-2); border: 0; border-radius: 0; background: inherit; color: var(--fg-quiet); cursor: pointer; }
 pre > .copy:hover { color: var(--fg); }
