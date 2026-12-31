@@ -30,10 +30,12 @@
 <main data-signals="{q: 'notes'}">
   <div class="row">
     <figure class="term">
+      <figcaption></figcaption>
       <pre>{% for f in frames %}<span class="prompt">$</span> <span class="cmd">.append {{ f.topic }}</span> --meta {text: "{{ f.text }}"}
 {% endfor %}</pre>
     </figure>
     <figure class="term">
+      <figcaption></figcaption>
       <pre><span class="prompt">$</span> xs serve (xs-addr)</pre>
       <ol class="frames">
         {% for f in frames %}<li data-class:on="$q == '{{ f.topic }}'" style="--kind: var(--brand-{{ 'violet' if f.topic == 'goal' else 'blue' }})"><span>{{ f.topic }}</span> <code>{{ f.id }}</code></li>
