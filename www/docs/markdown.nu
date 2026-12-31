@@ -20,11 +20,18 @@ def node-text []: record -> string {
   ($n.attrs?.value? | default "") + ($n.children? | default [] | each { node-text } | str join)
 }
 
-# The Markdown of nodes, from the first one's first line to the last one's last.
-def md-of [lines: list<string> nodes: list] {
-  if ($nodes | is-empty) { return "" }
-  $lines | slice (($nodes | first).position.start.line - 1)..(($nodes | last).position.end.line - 1)
-  | str join "\n" | .md | get __html
+# The source lines of a node, as written.
+def raw-of [lines: list<string> node: record] {
+  $lines | slice ($node.position.start.line - 1)..($node.position.end.line - 1) | str join "\n"
+}
+
+# A code block's copy button: it copies the code, and shows a check for a
+# moment.
+const COPY = r#'<button type="button" class="copy" aria-label="copy" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText); this.dataset.copied = ''; setTimeout(() => delete this.dataset.copied, 1500)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>'#
+
+# A node as HTML, with a copy button in each code block, wherever it sits.
+def md-of [lines: list<string> node: record] {
+  raw-of $lines $node | .md | get __html | str replace -a '</pre>' $"($COPY)</pre>"
 }
 
 # demo:tabs
@@ -65,25 +72,12 @@ def tabs-html [lines: list<string> nodes: list] {
 # demo:session
 def session-html [lines: list<string> command: record output: record] {
   # copy takes the command alone: output has no button
-  $'<figure class="session"><figcaption></figcaption>(code-html $lines $command)(md-of $lines [$output])</figure>'
+  $'<figure class="session"><figcaption></figcaption>(md-of $lines $command)(raw-of $lines $output | .md | get __html)</figure>'
 }
 # /demo:session
 
-# A code block with a copy button at its top right, as n2's and http-nu's
-# pages have: it copies the code, and shows a check for a moment.
-const COPY_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
-def code-html [lines: list<string> node: record]: nothing -> string {
-  let copy = $"<button type=\"button\" class=\"copy\" aria-label=\"copy\" onclick=\"navigator.clipboard.writeText\(this.previousElementSibling.innerText\); this.dataset.copied = ''; setTimeout\(\(\) => delete this.dataset.copied, 1500\)\">($COPY_ICON)</button>"
-  md-of $lines [$node] | str replace '</pre>' $"($copy)</pre>"
-}
-
-# The source lines of nodes, as written.
-def raw-of [lines: list<string> nodes: list] {
-  $lines | slice (($nodes | first).position.start.line - 1)..(($nodes | last).position.end.line - 1) | str join "\n"
-}
-
 def is-player [lines: list<string>]: record -> bool {
-  $in.type == "html" and (raw-of $lines [$in] | str trim | str starts-with "<mux-player")
+  $in.type == "html" and (raw-of $lines $in | str trim | str starts-with "<mux-player")
 }
 
 const MERMAID_SCRIPT = '<script type="module">
@@ -137,7 +131,7 @@ def render-nodes [lines: list<string> nodes: list]: nothing -> string {
       $out = ($out | append $'<pre class="mermaid">($src)</pre>')
       $i = $i + 1
     } else if ($n | is-player $lines) {
-      $out = ($out | append (raw-of $lines [$n]))
+      $out = ($out | append (raw-of $lines $n))
       $i = $i + 1
     } else if ($n | is-comment "tabs") {
       # the group runs to its closing comment, or to the end of the page
@@ -145,18 +139,15 @@ def render-nodes [lines: list<string> nodes: list]: nothing -> string {
       let len = $rest | take while {|x| not ($x | is-comment "/tabs") } | length
       $out = ($out | append (tabs-html $lines ($rest | first $len)))
       $i = $i + 2 + $len
-    } else if $n.type == "code" and not ($n.attrs.meta? | default "" | split words | any {|w| $w == "output" }) {
-      $out = ($out | append (code-html $lines $n))
-      $i = $i + 1
     } else if $n.type =~ '^h[1-6]$' {
       # a heading takes an id from its words, so a page can link to it, as
       # [Client](#client)
-      let h = md-of $lines [$n]
+      let h = md-of $lines $n
       let id = $h | str replace -a -r '<[^>]+>' '' | str lowercase | str replace -a -r '[^a-z0-9]+' '-' | str trim -c '-'
       $out = ($out | append ($h | str replace -r '^<(h[1-6])>' $'<$1 id="($id)">'))
       $i = $i + 1
     } else {
-      $out = ($out | append (md-of $lines [$n]))
+      $out = ($out | append (md-of $lines $n))
       $i = $i + 1
     }
   }
