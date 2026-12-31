@@ -241,13 +241,13 @@ body.home main { grid-column: 1 / -1; max-width: none; }
   #pages { grid-column: 2; }
   main { grid-column: 3; }
   #toc {
-    grid-column: 4; display: block; font-size: var(--font-size-0); text-align: right;
+    grid-column: 4; display: block; font-size: var(--font-size-0); line-height: 1.3;
     padding: var(--space-5) var(--gutter) var(--space-6) var(--space-3);
     position: sticky; top: 0; align-self: start; max-height: 100cqh; overflow-y: auto;
   }
   #toc a { display: block; padding: var(--space-1) 0; color: var(--fg); text-decoration: none; }
   #toc a:hover { color: var(--accent); }
-  #toc .l3 a { padding-right: var(--space-3); }
+  #toc .l3 a { padding-left: var(--space-3); }
 }
 @media (min-width: 1650px) { body > header, .page { column-gap: var(--space-6); } }
 
