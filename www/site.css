@@ -22,10 +22,8 @@
 
   --leading: 1.5;
   --leading-code: 2;   /* a terminal's lines, each its own command */
-  --bar: 2.75rem;      /* a terminal's title bar */
 
   --page: 64rem;
-  --dot: 0.75rem;
 }
 
 /* Light mode: the colours are in base.css; here, in daylight the name
@@ -110,40 +108,36 @@ nav > a:first-child { border-color: var(--accent); color: var(--accent); }
 nav > a:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
 nav > a:has(time) { border-color: transparent; background: none; }
 
-/* ---- a terminal: a figure with three dots ------------------------------- */
+/* ---- a terminal: a figure whose caption is its title bar ----------------- */
 
 figure.term {
-  position: relative;
   background: var(--term-bg);
   border: var(--line) solid var(--line-c);
   border-radius: var(--radius);
-  padding: calc(var(--bar) + var(--space-4)) var(--space-4) var(--space-4);
   overflow: hidden;
 }
-/* the title bar: a band across the top with the three dots */
-figure.term::after {
-  content: "";
-  position: absolute; inset: 0 0 auto 0; height: var(--bar);
-  background: var(--surface-2);
-  border-bottom: var(--line) solid var(--line-c);
-}
-figure.term::before {
-  content: "";
-  position: absolute; z-index: 1; top: calc((var(--bar) - var(--dot)) / 2); left: var(--space-3);
-  width: var(--dot); height: var(--dot); border-radius: 50%;
-  background: var(--dot-red);
-  box-shadow: calc(var(--dot) * 1.6) 0 var(--dot-amber), calc(var(--dot) * 3.2) 0 var(--dot-green);
-}
-figure.term > * + * { margin-top: var(--space-3); }
+figure.term > :not(figcaption) { padding: var(--space-4); }
+/* the command, and the frames under it */
+figure.term > pre:has(+ ol) { padding-bottom: var(--space-3); }
+figure.term > ol { padding-top: 0; }
 .prompt { color: var(--fg-quiet); }
 .cmd { color: var(--brand-amber); }
 .comment { color: var(--fg-quiet); }
 
-/* the terminal's caption sits on the dots' line: a name and the queries */
+/* the title bar: a Mac window's buttons, then a name and the queries */
 figcaption {
-  position: absolute; z-index: 1; top: 0; height: var(--bar); left: calc(var(--space-3) + var(--dot) * 5.2); right: var(--space-2);
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  min-height: 2.75rem; padding: var(--space-1) var(--space-3);
+  background: var(--surface-2);
+  border-bottom: var(--line) solid var(--line-c);
   font-size: var(--font-size-0); color: var(--brand-amber);
+}
+/* the red button, and the other two as its shadows */
+figcaption::before {
+  content: "";
+  width: 0.75rem; height: 0.75rem; margin-right: 2.75rem; border-radius: 50%;
+  background: var(--dot-red);
+  box-shadow: 1.25rem 0 var(--dot-amber), 2.5rem 0 var(--dot-green);
 }
 figcaption > span { margin-right: auto; }
 
@@ -208,4 +202,6 @@ footer a:nth-child(3) { color: var(--fg); }
   .row { grid-template-columns: 1fr; }
   figure.term { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; border-inline: 0; }
   figcaption > span { display: none; }
+  /* the queries share the bar's one row */
+  figcaption > button { flex: auto; padding-inline: var(--space-1); }
 }
