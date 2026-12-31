@@ -8,9 +8,6 @@
   --leading: 1.6;
   --leading-code: 1.7;
   --bar: 2.25rem;
-  /* Top bar: padding, one line of text, border. The sidebar and heading links
-     are offset by this. Update it if the bar gets a taller item. */
-  --header: calc(2 * var(--space-3) + var(--font-size-2) * var(--leading) + var(--line));
 
   --side: 16rem;       /* sidebar width */
   --toc: 15rem;        /* table of contents width */
@@ -23,10 +20,12 @@
 }
 
 * { box-sizing: border-box; }
-/* Only .page scrolls. The body never does. */
+/* The top bar, the page and the terminal panel, one above the other. Only
+   .page scrolls. The body never does. */
 body { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-body > .page { container-type: size; flex: 1; min-height: 0; overflow-y: auto; outline: none; scroll-padding-top: calc(var(--header) + var(--space-4)); scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { body > .page { scroll-behavior: auto; } }
+body > .page { container-type: size; flex: 1; min-height: 0; overflow-y: auto; outline: none; }
+html, body > .page { scroll-padding-top: var(--space-4); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html, body > .page { scroll-behavior: auto; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -120,7 +119,7 @@ search input {
 }
 search input:focus { outline: none; border-color: var(--accent); }
 #results:not(:empty) {
-  position: absolute; top: 100%; left: 0; margin-top: var(--space-2); width: min(32rem, 90vw);
+  position: absolute; z-index: 2; top: 100%; left: 0; margin-top: var(--space-2); width: min(32rem, 90vw);
   max-height: 70vh; overflow-y: auto;
   background: var(--surface); border: var(--line) solid var(--line-c); border-radius: var(--radius);
   box-shadow: 0 var(--space-3) var(--space-5) color-mix(in srgb, black 50%, transparent);
@@ -134,30 +133,20 @@ search input:focus { outline: none; border-color: var(--accent); }
 
 /* Layout */
 
-.page {
-  display: grid;
-  grid-template-columns: var(--side) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  min-height: 100%;
-}
-.page > header {
-  grid-column: 1 / -1;
-  display: grid; grid-template-columns: subgrid;
-  font-family: var(--font-mono);
+/* The header and the page have the same columns, so that they line up. */
+body > header, .page { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); align-content: start; }
+body > header {
   padding-block: var(--space-3);
   border-bottom: var(--line) solid var(--line-c);
-  background: var(--bg);
-  position: sticky; top: 0; z-index: 2; block-size: var(--header);
 }
-/* The header is full width. This div lines up with the columns below. */
-.page > header > div { grid-column: 1 / -1; display: flex; align-items: baseline; gap: var(--space-4); padding-inline: var(--gutter); }
+body > header > div { grid-column: 1 / -1; font-family: var(--font-mono); display: flex; align-items: baseline; gap: var(--space-4); padding-inline: var(--gutter); }
 .crumb { font-size: var(--font-size-0); color: var(--fg-quiet); white-space: nowrap; }
 .crumb > .wordmark { font-size: var(--font-size-2); }
 
-.page > header nav { anchor-name: --links; display: flex; align-items: baseline; gap: var(--space-4); }
-.page > header nav > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--font-size-0); }
+body > header nav { display: flex; align-items: baseline; gap: var(--space-4); }
+body > header nav > a { color: var(--fg-quiet); text-decoration: none; font-size: var(--font-size-0); }
 .crumb > a:not(.wordmark) { color: inherit; text-decoration: none; }
-.page > header nav > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent); }
+body > header nav > a:hover, .crumb > a:not(.wordmark):hover { color: var(--accent); }
 
 :is(#pages, #toc) h2 { font: var(--font-size-0) var(--font-mono); line-height: 1.3; letter-spacing: normal; color: var(--fg-quiet); border: 0; padding: 0; margin: 0 0 var(--space-2); text-transform: lowercase; }
 :is(#pages, #toc, #results) ul { list-style: none; margin: 0; padding: 0; }
@@ -167,7 +156,7 @@ search input:focus { outline: none; border-color: var(--accent); }
   padding: var(--space-4) var(--space-4) var(--space-6) var(--gutter);
   border-right: var(--line) solid var(--line-c);
   font-size: var(--font-size-0);
-  position: sticky; top: var(--header); align-self: start; max-height: calc(100cqh - var(--header)); overflow-y: auto;
+  position: sticky; top: 0; align-self: start; max-height: 100cqh; overflow-y: auto;
 }
 #pages h2 { margin-top: var(--space-4); }
 #pages h2:first-child { margin-top: 0; }
@@ -247,46 +236,45 @@ body.home main { grid-column: 1 / -1; max-width: none; }
    between pages. */
 #toc { display: none; }
 @media (min-width: 1300px) {
-  .page { grid-template-columns: 1fr var(--side) minmax(0, var(--main)) var(--toc) 1fr; }
-  .page > header > div, body.home main { grid-column: 2 / 5; }
+  body > header, .page { grid-template-columns: 1fr var(--side) minmax(0, var(--main)) var(--toc) 1fr; }
+  body > header > div, body.home main { grid-column: 2 / 5; }
   #pages { grid-column: 2; }
   main { grid-column: 3; }
   #toc {
     grid-column: 4; display: block; font-size: var(--font-size-0); text-align: right;
     padding: var(--space-5) var(--gutter) var(--space-6) var(--space-3);
-    position: sticky; top: var(--header); align-self: start; max-height: calc(100cqh - var(--header)); overflow-y: auto;
+    position: sticky; top: 0; align-self: start; max-height: 100cqh; overflow-y: auto;
   }
   #toc a { display: block; padding: var(--space-1) 0; color: var(--fg); text-decoration: none; }
   #toc a:hover { color: var(--accent); }
   #toc .l3 a { padding-right: var(--space-3); }
 }
-@media (min-width: 1650px) { .page { column-gap: var(--space-6); } }
+@media (min-width: 1650px) { body > header, .page { column-gap: var(--space-6); } }
 
 /* Phones: one column, with the sidebar at the bottom */
 
 @media (max-width: 760px) {
-  .page { grid-template-columns: minmax(0, 1fr); }
-  .page > header > div { gap: var(--space-2) var(--space-4); flex-wrap: wrap; }
+  /* All of it scrolls, the top bar too, and an open terminal stays at the bottom. */
+  body { height: auto; min-height: 100dvh; overflow: visible; }
+  body > .page { overflow: visible; container-type: normal; }
+  #term { position: sticky; bottom: 0; }
+  body > header, .page { grid-template-columns: minmax(0, 1fr); }
+  body > header > div { gap: var(--space-2) var(--space-4); flex-wrap: wrap; }
   .crumb { margin-right: auto; }
   search { order: 3; flex: 1 1 100%; margin-right: 0; }
   #pages { grid-row: 3; position: static; max-height: none; border-right: 0; border-top: var(--line) solid var(--line-c); padding-left: var(--gutter); }
   main { padding-top: var(--space-4); }
   pre, figure.session, mux-player { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; border-inline: 0; }
-  /* The header isn't sticky here, so nothing is offset by it. */
-  :root { --header: 0px; }
-  .page > header { position: static; block-size: auto; }
 }
 
 /* A note on the home page, pointing at the Terminal button. */
 .term-note { display: none; }
 @media (min-width: 1300px) {
-  .page:has(> main > .term-note) { position: relative; }
+  body.home main { position: relative; }
   /* Leave room for the note. */
   body.home .lede { max-width: 56ch; }
-  .term-note {
-    display: block; position: absolute;
-    top: calc(var(--header) + var(--space-5)); left: anchor(--links left); right: anchor(--links right);
-  }
+  /* Under the links in the top bar, and as wide. */
+  .term-note { display: block; position: absolute; top: var(--space-5); right: var(--gutter); width: 18rem; }
   .term-note > p {
     position: relative; z-index: 1; margin: 0; padding: var(--space-3) var(--space-4);
     background: var(--surface); border: var(--line) solid color-mix(in srgb, var(--glow) 70%, transparent); border-radius: var(--radius);
