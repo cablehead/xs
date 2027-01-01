@@ -1,6 +1,6 @@
 {
-  run: {|frame|
-    if $frame.topic != "pb.recv" { return }
+  run: {|frame, state|
+    if $frame.topic != "pb.recv" { return {next: $state} }
 
     let data = .cas $frame.hash | from json | get types
 
@@ -9,14 +9,14 @@
         updates: $frame.id
         content_type: "image"
       }
-      return
+      return {next: $state}
     }
 
     $data | get -o "public.utf8-plain-text" | if ($in | is-not-empty) {
       $in | decode base64 | decode | .append content --meta {updates: $frame.id}
-      return
+      return {next: $state}
     }
 
-    $frame
+    {out: $frame, next: $state}
   }
 }

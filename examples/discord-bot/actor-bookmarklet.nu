@@ -18,7 +18,7 @@
 
             let bookmarks = (
                 .last "bookmarks" | if ($in | is-not-empty)  {
-                    $in | .cas | from json
+                    .cas $in.hash | from json
                 } else { {} })
 
             $bookmarks | upsert $message.d.message_id true |
@@ -31,7 +31,7 @@
 
             let bookmarks = (
                 .last "bookmarks" | if ($in | is-not-empty)  {
-                    $in | .cas | from json
+                    .cas $in.hash | from json
                 } else { {} })
 
             $bookmarks | reject -o $message.d.message_id |
